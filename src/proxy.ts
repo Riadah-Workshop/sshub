@@ -25,6 +25,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next internals, the brand folder and files with an extension (favicon, images).
-  matcher: ["/((?!_next|brand|.*\\..*).*)"],
+  // Skip Next internals, the API, the brand folder and files with an extension (favicon, images).
+  matcher: ["/((?!_next|api|brand|.*\\..*).*)"],
 };

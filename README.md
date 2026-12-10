@@ -47,12 +47,28 @@ npm run dev                 # http://localhost:3000
 The seed creates three demo accounts, all with the password `sshub-demo-2026` (override with `SEED_PASSWORD`):
 `admin@sshub.local`, `owner@sshub.local`, `investor@sshub.local`. Never seed a production database.
 
-## Deploy
+## Deploy with Coolify
 
-1. Create a PostgreSQL database and set `DATABASE_URL` and `SESSION_SECRET` in the host's environment.
-2. Build with `npm run build` and run migrations with `npm run db:deploy`.
-3. Start with `npm start` (or deploy to Vercel, which runs the build for you).
-4. Log in as an admin. To create the first admin on an empty database, register normally, then set that user's `role` to `ADMIN` in the database.
+The repo ships a `Dockerfile`. On every start the container applies pending database migrations, then starts the server on port 3000. `GET /api/health` reports whether the app can reach its database.
+
+1. **Database:** in your Coolify project, add a PostgreSQL resource and start it. Copy its **internal** connection URL.
+2. **App:** add a new resource from the GitHub repository `Riadah-Workshop/sshub`, branch `main`, build pack **Dockerfile**, exposed port **3000**.
+3. **Environment variables:**
+   - `DATABASE_URL`: the internal URL from step 1
+   - `SESSION_SECRET`: 64 random characters (`openssl rand -hex 32`)
+4. **Domain:** set it, for example `https://sshub.com`. Coolify issues the SSL certificate. Log-in cookies are HTTPS-only in production, so use the domain, not the server's IP over plain HTTP.
+5. **Deploy.** Every push to `main` can redeploy automatically if you enable it in Coolify.
+6. **First admin:** register on the site, then run this in the PostgreSQL resource's terminal in Coolify (replace the email):
+   `psql -U postgres -d postgres -c "UPDATE \"User\" SET role='ADMIN', status='ACTIVE' WHERE email='you@example.com';"`
+   If your database or user isn't named `postgres`, use the names from the connection URL.
+
+Building needs about 2 GB of free memory. On a small server shared with other apps, add swap before the first build.
+
+Set `SKIP_MIGRATIONS=1` to start without migrating, for example when running more than one copy.
+
+## Other hosts
+
+Any host that runs a Docker image works the same way. Without Docker: `npm ci`, `npm run build`, `npm run db:deploy`, then `npm start`, with `DATABASE_URL` and `SESSION_SECRET` set.
 
 ## Project layout
 

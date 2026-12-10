@@ -1,0 +1,14 @@
+.git
+.next
+node_modules
+docker/migrate/node_modules
+src/generated
+.env
+.env.*
+!.env.example
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+.vscode
+.idea
+README.md

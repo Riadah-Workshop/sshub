@@ -1,26 +1,101 @@
 @import "tailwindcss";
+@import "@fontsource-variable/readex-pro";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* SShub brand tokens, taken from the logo. */
+@theme {
+  --color-navy: #021d57;
+  --color-navy-deep: #01123a;
+  --color-lime: #b7e236;
+  --color-lime-deep: #9dc21f;
+  --color-lime-tint: #f1f8dc;
+  --color-lime-line: #dcebae;
+  --color-paper: #f3f5f9;
+  --color-ink: #0e1730;
+  --color-slate: #4a5470;
+  --color-slate-2: #3a4560;
+  --color-line: #dce1ec;
+  --color-line-2: #e8ebf2;
+  --color-mist: #eef1f9;
+  --color-on-navy: #d3daee;
+  --color-ok: #1e5a2a;
+  --color-ok-tint: #e5f4e4;
+  --color-warn: #7a4b08;
+  --color-warn-tint: #fbf1df;
+  --color-danger: #8a1f1f;
+  --color-danger-tint: #fbebeb;
+  --font-sans: "Readex Pro Variable", system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-lime);
+  outline-offset: 2px;
+}
+
+/* Hero map: arcs draw once on load, a few dots travel along them. */
+.arc {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: arc-draw 1.8s cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+}
+.node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pop 0.5s ease-out both;
+}
+.traveller {
+  opacity: 0;
+  animation: travel 6s linear infinite;
+}
+.bar-fill {
+  transition: width 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+@keyframes arc-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes node-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .node {
+    animation: none;
+  }
+  .traveller {
+    display: none;
+  }
+  .bar-fill {
+    transition: none;
+  }
 }

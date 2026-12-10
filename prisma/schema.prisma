@@ -1,0 +1,397 @@
+// SShub data model.
+// Money amounts are whole US dollars (Int). The platform never holds funds:
+// "Interest" records are non-binding expressions of interest only.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Accounts ----------
+
+enum Role {
+  ADMIN
+  INVESTOR
+  OWNER // idea, early-stage, feasibility-ready, existing or struggling project
+  EFFORT // effort/expertise partner or labour
+  ADVISOR // consultant or mentor
+  LAWYER
+}
+
+enum AccountStatus {
+  ACTIVE
+  PENDING_APPROVAL // professional accounts wait for admin approval
+  SUSPENDED
+}
+
+model User {
+  id                String        @id @default(cuid())
+  email             String        @unique
+  username          String        @unique
+  phone             String
+  passwordHash      String
+  role              Role
+  status            AccountStatus @default(ACTIVE)
+  // 0 = email/phone only, 1 = identity verified, 2 = address/registry/source of funds verified
+  verificationLevel Int           @default(0)
+  country           String
+  city              String
+  locale            String        @default("ar")
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  sessions            Session[]
+  consents            Consent[]
+  documents           VerificationDocument[] @relation("DocumentOwner")
+  reviewedDocuments   VerificationDocument[] @relation("DocumentReviewer")
+  investorProfile     InvestorProfile?
+  ownerProfile        OwnerProfile?
+  professionalProfile ProfessionalProfile?
+  projects            Project[]
+  interests           Interest[]
+  introRequests       IntroRequest[]
+  questions           Question[]
+  saved               SavedProject[]
+  serviceRequests     ServiceRequest[]
+  auditLogs           AuditLog[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+enum ConsentKind {
+  TERMS
+  PRIVACY
+  RISK_DISCLOSURE
+  SANCTIONS_AND_FUNDS
+  NON_CIRCUMVENTION
+  PROFESSIONAL_CONFIDENTIALITY
+}
+
+model Consent {
+  id         String      @id @default(cuid())
+  userId     String
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind       ConsentKind
+  version    String      @default("2026-12")
+  acceptedAt DateTime    @default(now())
+
+  @@index([userId])
+}
+
+enum DocumentKind {
+  IDENTITY
+  SELFIE_WITH_ID
+  PROOF_OF_ADDRESS
+  COMMERCIAL_REGISTRY
+  BAR_CARD
+  PROFESSIONAL_CERTIFICATE
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model VerificationDocument {
+  id           String       @id @default(cuid())
+  userId       String
+  user         User         @relation("DocumentOwner", fields: [userId], references: [id], onDelete: Cascade)
+  kind         DocumentKind
+  // Level this document unlocks when approved (1 or 2).
+  level        Int
+  // Key in object storage. File upload is not wired up yet (see README).
+  storageKey   String?
+  status       ReviewStatus @default(PENDING)
+  note         String?
+  reviewedById String?
+  reviewedBy   User?        @relation("DocumentReviewer", fields: [reviewedById], references: [id])
+  reviewedAt   DateTime?
+  createdAt    DateTime     @default(now())
+
+  @@index([status])
+}
+
+model InvestorProfile {
+  userId        String         @id
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  investorType  String // individual, company, fund, diaspora group
+  budgetMin     Int
+  budgetMax     Int
+  experience    String
+  sectors       String[]
+  governorates  String[]
+  stages        ProjectStage[]
+  partnerTypes  PartnerType[]
+  horizon       String
+  riskTolerance String
+  fundsSource   String
+}
+
+model OwnerProfile {
+  userId          String       @id
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stage           ProjectStage
+  legalForm       String
+  field           String
+  experienceYears String
+  governorate     String
+  hasLicense      Boolean      @default(false)
+  // For effort partners and labour (Role.EFFORT) this holds skills and availability.
+  skills          String?
+  availability    String?
+}
+
+model ProfessionalProfile {
+  userId             String    @id
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  specialty          String
+  yearsExperience    String
+  qualification      String?
+  languages          String[]
+  workScope          String?
+  paidOrVolunteer    String?
+  references         String?
+  profileUrl         String?
+  // Lawyers only
+  barAssociation     String?
+  barNumber          String?
+  barBranch          String?
+  liabilityInsurance Boolean?
+  approvedAt         DateTime?
+}
+
+// ---------- Projects ----------
+
+enum ProjectStage {
+  IDEA
+  EARLY
+  FEASIBILITY
+  EXISTING
+  STRUGGLING
+}
+
+enum ProjectStatus {
+  DRAFT
+  PENDING_REVIEW
+  CHANGES_REQUESTED
+  PUBLISHED
+  REJECTED
+  NEGOTIATING
+  PARTNERED
+  CLOSED
+}
+
+enum PartnerType {
+  CAPITAL_ONLY
+  FUNDING_PARTNER
+  EFFORT_PARTNER
+  EXPERTISE_PARTNER
+  LABOR
+}
+
+enum DealForm {
+  MUSHARAKA // partnership in profit and loss
+  MUDARABA
+  EQUITY
+  PROFIT_SHARE
+  WAGE
+  OTHER
+}
+
+enum BadgeKind {
+  FIELD_VISIT
+  FEASIBILITY_APPROVED
+  REVENUE_VERIFIED
+  LEAD_INVESTOR
+  DEBTS_DISCLOSED
+  FROM_INCUBATOR
+  FROM_ACCELERATOR
+}
+
+model Project {
+  id                        String        @id @default(cuid())
+  ownerId                   String
+  owner                     User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title                     String
+  summary                   String
+  description               String
+  sector                    String
+  governorate               String
+  city                      String?
+  stage                     ProjectStage
+  status                    ProjectStatus @default(PENDING_REVIEW)
+  capitalRequired           Int
+  partnerType               PartnerType
+  dealForm                  DealForm
+  offerText                 String
+  exitPlan                  String?
+  risksText                 String
+  foundedYear               Int?
+  employees                 Int?
+  licensed                  Boolean       @default(false)
+  premises                  String? // owned, rented, none
+  investmentLicenseEligible Boolean?
+  debtsDisclosure           String?
+  reviewNote                String?
+  publishedAt               DateTime?
+  createdAt                 DateTime      @default(now())
+  updatedAt                 DateTime      @updatedAt
+
+  milestones    Milestone[]
+  badges        ProjectBadge[]
+  interests     Interest[]
+  introRequests IntroRequest[]
+  questions     Question[]
+  updates       ProjectUpdate[]
+  saved         SavedProject[]
+
+  @@index([status, governorate])
+  @@index([status, stage])
+}
+
+model Milestone {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  order     Int
+  title     String
+  amount    Int
+  condition String
+}
+
+model ProjectBadge {
+  projectId String
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  kind      BadgeKind
+  grantedAt DateTime  @default(now())
+
+  @@id([projectId, kind])
+}
+
+// Non-binding expression of interest. No money moves through the platform.
+model Interest {
+  id         String   @id @default(cuid())
+  projectId  String
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  investorId String
+  investor   User     @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  amount     Int
+  isLead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([projectId, investorId])
+}
+
+enum IntroStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+model IntroRequest {
+  id          String      @id @default(cuid())
+  projectId   String
+  project     Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  fromId      String
+  from        User        @relation(fields: [fromId], references: [id], onDelete: Cascade)
+  message     String?
+  status      IntroStatus @default(PENDING)
+  ndaSignedAt DateTime?
+  createdAt   DateTime    @default(now())
+
+  @@unique([projectId, fromId])
+}
+
+model Question {
+  id         String    @id @default(cuid())
+  projectId  String
+  project    Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  askerId    String
+  asker      User      @relation(fields: [askerId], references: [id], onDelete: Cascade)
+  body       String
+  answer     String?
+  answeredAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([projectId])
+}
+
+model ProjectUpdate {
+  id        String       @id @default(cuid())
+  projectId String
+  project   Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  body      String
+  status    ReviewStatus @default(PENDING)
+  createdAt DateTime     @default(now())
+}
+
+model SavedProject {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, projectId])
+}
+
+// ---------- Services ----------
+
+enum ServiceKind {
+  CONSULTATION
+  ACCELERATOR
+  INCUBATOR
+  LEGAL
+}
+
+model ServiceRequest {
+  id           String       @id @default(cuid())
+  userId       String
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind         ServiceKind
+  topic        String
+  governorate  String?
+  details      String
+  status       ReviewStatus @default(PENDING)
+  assignedToId String?
+  createdAt    DateTime     @default(now())
+}
+
+// ---------- Platform ----------
+
+// Single row (id = 1). Admin-controlled interface switches.
+model SiteSettings {
+  id           Int      @id @default(1)
+  flagBanner   Boolean  @default(true)
+  visitorTour  Boolean  @default(true)
+  accountGuide Boolean  @default(true)
+  updatedAt    DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action     String
+  targetType String
+  targetId   String
+  detail     String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}

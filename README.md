@@ -80,3 +80,17 @@ src/lib/auth/               sessions, password hashing, data access layer
 src/lib/i18n/dictionaries/  ar, en, tr, de (identical keys; TypeScript enforces it)
 src/components/             UI, including flag-band.tsx and hero-map.tsx
 ```
+
+## Mobile app
+
+The iOS and Android app lives in [`mobile/`](mobile/README.md). It is native (React Native with Expo) and uses the mobile API under `src/app/api/v1`:
+
+- Log-in returns a bearer token (90 days). The app sends it as `Authorization: Bearer <token>`. Tokens are stored hashed in the `Session` table, like web sessions.
+- The website's server actions and the API share the same rules in `src/lib/services/`, so both behave the same way.
+- Log-in is rate limited: 10 attempts per email and 30 per client every 15 minutes.
+
+In Coolify, you can stop app-only changes from rebuilding the website. Under the application's **Watch paths**, add:
+
+```
+!mobile/**
+```

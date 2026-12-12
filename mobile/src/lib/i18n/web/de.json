@@ -1,0 +1,467 @@
+{
+  "meta": {
+    "title": "SShub, die Plattform, die Ehrgeiz und Chancen verbindet",
+    "description": "Eine Plattform, die syrische Investorinnen und Investoren im In- und Ausland mit Projekten, Ideen und Fachwissen in Syrien verbindet."
+  },
+  "nav": {
+    "tagline": "Die Plattform, die Ehrgeiz und Chancen verbindet",
+    "projects": "Projekte",
+    "services": "Leistungen",
+    "dashboard": "Mein Konto",
+    "admin": "Verwaltung",
+    "login": "Anmelden",
+    "register": "Konto erstellen",
+    "logout": "Abmelden",
+    "language": "Sprache"
+  },
+  "footer": {
+    "disclaimer": "Die Plattform stellt Kontakte her. Sie garantiert keine Investitionen und verwahrt niemals Gelder.",
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzerklärung",
+    "risk": "Risikohinweis"
+  },
+  "flag": {
+    "label": "Flagge der Arabischen Republik Syrien"
+  },
+  "home": {
+    "heroTitle": "Hundert erfolgreiche Projekte statt tausend gescheiterter",
+    "heroText": "SShub verbindet Syrerinnen und Syrer im Ausland und im Inland mit Projekten, Ideen und Fachwissen in Syrien. Jedes Konto ist verifiziert, jedes Projekt wird vor der Veröffentlichung geprüft und nach der Partnerschaft begleitet.",
+    "ctaInvestor": "Ich investiere oder finanziere",
+    "ctaOwner": "Ich habe ein Projekt, eine Idee oder Fachwissen",
+    "trust": [
+      "Hinter jedem Konto steht eine verifizierte Identität",
+      "Jedes Projekt wird vor der Veröffentlichung geprüft, auf Wunsch mit Besuch vor Ort",
+      "Geld fließt zwischen den Parteien nur über lizenzierte Banken"
+    ],
+    "mapLabel": "Linien, die Städte der Diaspora mit syrischen Gouvernements verbinden",
+    "legendAbroad": "Investoren in Städten der Diaspora",
+    "legendInside": "Projekte in Syrien",
+    "cities": {
+      "berlin": "Berlin",
+      "istanbul": "Istanbul",
+      "toronto": "Toronto",
+      "dubai": "Dubai",
+      "riyadh": "Riad",
+      "amman": "Amman"
+    },
+    "howTitle": "So funktioniert die Plattform",
+    "steps": [
+      {
+        "title": "Konto erstellen und Identität bestätigen",
+        "text": "Investor, Projektinhaber, Arbeitspartner, Berater oder Anwalt."
+      },
+      {
+        "title": "Passende Projekte erhalten",
+        "text": "Nach Branche, Gouvernement, Betrag und Partnerschaftsform."
+      },
+      {
+        "title": "Kontakt anfragen und NDA unterzeichnen",
+        "text": "Machbarkeitsstudie, Finanzberichte und Lizenzen werden für Sie freigeschaltet."
+      },
+      {
+        "title": "Vertrag unterzeichnen und Berichte verfolgen",
+        "text": "Mit einer zugelassenen Anwältin oder einem Anwalt, danach ein verpflichtender Quartalsbericht des Projekts."
+      }
+    ],
+    "servicesTitle": "Leistungen der Plattform",
+    "soon": "Demnächst",
+    "services": {
+      "investment": {
+        "title": "Investition",
+        "text": "Bestehende, junge, Ideen- und angeschlagene Projekte in allen Gouvernements, mit einem Lead-Investor, der kleinere Investoren mitnimmt.",
+        "cta": "Projekte ansehen"
+      },
+      "accelerator": {
+        "title": "Accelerator",
+        "text": "Ein Programm in Jahrgängen mit einem Mentor pro Projekt, das mit einem Demo Day vor Investoren endet.",
+        "cta": "Interesse anmelden"
+      },
+      "incubator": {
+        "title": "Inkubator",
+        "text": "Für Gründende vor der Gründung: ein Zeitstempel, der Ihre Idee als erste belegt, Machbarkeitsstudie und Mentoring.",
+        "cta": "Idee registrieren"
+      },
+      "consulting": {
+        "title": "Beratung",
+        "text": "Zugelassene Beraterinnen und Berater für Finanzen, Machbarkeit, Marketing, Export und Technologie.",
+        "cta": "Als Berater beitreten"
+      },
+      "legal": {
+        "title": "Rechtsberatung",
+        "text": "In der Anwaltskammer eingetragene Anwälte für Partnerschaftsverträge, Gründung und Investitionsgenehmigungen.",
+        "cta": "Als Anwalt beitreten"
+      },
+      "crowdfunding": {
+        "title": "Crowdfunding",
+        "text": "Wird nach der Lizenzierung freigeschaltet. Bereits jetzt: unverbindliches gemeinsames Interesse an jedem Projekt."
+      }
+    }
+  },
+  "projects": {
+    "title": "Verfügbare Projekte",
+    "count": "Projekte: {count}",
+    "stage": "Projektphase",
+    "all": "Alle",
+    "governorate": "Gouvernement",
+    "allGovernorates": "Alle Gouvernements",
+    "partner": "Gesuchter Partner",
+    "allPartners": "Alle Arten",
+    "capitalMax": "Kapital bis",
+    "noLimit": "Ohne Grenze",
+    "apply": "Ergebnisse anzeigen",
+    "sortMatch": "Beste Übereinstimmung zuerst",
+    "empty": "Keine Projekte passen zu diesen Filtern. Erweitern Sie Gouvernement oder Betrag.",
+    "interestOf": "Interesse {pledged} von {capital}",
+    "interested": "Interessierte Investoren: {count}",
+    "match": "{score} % Übereinstimmung",
+    "details": "Details ansehen",
+    "save": "Projekt merken",
+    "unsave": "Aus Merkliste entfernen"
+  },
+  "labels": {
+    "stage": {
+      "IDEA": "Idee",
+      "EARLY": "Frühphase",
+      "FEASIBILITY": "Machbarkeitsstudie vorhanden",
+      "EXISTING": "Bestehend",
+      "STRUGGLING": "Angeschlagen"
+    },
+    "partner": {
+      "CAPITAL_ONLY": "Nur Kapital",
+      "FUNDING_PARTNER": "Finanzierungspartner",
+      "EFFORT_PARTNER": "Arbeitspartner",
+      "EXPERTISE_PARTNER": "Fachpartner",
+      "LABOR": "Arbeitskräfte"
+    },
+    "deal": {
+      "MUSHARAKA": "Musharaka",
+      "MUDARABA": "Mudaraba",
+      "EQUITY": "Unternehmensanteil",
+      "PROFIT_SHARE": "Gewinnbeteiligung",
+      "WAGE": "Lohn",
+      "OTHER": "Sonstiges"
+    },
+    "badge": {
+      "FIELD_VISIT": "Besuch vor Ort",
+      "FEASIBILITY_APPROVED": "Geprüfte Machbarkeitsstudie",
+      "REVENUE_VERIFIED": "Bestätigte Umsätze",
+      "LEAD_INVESTOR": "Lead-Investor",
+      "DEBTS_DISCLOSED": "Schulden offengelegt",
+      "FROM_INCUBATOR": "Aus dem Inkubator",
+      "FROM_ACCELERATOR": "Aus dem Accelerator"
+    },
+    "status": {
+      "DRAFT": "Entwurf",
+      "PENDING_REVIEW": "In Prüfung",
+      "CHANGES_REQUESTED": "Änderungen angefordert",
+      "PUBLISHED": "Veröffentlicht",
+      "REJECTED": "Abgelehnt",
+      "NEGOTIATING": "In Verhandlung",
+      "PARTNERED": "Partnerschaft unterzeichnet",
+      "CLOSED": "Geschlossen"
+    },
+    "role": {
+      "ADMIN": "Administration",
+      "INVESTOR": "Investor oder Geldgeber",
+      "OWNER": "Projekt- oder Ideeninhaber",
+      "EFFORT": "Arbeitspartner oder Arbeitskraft",
+      "ADVISOR": "Berater oder Mentor",
+      "LAWYER": "Anwalt oder Rechtsberater"
+    },
+    "roleHint": {
+      "INVESTOR": "Sie haben Kapital und suchen ein Projekt",
+      "OWNER": "Eine Idee oder ein junges, bestehendes oder angeschlagenes Projekt, das einen Partner braucht",
+      "EFFORT": "Sie bringen Arbeit und Fachwissen ein, kein Geld",
+      "ADVISOR": "Sie beraten oder begleiten Projekte als Mentor",
+      "LAWYER": "Sie bieten Nutzern der Plattform Rechtsdienstleistungen an"
+    },
+    "governorate": {
+      "damascus": "Damaskus",
+      "rif-dimashq": "Rif Dimaschq",
+      "aleppo": "Aleppo",
+      "homs": "Homs",
+      "hama": "Hama",
+      "latakia": "Latakia",
+      "tartus": "Tartus",
+      "idlib": "Idlib",
+      "deir-ez-zor": "Deir ez-Zor",
+      "raqqa": "Raqqa",
+      "hasakah": "Hasaka",
+      "daraa": "Daraa",
+      "suwayda": "Suwaida",
+      "quneitra": "Quneitra"
+    },
+    "sector": {
+      "food": "Lebensmittelverarbeitung",
+      "industry": "Industrie",
+      "textile": "Textil",
+      "agriculture": "Landwirtschaft",
+      "technology": "Technologie",
+      "health": "Gesundheit",
+      "energy": "Energie",
+      "trade": "Handel",
+      "education": "Bildung",
+      "construction": "Bauwesen",
+      "tourism": "Tourismus",
+      "services": "Dienstleistungen"
+    }
+  },
+  "project": {
+    "back": "Zurück zu den Projekten",
+    "capitalRequired": "Benötigtes Kapital",
+    "partnerNeeded": "Gesuchter Partner",
+    "dealForm": "Partnerschaftsform",
+    "investmentLicense": "Geeignet für eine Investitionsgenehmigung",
+    "yes": "Ja",
+    "no": "Nein",
+    "underReview": "Wird geprüft",
+    "current": "Aktueller Stand",
+    "founded": "Gründungsjahr",
+    "employees": "Beschäftigte",
+    "licensed": "Lizenziert",
+    "premises": "Räumlichkeiten",
+    "premisesValue": {
+      "owned": "Eigentum",
+      "rented": "Gemietet",
+      "none": "Keine"
+    },
+    "about": "Über das Projekt",
+    "offer": "Angebot an den Partner",
+    "exit": "Ausstieg",
+    "milestones": "Auszahlung in Etappen",
+    "milestonesNote": "Jede Etappe wird nach Erfüllung ihrer Bedingung auf das Bankkonto des Projekts gezahlt, nie über die Plattform.",
+    "milestoneLabel": "Etappe {n}, {condition}",
+    "risks": "Offengelegte Risiken",
+    "debts": "Schulden und Streitigkeiten",
+    "qaTitle": "Fragen und Antworten",
+    "qaNote": "Für alle verifizierten Investoren sichtbar. Vertrauliche Fragen gehen nach angenommener Kontaktanfrage als private Nachricht.",
+    "qaEmpty": "Noch keine Fragen. Stellen Sie die erste.",
+    "askLabel": "Öffentliche Frage stellen",
+    "askButton": "Frage veröffentlichen",
+    "awaiting": "Wartet auf Antwort des Projektinhabers",
+    "ownerAnswer": "Projektinhaber",
+    "answerLabel": "Ihre Antwort",
+    "answerButton": "Antwort veröffentlichen",
+    "interestTitle": "Unverbindliches Interesse",
+    "interestAmount": "Betrag",
+    "interestButton": "Interesse anmelden",
+    "interestUpdate": "Interesse ändern",
+    "interestYours": "Ihr angemeldetes Interesse: {amount}",
+    "introButton": "Kontakt zum Projektinhaber anfragen",
+    "introSent": "Kontaktanfrage gesendet. Sie werden benachrichtigt, sobald der Inhaber antwortet.",
+    "disclaimer": "Eine Interessensanmeldung ist mit keiner Zahlung verbunden. Die Plattform verwahrt keine Gelder und garantiert keine Investitionen. Sie können Ihr gesamtes Kapital verlieren.",
+    "loginToAct": "Melden Sie sich an, um Interesse anzumelden, Fragen zu stellen oder Kontakt anzufragen.",
+    "investorsOnly": "Interesse und Kontaktanfragen sind verifizierten Investorenkonten vorbehalten.",
+    "needsVerification": "Bestätigen Sie Ihre Identität (Stufe 1), um Projektinhaber zu kontaktieren.",
+    "notPublished": "Dieses Projekt ist nicht veröffentlicht. Nur Inhaber und Administration sehen es.",
+    "reviewNote": "Hinweis der Prüfung"
+  },
+  "auth": {
+    "loginTitle": "Anmelden",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "loginButton": "Anmelden",
+    "noAccount": "Noch kein Konto?",
+    "haveAccount": "Bereits ein Konto?",
+    "registerTitle": "Konto erstellen",
+    "stepBasics": "Grunddaten",
+    "stepRole": "Kontoart",
+    "stepProfile": "Profil",
+    "stepConsents": "Zustimmungen",
+    "username": "Benutzername",
+    "phone": "Mobil- oder WhatsApp-Nummer",
+    "country": "Wohnsitzland",
+    "city": "Stadt",
+    "next": "Weiter",
+    "back": "Zurück",
+    "create": "Konto erstellen",
+    "chooseRole": "Welche Rolle haben Sie auf der Plattform?",
+    "investor": {
+      "title": "Investorenprofil",
+      "type": "Art des Investors",
+      "types": {
+        "individual": "Privatperson",
+        "company": "Unternehmen",
+        "fund": "Fonds",
+        "group": "Diaspora-Gruppe"
+      },
+      "budget": "Verfügbare Investitionssumme",
+      "budgets": {
+        "0-10000": "Unter 10.000 $",
+        "10000-50000": "10.000 – 50.000 $",
+        "50000-250000": "50.000 – 250.000 $",
+        "250000-2000000": "Über 250.000 $"
+      },
+      "experience": "Investitionserfahrung",
+      "experiences": {
+        "first": "Erste Investition",
+        "few": "Ein bis drei Beteiligungen",
+        "many": "Mehr als drei"
+      },
+      "sectors": "Bevorzugte Branchen",
+      "governorates": "Bevorzugte Gouvernements",
+      "stages": "Bevorzugte Projektphasen",
+      "partnerTypes": "Art der Beteiligung",
+      "horizon": "Erwartete Anlagedauer",
+      "horizons": {
+        "short": "Bis zwei Jahre",
+        "mid": "Zwei bis fünf Jahre",
+        "long": "Über fünf Jahre"
+      },
+      "risk": "Risikobereitschaft",
+      "risks": {
+        "low": "Gering",
+        "medium": "Mittel",
+        "high": "Hoch"
+      },
+      "funds": "Herkunft der Mittel",
+      "fundsOptions": {
+        "salary": "Arbeitseinkommen",
+        "business": "Unternehmensgewinne",
+        "savings": "Ersparnisse",
+        "inheritance": "Erbschaft"
+      },
+      "anyHint": "Lassen Sie Optionen leer, um „beliebig“ zu wählen."
+    },
+    "owner": {
+      "title": "Profil des Projektinhabers",
+      "stage": "Stand Ihres Projekts",
+      "legalForm": "Rechtsform",
+      "legalForms": {
+        "individual": "Einzelperson",
+        "company": "Eingetragenes Unternehmen",
+        "registering": "In Gründung"
+      },
+      "field": "Tätigkeitsbereich",
+      "experience": "Jahre Erfahrung",
+      "experiences": {
+        "lt2": "Unter zwei Jahren",
+        "2to5": "2 – 5",
+        "gt5": "Über 5"
+      },
+      "governorate": "Gouvernement",
+      "hasLicense": "Das Projekt hat eine Lizenz oder einen Handelsregistereintrag"
+    },
+    "effort": {
+      "title": "Profil des Arbeitspartners",
+      "skills": "Beruf, Fähigkeiten und Zertifikate",
+      "availability": "Verfügbarkeit",
+      "availabilities": {
+        "full": "Vollzeit",
+        "part": "Teilzeit"
+      }
+    },
+    "professional": {
+      "advisorTitle": "Profil als Berater oder Mentor",
+      "lawyerTitle": "Anwaltsprofil",
+      "specialty": "Fachgebiet",
+      "years": "Jahre Erfahrung",
+      "yearsOptions": {
+        "lt5": "Unter 5",
+        "5to10": "5 – 10",
+        "gt10": "Über 10"
+      },
+      "qualification": "Qualifikation oder Berufszertifikat",
+      "languages": "Sprachen",
+      "references": "Zwei berufliche Referenzen (Name und Telefonnummer)",
+      "profileUrl": "Link zum Berufsprofil",
+      "barAssociation": "Anwaltskammer",
+      "barNumber": "Registernummer",
+      "barBranch": "Zweigstelle oder Gouvernement",
+      "insurance": "Ich habe eine Berufshaftpflichtversicherung",
+      "pendingNote": "Berufliche Konten werden freigeschaltet, nachdem das Plattformteam Zertifikat oder Kammereintrag geprüft hat."
+    },
+    "consents": {
+      "TERMS": "Ich akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung.",
+      "RISK_DISCLOSURE": "Mir ist bewusst, dass eine Investition zum Totalverlust führen kann und die Plattform nichts garantiert.",
+      "SANCTIONS_AND_FUNDS": "Ich bestätige, dass ich auf keiner Sanktionsliste stehe und meine Mittel aus rechtmäßiger Quelle stammen.",
+      "NON_CIRCUMVENTION": "Ich informiere die Plattform, wenn ich mit jemandem einen Vertrag schließe, den ich über sie kennengelernt habe.",
+      "PROFESSIONAL_CONFIDENTIALITY": "Ich wahre die berufliche Verschwiegenheit und lege Interessenkonflikte offen, bevor ich einen Auftrag annehme."
+    },
+    "errors": {
+      "invalid": "E-Mail oder Passwort ist falsch.",
+      "emailTaken": "Diese E-Mail ist bereits registriert.",
+      "usernameTaken": "Dieser Benutzername ist vergeben.",
+      "required": "Füllen Sie die Pflichtfelder aus.",
+      "passwordShort": "Das Passwort braucht mindestens 10 Zeichen.",
+      "consents": "Bitte stimmen Sie allen Erklärungen zu.",
+      "generic": "Speichern nicht möglich. Prüfen Sie die Angaben und versuchen Sie es erneut.",
+      "rateLimited": "Zu viele Versuche. Warten Sie 15 Minuten und versuchen Sie es erneut."
+    }
+  },
+  "dashboard": {
+    "welcome": "Willkommen, {name}",
+    "roleLine": "Kontoart: {role}. Verifizierungsstufe: {level}.",
+    "pending": "Ihr berufliches Konto wartet auf die Freigabe durch das Plattformteam. Sie werden benachrichtigt, sobald es aktiv ist.",
+    "verifyCta": "Verifizierungsstufe 0: Laden Sie Ihren Ausweis hoch, um Nachrichten freizuschalten. Der Dokumenten-Upload kommt mit der nächsten Version.",
+    "myProjects": "Meine Projekte",
+    "newProject": "Neues Projekt",
+    "noProjects": "Sie haben noch kein Projekt erstellt.",
+    "saved": "Gemerkte Projekte",
+    "noSaved": "Sie haben noch keine Projekte gemerkt.",
+    "interests": "Mein angemeldetes Interesse",
+    "noInterests": "Sie haben noch kein Interesse angemeldet.",
+    "questions": "Fragen, die auf Ihre Antwort warten",
+    "noQuestions": "Keine offenen Fragen.",
+    "professionalSoon": "Serviceanfragen erscheinen hier, sobald Ihr Konto aktiv ist."
+  },
+  "newProject": {
+    "title": "Neues Projekt",
+    "intro": "Das Plattformteam prüft jedes Projekt vor der Veröffentlichung. Schreiben Sie ehrlich und klar: Investoren lesen die Risiken vor den Zahlen.",
+    "name": "Projektname",
+    "summary": "Zusammenfassung in einem Satz",
+    "description": "Beschreibung: Problem, Lösung und Produkt",
+    "sector": "Branche",
+    "governorate": "Gouvernement",
+    "city": "Stadt oder Gebiet",
+    "stage": "Projektphase",
+    "capital": "Benötigtes Kapital in US-Dollar",
+    "partnerType": "Gesuchter Partner",
+    "dealForm": "Partnerschaftsform",
+    "offer": "Ihr Angebot im Gegenzug (Anteil, Rendite, Dauer)",
+    "exit": "Ausstiegsplan",
+    "risks": "Bekannte Risiken",
+    "debts": "Schulden und Streitigkeiten (Pflicht bei angeschlagenen Projekten)",
+    "founded": "Gründungsjahr",
+    "employees": "Beschäftigte",
+    "premises": "Räumlichkeiten",
+    "licensed": "Das Projekt ist lizenziert",
+    "milestonesTitle": "Finanzierungsetappen",
+    "milestonesHint": "Bis zu drei Etappen. Ihre Summe muss dem benötigten Kapital entsprechen.",
+    "milestoneTitle": "Posten",
+    "milestoneAmount": "Betrag",
+    "milestoneCondition": "Auszahlungsbedingung",
+    "submit": "Zur Prüfung senden",
+    "errors": {
+      "milestonesSum": "Die Etappen ergeben nicht das benötigte Kapital.",
+      "debts": "Angeschlagene Projekte müssen ihre Schulden offenlegen."
+    }
+  },
+  "admin": {
+    "title": "Verwaltung",
+    "pendingReview": "Wartet auf Prüfung",
+    "published": "Veröffentlicht",
+    "changes": "Änderungen angefordert",
+    "rejected": "Abgelehnt",
+    "queue": "Projektprüfung",
+    "queueEmpty": "Keine Projekte warten auf Prüfung.",
+    "note": "Hinweis an den Projektinhaber",
+    "approve": "Freigeben und veröffentlichen",
+    "requestChanges": "Änderungen anfordern",
+    "reject": "Ablehnen",
+    "professionals": "Freigabe beruflicher Konten",
+    "professionalsEmpty": "Keine beruflichen Konten warten auf Freigabe.",
+    "approveProfessional": "Freigeben",
+    "settings": "Oberflächeneinstellungen",
+    "flagBanner": "Flaggenband am Seitenende",
+    "flagBannerHint": "Zeigt die Flagge der Arabischen Republik Syrien als wehendes Band hinter der Fußzeile jeder Seite. Hier ausschalten, um es von der gesamten Plattform zu entfernen.",
+    "visitorTour": "Rundgang für Erstbesucher",
+    "visitorTourHint": "Zeigt beim ersten Besuch eine Einladung zum Rundgang auf der Startseite.",
+    "accountGuide": "Kontoleitfaden nach der Registrierung",
+    "accountGuideHint": "Öffnet den Kontoleitfaden und seinen Rundgang direkt nach jeder Kontoerstellung.",
+    "on": "An",
+    "off": "Aus",
+    "audit": "Prüfprotokoll",
+    "auditEmpty": "Noch keine Aktionen."
+  }
+}

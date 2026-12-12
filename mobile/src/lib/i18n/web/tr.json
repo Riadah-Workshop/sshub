@@ -1,0 +1,467 @@
+{
+  "meta": {
+    "title": "SShub, tutkuyu fırsatla buluşturan platform",
+    "description": "Yurt içindeki ve yurt dışındaki Suriyeli yatırımcıları Suriye'deki projeler, fikirler ve uzmanlıkla buluşturan platform."
+  },
+  "nav": {
+    "tagline": "Tutkuyu fırsatla buluşturan platform",
+    "projects": "Projeler",
+    "services": "Hizmetler",
+    "dashboard": "Hesabım",
+    "admin": "Yönetim",
+    "login": "Giriş yap",
+    "register": "Hesap oluştur",
+    "logout": "Çıkış yap",
+    "language": "Dil"
+  },
+  "footer": {
+    "disclaimer": "Platform tarafları tanıştırır. Yatırımları garanti etmez ve hiçbir zaman para tutmaz.",
+    "terms": "Kullanım koşulları",
+    "privacy": "Gizlilik politikası",
+    "risk": "Risk bildirimi"
+  },
+  "flag": {
+    "label": "Suriye Arap Cumhuriyeti bayrağı"
+  },
+  "home": {
+    "heroTitle": "Bin yarım kalmış proje yerine yüz başarılı proje",
+    "heroText": "SShub, yurt dışındaki ve yurt içindeki Suriyelileri Suriye'deki projeler, fikirler ve uzmanlıkla buluşturur. Her hesap doğrulanır, her proje yayından önce incelenir ve ortaklıktan sonra takip edilir.",
+    "ctaInvestor": "Yatırımcı veya finansörüm",
+    "ctaOwner": "Projem, fikrim veya uzmanlığım var",
+    "trust": [
+      "Her hesabın arkasında doğrulanmış bir kimlik",
+      "Her proje yayından önce incelenir, istenirse yerinde ziyaret yapılır",
+      "Taraflar arasındaki para yalnızca lisanslı bankalar üzerinden aktarılır"
+    ],
+    "mapLabel": "Gurbet şehirlerini Suriye illerine bağlayan çizgiler",
+    "legendAbroad": "Gurbet şehirlerindeki yatırımcılar",
+    "legendInside": "Suriye içindeki projeler",
+    "cities": {
+      "berlin": "Berlin",
+      "istanbul": "İstanbul",
+      "toronto": "Toronto",
+      "dubai": "Dubai",
+      "riyadh": "Riyad",
+      "amman": "Amman"
+    },
+    "howTitle": "Platform nasıl çalışır",
+    "steps": [
+      {
+        "title": "Hesabını oluştur ve kimliğini doğrula",
+        "text": "Yatırımcı, proje sahibi, emek ortağı, danışman veya avukat."
+      },
+      {
+        "title": "Profiline uyan projeler sana gelsin",
+        "text": "Sektör, il, tutar ve ortaklık türüne göre."
+      },
+      {
+        "title": "Tanışma iste ve gizlilik sözleşmesini imzala",
+        "text": "Fizibilite çalışması, mali tablolar ve ruhsatlar sana açılır."
+      },
+      {
+        "title": "Sözleşmeyi imzala ve raporları takip et",
+        "text": "Onaylı bir avukatla, ardından projeden zorunlu üç aylık rapor."
+      }
+    ],
+    "servicesTitle": "Platform hizmetleri",
+    "soon": "Yakında",
+    "services": {
+      "investment": {
+        "title": "Yatırım",
+        "text": "Tüm illerde faaliyetteki, erken aşamadaki, fikir aşamasındaki ve zor durumdaki projeler; küçük yatırımcıları bir araya getiren lider yatırımcıyla.",
+        "cta": "Projelere göz at"
+      },
+      "accelerator": {
+        "title": "Hızlandırıcı",
+        "text": "Her projeye bir mentor atanan, yatırımcılar önünde sunum günüyle biten dönemli program.",
+        "cta": "İlgini kaydet"
+      },
+      "incubator": {
+        "title": "Kuluçka merkezi",
+        "text": "Kuruluştan önceki fikir sahipleri için: fikrin önceliğini kanıtlayan zaman damgası, fizibilite ve mentorluk.",
+        "cta": "Fikrini kaydet"
+      },
+      "consulting": {
+        "title": "Danışmanlık",
+        "text": "Finans, fizibilite, pazarlama, ihracat ve teknolojide onaylı danışmanlar.",
+        "cta": "Danışman olarak katıl"
+      },
+      "legal": {
+        "title": "Hukuki hizmetler",
+        "text": "Ortaklık sözleşmeleri, şirket kuruluşu ve yatırım izni için baroya kayıtlı avukatlar.",
+        "cta": "Avukat olarak katıl"
+      },
+      "crowdfunding": {
+        "title": "Kitle fonlaması",
+        "text": "Lisanstan sonra açılacak. Şimdi mevcut: her projeye bağlayıcı olmayan toplu ilgi."
+      }
+    }
+  },
+  "projects": {
+    "title": "Mevcut projeler",
+    "count": "Proje sayısı: {count}",
+    "stage": "Proje aşaması",
+    "all": "Tümü",
+    "governorate": "İl",
+    "allGovernorates": "Tüm iller",
+    "partner": "Aranan ortak",
+    "allPartners": "Tüm türler",
+    "capitalMax": "Sermaye üst sınırı",
+    "noLimit": "Sınırsız",
+    "apply": "Sonuçları göster",
+    "sortMatch": "Profilime en uygunlar önce",
+    "empty": "Bu filtrelere uyan proje yok. Daha fazlasını görmek için ili veya tutarı genişlet.",
+    "interestOf": "İlgi {pledged} / {capital}",
+    "interested": "İlgilenen yatırımcı: {count}",
+    "match": "%{score} uyum",
+    "details": "Ayrıntıları gör",
+    "save": "Projeyi kaydet",
+    "unsave": "Kayıtlılardan çıkar"
+  },
+  "labels": {
+    "stage": {
+      "IDEA": "Fikir",
+      "EARLY": "Erken aşama",
+      "FEASIBILITY": "Fizibilitesi hazır",
+      "EXISTING": "Faaliyette",
+      "STRUGGLING": "Zor durumda"
+    },
+    "partner": {
+      "CAPITAL_ONLY": "Yalnızca sermaye",
+      "FUNDING_PARTNER": "Finansman ortağı",
+      "EFFORT_PARTNER": "Emek ortağı",
+      "EXPERTISE_PARTNER": "Uzmanlık ortağı",
+      "LABOR": "İş gücü"
+    },
+    "deal": {
+      "MUSHARAKA": "Müşareke",
+      "MUDARABA": "Mudaraba",
+      "EQUITY": "Hisse",
+      "PROFIT_SHARE": "Kâr payı",
+      "WAGE": "Ücret",
+      "OTHER": "Diğer"
+    },
+    "badge": {
+      "FIELD_VISIT": "Yerinde ziyaret",
+      "FEASIBILITY_APPROVED": "Onaylı fizibilite",
+      "REVENUE_VERIFIED": "Doğrulanmış gelir",
+      "LEAD_INVESTOR": "Lider yatırımcı",
+      "DEBTS_DISCLOSED": "Borçlar açıklandı",
+      "FROM_INCUBATOR": "Kuluçka merkezinden",
+      "FROM_ACCELERATOR": "Hızlandırıcıdan"
+    },
+    "status": {
+      "DRAFT": "Taslak",
+      "PENDING_REVIEW": "İncelemede",
+      "CHANGES_REQUESTED": "Düzeltme istendi",
+      "PUBLISHED": "Yayında",
+      "REJECTED": "Reddedildi",
+      "NEGOTIATING": "Görüşmede",
+      "PARTNERED": "Ortaklık imzalandı",
+      "CLOSED": "Kapandı"
+    },
+    "role": {
+      "ADMIN": "Yönetici",
+      "INVESTOR": "Yatırımcı veya finansör",
+      "OWNER": "Proje veya fikir sahibi",
+      "EFFORT": "Emek ortağı veya iş gücü",
+      "ADVISOR": "Danışman veya mentor",
+      "LAWYER": "Avukat veya hukuk danışmanı"
+    },
+    "roleHint": {
+      "INVESTOR": "Sermayen var ve proje arıyorsun",
+      "OWNER": "Ortağa ihtiyaç duyan bir fikir veya erken, faaliyetteki ya da zor durumdaki proje",
+      "EFFORT": "Paranla değil, emeğin ve uzmanlığınla katılırsın",
+      "ADVISOR": "Danışmanlık verir veya projelere mentorluk yaparsın",
+      "LAWYER": "Platform kullanıcılarına hukuki hizmet verirsin"
+    },
+    "governorate": {
+      "damascus": "Şam",
+      "rif-dimashq": "Şam Kırsalı",
+      "aleppo": "Halep",
+      "homs": "Humus",
+      "hama": "Hama",
+      "latakia": "Lazkiye",
+      "tartus": "Tartus",
+      "idlib": "İdlib",
+      "deir-ez-zor": "Deyrizor",
+      "raqqa": "Rakka",
+      "hasakah": "Haseke",
+      "daraa": "Dera",
+      "suwayda": "Süveyda",
+      "quneitra": "Kuneytra"
+    },
+    "sector": {
+      "food": "Gıda işleme",
+      "industry": "Sanayi",
+      "textile": "Tekstil",
+      "agriculture": "Tarım",
+      "technology": "Teknoloji",
+      "health": "Sağlık",
+      "energy": "Enerji",
+      "trade": "Ticaret",
+      "education": "Eğitim",
+      "construction": "İnşaat",
+      "tourism": "Turizm",
+      "services": "Hizmetler"
+    }
+  },
+  "project": {
+    "back": "Projelere dön",
+    "capitalRequired": "Gereken sermaye",
+    "partnerNeeded": "Aranan ortak",
+    "dealForm": "Ortaklık biçimi",
+    "investmentLicense": "Yatırım izni için uygun",
+    "yes": "Evet",
+    "no": "Hayır",
+    "underReview": "Değerlendiriliyor",
+    "current": "Mevcut durum",
+    "founded": "Kuruluş yılı",
+    "employees": "Çalışan sayısı",
+    "licensed": "Ruhsatlı",
+    "premises": "İşyeri",
+    "premisesValue": {
+      "owned": "Mülk",
+      "rented": "Kira",
+      "none": "Yok"
+    },
+    "about": "Proje hakkında",
+    "offer": "Ortağa teklif",
+    "exit": "Çıkış",
+    "milestones": "Aşamalı finansman",
+    "milestonesNote": "Her aşama, koşulu sağlandığında platform üzerinden değil, doğrudan projenin banka hesabına ödenir.",
+    "milestoneLabel": "{n}. aşama, {condition}",
+    "risks": "Açıklanan riskler",
+    "debts": "Borçlar ve uyuşmazlıklar",
+    "qaTitle": "Sorular ve cevaplar",
+    "qaNote": "Tüm doğrulanmış yatırımcılar görebilir. Gizli sorular, tanışma kabul edildikten sonra özel mesajla gönderilir.",
+    "qaEmpty": "Henüz soru yok. İlk soran sen ol.",
+    "askLabel": "Herkese açık soru sor",
+    "askButton": "Soruyu yayınla",
+    "awaiting": "Proje sahibinin cevabı bekleniyor",
+    "ownerAnswer": "Proje sahibi",
+    "answerLabel": "Cevabın",
+    "answerButton": "Cevabı yayınla",
+    "interestTitle": "Bağlayıcı olmayan ilgi",
+    "interestAmount": "Tutar",
+    "interestButton": "İlgimi kaydet",
+    "interestUpdate": "İlgimi güncelle",
+    "interestYours": "Kayıtlı ilgin: {amount}",
+    "introButton": "Proje sahibiyle tanışma iste",
+    "introSent": "Tanışma isteği gönderildi. Proje sahibi cevap verince bildirim alacaksın.",
+    "disclaimer": "İlgi kaydetmek ödeme gerektirmez. Platform para tutmaz ve yatırımları garanti etmez. Sermayenin tamamını kaybedebilirsin.",
+    "loginToAct": "İlgi kaydetmek, soru sormak veya tanışma istemek için giriş yap.",
+    "investorsOnly": "İlgi kaydetmek ve tanışma istemek doğrulanmış yatırımcı hesaplarına açıktır.",
+    "needsVerification": "Proje sahipleriyle iletişim kurmak için kimliğini doğrula (1. seviye).",
+    "notPublished": "Bu proje yayında değil. Yalnızca sahibi ve yöneticiler görebilir.",
+    "reviewNote": "İnceleyenin notu"
+  },
+  "auth": {
+    "loginTitle": "Giriş yap",
+    "email": "E-posta",
+    "password": "Şifre",
+    "loginButton": "Giriş yap",
+    "noAccount": "Hesabın yok mu?",
+    "haveAccount": "Hesabın var mı?",
+    "registerTitle": "Hesap oluştur",
+    "stepBasics": "Temel bilgiler",
+    "stepRole": "Hesap türü",
+    "stepProfile": "Profil",
+    "stepConsents": "Onaylar",
+    "username": "Kullanıcı adı",
+    "phone": "Cep telefonu veya WhatsApp numarası",
+    "country": "İkamet ülkesi",
+    "city": "Şehir",
+    "next": "İleri",
+    "back": "Geri",
+    "create": "Hesabı oluştur",
+    "chooseRole": "Platformdaki rolün ne?",
+    "investor": {
+      "title": "Yatırımcı profili",
+      "type": "Yatırımcı türü",
+      "types": {
+        "individual": "Bireysel",
+        "company": "Şirket",
+        "fund": "Fon",
+        "group": "Gurbetçi grubu"
+      },
+      "budget": "Ayrılabilecek yatırım tutarı",
+      "budgets": {
+        "0-10000": "10.000 $ altı",
+        "10000-50000": "10.000 – 50.000 $",
+        "50000-250000": "50.000 – 250.000 $",
+        "250000-2000000": "250.000 $ üzeri"
+      },
+      "experience": "Yatırım deneyimi",
+      "experiences": {
+        "first": "İlk yatırım",
+        "few": "Bir ila üç işlem",
+        "many": "Üçten fazla"
+      },
+      "sectors": "Tercih edilen sektörler",
+      "governorates": "Tercih edilen iller",
+      "stages": "Tercih edilen proje aşamaları",
+      "partnerTypes": "Katılım biçimi",
+      "horizon": "Beklenen yatırım süresi",
+      "horizons": {
+        "short": "İki yıla kadar",
+        "mid": "İki ila beş yıl",
+        "long": "Beş yıldan fazla"
+      },
+      "risk": "Risk toleransı",
+      "risks": {
+        "low": "Düşük",
+        "medium": "Orta",
+        "high": "Yüksek"
+      },
+      "funds": "Fonların kaynağı",
+      "fundsOptions": {
+        "salary": "Çalışma geliri",
+        "business": "Ticari kâr",
+        "savings": "Birikim",
+        "inheritance": "Miras"
+      },
+      "anyHint": "\"Herhangi biri\" anlamında seçenekleri boş bırak."
+    },
+    "owner": {
+      "title": "Proje sahibi profili",
+      "stage": "Projenin durumu",
+      "legalForm": "Hukuki yapı",
+      "legalForms": {
+        "individual": "Bireysel",
+        "company": "Kayıtlı şirket",
+        "registering": "Kayıt aşamasında"
+      },
+      "field": "Çalışma alanı",
+      "experience": "Deneyim yılı",
+      "experiences": {
+        "lt2": "İki yıldan az",
+        "2to5": "2 – 5",
+        "gt5": "5'ten fazla"
+      },
+      "governorate": "İl",
+      "hasLicense": "Projenin ruhsatı veya ticaret sicili var"
+    },
+    "effort": {
+      "title": "Emek ortağı profili",
+      "skills": "Meslek, beceriler ve sertifikalar",
+      "availability": "Müsaitlik",
+      "availabilities": {
+        "full": "Tam zamanlı",
+        "part": "Yarı zamanlı"
+      }
+    },
+    "professional": {
+      "advisorTitle": "Danışman veya mentor profili",
+      "lawyerTitle": "Avukat profili",
+      "specialty": "Uzmanlık alanı",
+      "years": "Deneyim yılı",
+      "yearsOptions": {
+        "lt5": "5'ten az",
+        "5to10": "5 – 10",
+        "gt10": "10'dan fazla"
+      },
+      "qualification": "Mesleki yeterlilik veya sertifika",
+      "languages": "Diller",
+      "references": "İki mesleki referans (ad ve iletişim numarası)",
+      "profileUrl": "Mesleki profil bağlantısı",
+      "barAssociation": "Baro",
+      "barNumber": "Sicil numarası",
+      "barBranch": "Şube veya il",
+      "insurance": "Mesleki sorumluluk sigortam var",
+      "pendingNote": "Mesleki hesaplar, platform ekibi sertifikayı veya baro kaydını doğruladıktan sonra etkinleşir."
+    },
+    "consents": {
+      "TERMS": "Kullanım koşullarını ve gizlilik politikasını kabul ediyorum.",
+      "RISK_DISCLOSURE": "Yatırımın tüm sermayenin kaybıyla sonuçlanabileceğini ve platformun hiçbir garanti vermediğini anlıyorum.",
+      "SANCTIONS_AND_FUNDS": "Hiçbir yaptırım listesinde olmadığımı ve fonlarımın meşru bir kaynaktan geldiğini beyan ederim.",
+      "NON_CIRCUMVENTION": "Platform aracılığıyla tanıştığım biriyle sözleşme yaptığımda platformu bilgilendireceğim.",
+      "PROFESSIONAL_CONFIDENTIALITY": "Meslek sırrını koruyacağım ve bir talebi kabul etmeden önce her türlü çıkar çatışmasını açıklayacağım."
+    },
+    "errors": {
+      "invalid": "E-posta veya şifre hatalı.",
+      "emailTaken": "Bu e-posta zaten kayıtlı.",
+      "usernameTaken": "Bu kullanıcı adı alınmış.",
+      "required": "Zorunlu alanları doldur.",
+      "passwordShort": "Şifre en az 10 karakter olmalı.",
+      "consents": "Tüm onayları kabul etmelisin.",
+      "generic": "Kaydedilemedi. Bilgileri kontrol edip tekrar dene.",
+      "rateLimited": "Çok fazla deneme. 15 dakika bekleyip tekrar dene."
+    }
+  },
+  "dashboard": {
+    "welcome": "Hoş geldin, {name}",
+    "roleLine": "Hesap türü: {role}. Doğrulama seviyesi: {level}.",
+    "pending": "Mesleki hesabın platform ekibinin onayını bekliyor. Etkinleşince bildirim alacaksın.",
+    "verifyCta": "Doğrulama seviyesi 0: mesajlaşmayı açmak için kimliğini yükle. Belge yükleme bir sonraki sürümde geliyor.",
+    "myProjects": "Projelerim",
+    "newProject": "Yeni proje",
+    "noProjects": "Henüz proje oluşturmadın.",
+    "saved": "Kaydedilen projeler",
+    "noSaved": "Henüz proje kaydetmedin.",
+    "interests": "Kayıtlı ilgilerim",
+    "noInterests": "Henüz ilgi kaydetmedin.",
+    "questions": "Cevabını bekleyen sorular",
+    "noQuestions": "Bekleyen soru yok.",
+    "professionalSoon": "Hesabın etkinleşince hizmet talepleri burada görünecek."
+  },
+  "newProject": {
+    "title": "Yeni proje",
+    "intro": "Platform ekibi her projeyi yayından önce inceler. Dürüst ve açık yaz: yatırımcılar rakamlardan önce riskleri okur.",
+    "name": "Proje adı",
+    "summary": "Tek cümlelik özet",
+    "description": "Açıklama: sorun, çözüm ve ürün",
+    "sector": "Sektör",
+    "governorate": "İl",
+    "city": "Şehir veya bölge",
+    "stage": "Proje aşaması",
+    "capital": "Gereken sermaye (ABD doları)",
+    "partnerType": "Aranan ortak",
+    "dealForm": "Ortaklık biçimi",
+    "offer": "Karşılığında teklifin (pay, getiri, süre)",
+    "exit": "Çıkış planı",
+    "risks": "Bildiğin riskler",
+    "debts": "Borçlar ve uyuşmazlıklar (zor durumdaki projeler için zorunlu)",
+    "founded": "Kuruluş yılı",
+    "employees": "Çalışan sayısı",
+    "premises": "İşyeri",
+    "licensed": "Proje ruhsatlı",
+    "milestonesTitle": "Finansman aşamaları",
+    "milestonesHint": "En fazla üç aşama. Toplamları gereken sermayeye eşit olmalı.",
+    "milestoneTitle": "Kalem",
+    "milestoneAmount": "Tutar",
+    "milestoneCondition": "Ödeme koşulu",
+    "submit": "İncelemeye gönder",
+    "errors": {
+      "milestonesSum": "Aşamaların toplamı gereken sermayeye eşit değil.",
+      "debts": "Zor durumdaki projeler borçlarını açıklamak zorundadır."
+    }
+  },
+  "admin": {
+    "title": "Yönetim paneli",
+    "pendingReview": "İnceleme bekliyor",
+    "published": "Yayında",
+    "changes": "Düzeltme istendi",
+    "rejected": "Reddedildi",
+    "queue": "Proje incelemesi",
+    "queueEmpty": "İnceleme bekleyen proje yok.",
+    "note": "Proje sahibine not",
+    "approve": "Onayla ve yayınla",
+    "requestChanges": "Düzeltme iste",
+    "reject": "Reddet",
+    "professionals": "Mesleki hesap onayı",
+    "professionalsEmpty": "Onay bekleyen mesleki hesap yok.",
+    "approveProfessional": "Onayla",
+    "settings": "Arayüz ayarları",
+    "flagBanner": "Sayfaların altındaki bayrak şeridi",
+    "flagBannerHint": "Suriye Arap Cumhuriyeti bayrağını her sayfanın alt bilgisinin arkasında dalgalı bir şerit olarak gösterir. Tüm platformdan kaldırmak için buradan kapat.",
+    "visitorTour": "İlk kez gelen ziyaretçiler için tur",
+    "visitorTourHint": "İlk ziyarette ana sayfada tur daveti gösterir.",
+    "accountGuide": "Kayıttan sonra hesap rehberi",
+    "accountGuideHint": "Herhangi bir hesap oluşturulduktan hemen sonra hesap rehberini ve turunu açar.",
+    "on": "Açık",
+    "off": "Kapalı",
+    "audit": "Denetim kaydı",
+    "auditEmpty": "Henüz işlem yok."
+  }
+}

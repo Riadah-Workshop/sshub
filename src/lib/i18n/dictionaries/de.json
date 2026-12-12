@@ -46,20 +46,55 @@
     },
     "howTitle": "So funktioniert die Plattform",
     "steps": [
-      { "title": "Konto erstellen und Identität bestätigen", "text": "Investor, Projektinhaber, Arbeitspartner, Berater oder Anwalt." },
-      { "title": "Passende Projekte erhalten", "text": "Nach Branche, Gouvernement, Betrag und Partnerschaftsform." },
-      { "title": "Kontakt anfragen und NDA unterzeichnen", "text": "Machbarkeitsstudie, Finanzberichte und Lizenzen werden für Sie freigeschaltet." },
-      { "title": "Vertrag unterzeichnen und Berichte verfolgen", "text": "Mit einer zugelassenen Anwältin oder einem Anwalt, danach ein verpflichtender Quartalsbericht des Projekts." }
+      {
+        "title": "Konto erstellen und Identität bestätigen",
+        "text": "Investor, Projektinhaber, Arbeitspartner, Berater oder Anwalt."
+      },
+      {
+        "title": "Passende Projekte erhalten",
+        "text": "Nach Branche, Gouvernement, Betrag und Partnerschaftsform."
+      },
+      {
+        "title": "Kontakt anfragen und NDA unterzeichnen",
+        "text": "Machbarkeitsstudie, Finanzberichte und Lizenzen werden für Sie freigeschaltet."
+      },
+      {
+        "title": "Vertrag unterzeichnen und Berichte verfolgen",
+        "text": "Mit einer zugelassenen Anwältin oder einem Anwalt, danach ein verpflichtender Quartalsbericht des Projekts."
+      }
     ],
     "servicesTitle": "Leistungen der Plattform",
     "soon": "Demnächst",
     "services": {
-      "investment": { "title": "Investition", "text": "Bestehende, junge, Ideen- und angeschlagene Projekte in allen Gouvernements, mit einem Lead-Investor, der kleinere Investoren mitnimmt.", "cta": "Projekte ansehen" },
-      "accelerator": { "title": "Accelerator", "text": "Ein Programm in Jahrgängen mit einem Mentor pro Projekt, das mit einem Demo Day vor Investoren endet.", "cta": "Interesse anmelden" },
-      "incubator": { "title": "Inkubator", "text": "Für Gründende vor der Gründung: ein Zeitstempel, der Ihre Idee als erste belegt, Machbarkeitsstudie und Mentoring.", "cta": "Idee registrieren" },
-      "consulting": { "title": "Beratung", "text": "Zugelassene Beraterinnen und Berater für Finanzen, Machbarkeit, Marketing, Export und Technologie.", "cta": "Als Berater beitreten" },
-      "legal": { "title": "Rechtsberatung", "text": "In der Anwaltskammer eingetragene Anwälte für Partnerschaftsverträge, Gründung und Investitionsgenehmigungen.", "cta": "Als Anwalt beitreten" },
-      "crowdfunding": { "title": "Crowdfunding", "text": "Wird nach der Lizenzierung freigeschaltet. Bereits jetzt: unverbindliches gemeinsames Interesse an jedem Projekt." }
+      "investment": {
+        "title": "Investition",
+        "text": "Bestehende, junge, Ideen- und angeschlagene Projekte in allen Gouvernements, mit einem Lead-Investor, der kleinere Investoren mitnimmt.",
+        "cta": "Projekte ansehen"
+      },
+      "accelerator": {
+        "title": "Accelerator",
+        "text": "Ein Programm in Jahrgängen mit einem Mentor pro Projekt, das mit einem Demo Day vor Investoren endet.",
+        "cta": "Interesse anmelden"
+      },
+      "incubator": {
+        "title": "Inkubator",
+        "text": "Für Gründende vor der Gründung: ein Zeitstempel, der Ihre Idee als erste belegt, Machbarkeitsstudie und Mentoring.",
+        "cta": "Idee registrieren"
+      },
+      "consulting": {
+        "title": "Beratung",
+        "text": "Zugelassene Beraterinnen und Berater für Finanzen, Machbarkeit, Marketing, Export und Technologie.",
+        "cta": "Als Berater beitreten"
+      },
+      "legal": {
+        "title": "Rechtsberatung",
+        "text": "In der Anwaltskammer eingetragene Anwälte für Partnerschaftsverträge, Gründung und Investitionsgenehmigungen.",
+        "cta": "Als Anwalt beitreten"
+      },
+      "crowdfunding": {
+        "title": "Crowdfunding",
+        "text": "Wird nach der Lizenzierung freigeschaltet. Bereits jetzt: unverbindliches gemeinsames Interesse an jedem Projekt."
+      }
     }
   },
   "projects": {
@@ -185,7 +220,11 @@
     "employees": "Beschäftigte",
     "licensed": "Lizenziert",
     "premises": "Räumlichkeiten",
-    "premisesValue": { "owned": "Eigentum", "rented": "Gemietet", "none": "Keine" },
+    "premisesValue": {
+      "owned": "Eigentum",
+      "rented": "Gemietet",
+      "none": "Keine"
+    },
     "about": "Über das Projekt",
     "offer": "Angebot an den Partner",
     "exit": "Ausstieg",
@@ -240,31 +279,66 @@
     "investor": {
       "title": "Investorenprofil",
       "type": "Art des Investors",
-      "types": { "individual": "Privatperson", "company": "Unternehmen", "fund": "Fonds", "group": "Diaspora-Gruppe" },
+      "types": {
+        "individual": "Privatperson",
+        "company": "Unternehmen",
+        "fund": "Fonds",
+        "group": "Diaspora-Gruppe"
+      },
       "budget": "Verfügbare Investitionssumme",
-      "budgets": { "0-10000": "Unter 10.000 $", "10000-50000": "10.000 – 50.000 $", "50000-250000": "50.000 – 250.000 $", "250000-2000000": "Über 250.000 $" },
+      "budgets": {
+        "0-10000": "Unter 10.000 $",
+        "10000-50000": "10.000 – 50.000 $",
+        "50000-250000": "50.000 – 250.000 $",
+        "250000-2000000": "Über 250.000 $"
+      },
       "experience": "Investitionserfahrung",
-      "experiences": { "first": "Erste Investition", "few": "Ein bis drei Beteiligungen", "many": "Mehr als drei" },
+      "experiences": {
+        "first": "Erste Investition",
+        "few": "Ein bis drei Beteiligungen",
+        "many": "Mehr als drei"
+      },
       "sectors": "Bevorzugte Branchen",
       "governorates": "Bevorzugte Gouvernements",
       "stages": "Bevorzugte Projektphasen",
       "partnerTypes": "Art der Beteiligung",
       "horizon": "Erwartete Anlagedauer",
-      "horizons": { "short": "Bis zwei Jahre", "mid": "Zwei bis fünf Jahre", "long": "Über fünf Jahre" },
+      "horizons": {
+        "short": "Bis zwei Jahre",
+        "mid": "Zwei bis fünf Jahre",
+        "long": "Über fünf Jahre"
+      },
       "risk": "Risikobereitschaft",
-      "risks": { "low": "Gering", "medium": "Mittel", "high": "Hoch" },
+      "risks": {
+        "low": "Gering",
+        "medium": "Mittel",
+        "high": "Hoch"
+      },
       "funds": "Herkunft der Mittel",
-      "fundsOptions": { "salary": "Arbeitseinkommen", "business": "Unternehmensgewinne", "savings": "Ersparnisse", "inheritance": "Erbschaft" },
+      "fundsOptions": {
+        "salary": "Arbeitseinkommen",
+        "business": "Unternehmensgewinne",
+        "savings": "Ersparnisse",
+        "inheritance": "Erbschaft"
+      },
       "anyHint": "Lassen Sie Optionen leer, um „beliebig“ zu wählen."
     },
     "owner": {
       "title": "Profil des Projektinhabers",
       "stage": "Stand Ihres Projekts",
       "legalForm": "Rechtsform",
-      "legalForms": { "individual": "Einzelperson", "company": "Eingetragenes Unternehmen", "registering": "In Gründung" },
+      "legalForms": {
+        "individual": "Einzelperson",
+        "company": "Eingetragenes Unternehmen",
+        "registering": "In Gründung"
+      },
       "field": "Tätigkeitsbereich",
       "experience": "Jahre Erfahrung",
-      "experiences": { "lt2": "Unter zwei Jahren", "2to5": "2 – 5", "gt5": "Über 5" },
+      "experiences": {
+        "lt2": "Unter zwei Jahren",
+        "2to5": "2 – 5",
+        "gt5": "Über 5"
+      },
       "governorate": "Gouvernement",
       "hasLicense": "Das Projekt hat eine Lizenz oder einen Handelsregistereintrag"
     },
@@ -272,14 +346,21 @@
       "title": "Profil des Arbeitspartners",
       "skills": "Beruf, Fähigkeiten und Zertifikate",
       "availability": "Verfügbarkeit",
-      "availabilities": { "full": "Vollzeit", "part": "Teilzeit" }
+      "availabilities": {
+        "full": "Vollzeit",
+        "part": "Teilzeit"
+      }
     },
     "professional": {
       "advisorTitle": "Profil als Berater oder Mentor",
       "lawyerTitle": "Anwaltsprofil",
       "specialty": "Fachgebiet",
       "years": "Jahre Erfahrung",
-      "yearsOptions": { "lt5": "Unter 5", "5to10": "5 – 10", "gt10": "Über 10" },
+      "yearsOptions": {
+        "lt5": "Unter 5",
+        "5to10": "5 – 10",
+        "gt10": "Über 10"
+      },
       "qualification": "Qualifikation oder Berufszertifikat",
       "languages": "Sprachen",
       "references": "Zwei berufliche Referenzen (Name und Telefonnummer)",
@@ -304,7 +385,8 @@
       "required": "Füllen Sie die Pflichtfelder aus.",
       "passwordShort": "Das Passwort braucht mindestens 10 Zeichen.",
       "consents": "Bitte stimmen Sie allen Erklärungen zu.",
-      "generic": "Speichern nicht möglich. Prüfen Sie die Angaben und versuchen Sie es erneut."
+      "generic": "Speichern nicht möglich. Prüfen Sie die Angaben und versuchen Sie es erneut.",
+      "rateLimited": "Zu viele Versuche. Warten Sie 15 Minuten und versuchen Sie es erneut."
     }
   },
   "dashboard": {

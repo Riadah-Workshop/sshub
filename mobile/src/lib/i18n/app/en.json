@@ -1,0 +1,110 @@
+{
+  "tabs": {
+    "home": "Home",
+    "projects": "Projects",
+    "saved": "Saved",
+    "mine": "My projects",
+    "review": "Review",
+    "account": "Account"
+  },
+  "welcome": {
+    "title": "A hundred successful projects instead of a thousand stalled ones",
+    "subtitle": "Discover verified projects inside Syria, or present yours to serious investors at home and abroad.",
+    "browse": "Browse projects without an account",
+    "login": "Log in",
+    "register": "Create account"
+  },
+  "unlock": {
+    "title": "Welcome back",
+    "subtitle": "Unlock your account with Face ID or your fingerprint.",
+    "button": "Unlock",
+    "usePassword": "Log in with password",
+    "prompt": "Unlock your SShub account",
+    "failed": "Couldn't verify. Try again or use your password."
+  },
+  "biometric": {
+    "faceId": "Face ID",
+    "fingerprint": "fingerprint",
+    "generic": "biometric unlock",
+    "offerTitle": "Faster log-in next time?",
+    "offerText": "Keep your log-in securely on this device and unlock it with {method}.",
+    "enable": "Turn on {method}",
+    "later": "Not now",
+    "toggle": "Log in with {method}",
+    "toggleHint": "Your log-in is stored encrypted on this device and opens only after verification.",
+    "unavailable": "Biometric unlock isn't available on this device or isn't set up in Settings."
+  },
+  "home": {
+    "greeting": "Hello, {name}",
+    "guest": "Welcome",
+    "forYou": "Best matches for you",
+    "newest": "Latest projects",
+    "seeAll": "See all",
+    "completeProfile": "Verify your identity to contact project owners.",
+    "ownerCta": "Present your project to investors",
+    "ownerCtaText": "The platform team reviews it, then it goes live.",
+    "newProject": "New project",
+    "pendingQuestions": "Questions waiting for your answer: {count}",
+    "adminQueue": "Projects waiting for your review: {count}",
+    "professionalPending": "Your professional account is waiting for approval.",
+    "howTitle": "How the platform works"
+  },
+  "filters": {
+    "title": "Filter projects",
+    "reset": "Clear",
+    "apply": "Show {count} projects",
+    "applyShort": "Show results",
+    "sortMatch": "Best match for my profile first",
+    "active": "Filters: {count}"
+  },
+  "account": {
+    "title": "Account",
+    "signedOutTitle": "Log in",
+    "signedOutText": "to save projects, register interest and ask questions.",
+    "language": "Language",
+    "languageRestart": "The app restarts to apply the language.",
+    "security": "Security",
+    "website": "Open the website for the full view",
+    "about": "About",
+    "version": "Version {version}",
+    "logout": "Log out",
+    "verification": "Verification level: {level}",
+    "status": "Account status",
+    "statusActive": "Active",
+    "statusPending": "Waiting for approval"
+  },
+  "common": {
+    "retry": "Try again",
+    "offline": "Couldn't reach the server. Check your connection.",
+    "loading": "Loading",
+    "cancel": "Cancel",
+    "done": "Done",
+    "close": "Close",
+    "choose": "Choose",
+    "saved": "Saved",
+    "removed": "Removed from saved",
+    "sent": "Sent",
+    "optional": "Optional",
+    "seeOnWebsite": "View on the website",
+    "share": "Share"
+  },
+  "manage": {
+    "title": "My projects",
+    "questions": "Questions waiting for your answer",
+    "answer": "Answer",
+    "adminTitle": "Review",
+    "queue": "Waiting for review",
+    "professionals": "Professional accounts waiting",
+    "settings": "Interface settings",
+    "audit": "Recent actions",
+    "decisionDone": "Decision saved"
+  },
+  "newProject": {
+    "step": "Step {n} of {total}",
+    "basics": "The project",
+    "money": "Funding and offer",
+    "risks": "Risks",
+    "milestones": "Funding stages",
+    "submitted": "Project submitted for review."
+  }
+}

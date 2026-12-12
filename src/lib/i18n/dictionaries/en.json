@@ -46,20 +46,55 @@
     },
     "howTitle": "How the platform works",
     "steps": [
-      { "title": "Create your account and verify your identity", "text": "Investor, project owner, effort partner, consultant or lawyer." },
-      { "title": "Get projects that match your profile", "text": "By sector, governorate, amount and partnership type." },
-      { "title": "Request an introduction and sign the NDA", "text": "The feasibility study, financial statements and licences open for you." },
-      { "title": "Sign the contract and follow the reports", "text": "With an approved lawyer, then a mandatory quarterly report from the project." }
+      {
+        "title": "Create your account and verify your identity",
+        "text": "Investor, project owner, effort partner, consultant or lawyer."
+      },
+      {
+        "title": "Get projects that match your profile",
+        "text": "By sector, governorate, amount and partnership type."
+      },
+      {
+        "title": "Request an introduction and sign the NDA",
+        "text": "The feasibility study, financial statements and licences open for you."
+      },
+      {
+        "title": "Sign the contract and follow the reports",
+        "text": "With an approved lawyer, then a mandatory quarterly report from the project."
+      }
     ],
     "servicesTitle": "Platform services",
     "soon": "Coming soon",
     "services": {
-      "investment": { "title": "Investment", "text": "Existing, early-stage, idea-stage and struggling projects across all governorates, with a lead investor who brings smaller investors along.", "cta": "Browse projects" },
-      "accelerator": { "title": "Business accelerator", "text": "A cohort programme with a mentor for each project, ending with a demo day in front of investors.", "cta": "Register interest" },
-      "incubator": { "title": "Business incubator", "text": "For founders before incorporation: a timestamp that proves your idea came first, a feasibility study and mentoring.", "cta": "Register your idea" },
-      "consulting": { "title": "Consulting", "text": "Approved consultants in finance, feasibility, marketing, export and technology.", "cta": "Join as a consultant" },
-      "legal": { "title": "Legal services", "text": "Bar-registered lawyers for partnership contracts, incorporation and investment licences.", "cta": "Join as a lawyer" },
-      "crowdfunding": { "title": "Crowdfunding", "text": "Switched on after licensing. Available now: non-binding group interest on any project." }
+      "investment": {
+        "title": "Investment",
+        "text": "Existing, early-stage, idea-stage and struggling projects across all governorates, with a lead investor who brings smaller investors along.",
+        "cta": "Browse projects"
+      },
+      "accelerator": {
+        "title": "Business accelerator",
+        "text": "A cohort programme with a mentor for each project, ending with a demo day in front of investors.",
+        "cta": "Register interest"
+      },
+      "incubator": {
+        "title": "Business incubator",
+        "text": "For founders before incorporation: a timestamp that proves your idea came first, a feasibility study and mentoring.",
+        "cta": "Register your idea"
+      },
+      "consulting": {
+        "title": "Consulting",
+        "text": "Approved consultants in finance, feasibility, marketing, export and technology.",
+        "cta": "Join as a consultant"
+      },
+      "legal": {
+        "title": "Legal services",
+        "text": "Bar-registered lawyers for partnership contracts, incorporation and investment licences.",
+        "cta": "Join as a lawyer"
+      },
+      "crowdfunding": {
+        "title": "Crowdfunding",
+        "text": "Switched on after licensing. Available now: non-binding group interest on any project."
+      }
     }
   },
   "projects": {
@@ -185,7 +220,11 @@
     "employees": "Employees",
     "licensed": "Licensed",
     "premises": "Premises",
-    "premisesValue": { "owned": "Owned", "rented": "Rented", "none": "None" },
+    "premisesValue": {
+      "owned": "Owned",
+      "rented": "Rented",
+      "none": "None"
+    },
     "about": "About the project",
     "offer": "Offer to the partner",
     "exit": "Exit",
@@ -240,31 +279,66 @@
     "investor": {
       "title": "Investor profile",
       "type": "Investor type",
-      "types": { "individual": "Individual", "company": "Company", "fund": "Fund", "group": "Diaspora group" },
+      "types": {
+        "individual": "Individual",
+        "company": "Company",
+        "fund": "Fund",
+        "group": "Diaspora group"
+      },
       "budget": "Available investment",
-      "budgets": { "0-10000": "Under $10,000", "10000-50000": "$10,000 – $50,000", "50000-250000": "$50,000 – $250,000", "250000-2000000": "Over $250,000" },
+      "budgets": {
+        "0-10000": "Under $10,000",
+        "10000-50000": "$10,000 – $50,000",
+        "50000-250000": "$50,000 – $250,000",
+        "250000-2000000": "Over $250,000"
+      },
       "experience": "Investment experience",
-      "experiences": { "first": "First investment", "few": "One to three deals", "many": "More than three" },
+      "experiences": {
+        "first": "First investment",
+        "few": "One to three deals",
+        "many": "More than three"
+      },
       "sectors": "Preferred sectors",
       "governorates": "Preferred governorates",
       "stages": "Preferred project stages",
       "partnerTypes": "How you want to participate",
       "horizon": "Expected investment horizon",
-      "horizons": { "short": "Up to two years", "mid": "Two to five years", "long": "Over five years" },
+      "horizons": {
+        "short": "Up to two years",
+        "mid": "Two to five years",
+        "long": "Over five years"
+      },
       "risk": "Risk tolerance",
-      "risks": { "low": "Low", "medium": "Medium", "high": "High" },
+      "risks": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
       "funds": "Source of funds",
-      "fundsOptions": { "salary": "Employment income", "business": "Business profits", "savings": "Savings", "inheritance": "Inheritance" },
+      "fundsOptions": {
+        "salary": "Employment income",
+        "business": "Business profits",
+        "savings": "Savings",
+        "inheritance": "Inheritance"
+      },
       "anyHint": "Leave options empty to mean \"any\"."
     },
     "owner": {
       "title": "Project owner profile",
       "stage": "Where your project stands",
       "legalForm": "Legal form",
-      "legalForms": { "individual": "Individual", "company": "Registered company", "registering": "Being registered" },
+      "legalForms": {
+        "individual": "Individual",
+        "company": "Registered company",
+        "registering": "Being registered"
+      },
       "field": "Field of work",
       "experience": "Years of experience",
-      "experiences": { "lt2": "Under two years", "2to5": "2 – 5", "gt5": "Over 5" },
+      "experiences": {
+        "lt2": "Under two years",
+        "2to5": "2 – 5",
+        "gt5": "Over 5"
+      },
       "governorate": "Governorate",
       "hasLicense": "The project has a licence or commercial registration"
     },
@@ -272,14 +346,21 @@
       "title": "Effort partner profile",
       "skills": "Profession, skills and certificates",
       "availability": "Availability",
-      "availabilities": { "full": "Full time", "part": "Part time" }
+      "availabilities": {
+        "full": "Full time",
+        "part": "Part time"
+      }
     },
     "professional": {
       "advisorTitle": "Consultant or mentor profile",
       "lawyerTitle": "Lawyer profile",
       "specialty": "Specialty or field of expertise",
       "years": "Years of experience",
-      "yearsOptions": { "lt5": "Under 5", "5to10": "5 – 10", "gt10": "Over 10" },
+      "yearsOptions": {
+        "lt5": "Under 5",
+        "5to10": "5 – 10",
+        "gt10": "Over 10"
+      },
       "qualification": "Qualification or professional certificate",
       "languages": "Languages",
       "references": "Two professional references (name and contact number)",
@@ -304,7 +385,8 @@
       "required": "Fill in the required fields.",
       "passwordShort": "The password needs at least 10 characters.",
       "consents": "You need to accept all the agreements.",
-      "generic": "Couldn't save. Check the details and try again."
+      "generic": "Couldn't save. Check the details and try again.",
+      "rateLimited": "Too many attempts. Wait 15 minutes and try again."
     }
   },
   "dashboard": {

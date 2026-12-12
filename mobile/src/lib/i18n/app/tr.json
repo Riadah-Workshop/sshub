@@ -1,0 +1,110 @@
+{
+  "tabs": {
+    "home": "Ana sayfa",
+    "projects": "Projeler",
+    "saved": "Kayıtlı",
+    "mine": "Projelerim",
+    "review": "İnceleme",
+    "account": "Hesabım"
+  },
+  "welcome": {
+    "title": "Bin yarım kalmış proje yerine yüz başarılı proje",
+    "subtitle": "Suriye'deki doğrulanmış projeleri keşfet ya da projeni yurt içindeki ve dışındaki ciddi yatırımcılara sun.",
+    "browse": "Hesapsız projelere göz at",
+    "login": "Giriş yap",
+    "register": "Hesap oluştur"
+  },
+  "unlock": {
+    "title": "Tekrar hoş geldin",
+    "subtitle": "Hesabını Face ID veya parmak izinle aç.",
+    "button": "Kilidi aç",
+    "usePassword": "Şifreyle giriş yap",
+    "prompt": "SShub hesabının kilidini aç",
+    "failed": "Doğrulanamadı. Tekrar dene veya şifreni kullan."
+  },
+  "biometric": {
+    "faceId": "Face ID",
+    "fingerprint": "parmak izi",
+    "generic": "biyometrik kilit",
+    "offerTitle": "Bir dahaki sefere daha hızlı giriş?",
+    "offerText": "Girişini bu cihazda güvenle sakla ve {method} ile aç.",
+    "enable": "{method} aç",
+    "later": "Şimdi değil",
+    "toggle": "{method} ile giriş",
+    "toggleHint": "Girişin bu cihazda şifreli saklanır ve yalnızca doğrulamadan sonra açılır.",
+    "unavailable": "Bu cihazda biyometrik kilit yok veya ayarlarda kurulmamış."
+  },
+  "home": {
+    "greeting": "Merhaba {name}",
+    "guest": "Hoş geldin",
+    "forYou": "Sana en uygun projeler",
+    "newest": "En yeni projeler",
+    "seeAll": "Tümünü gör",
+    "completeProfile": "Proje sahipleriyle iletişim kurmak için kimliğini doğrula.",
+    "ownerCta": "Projeni yatırımcılara sun",
+    "ownerCtaText": "Platform ekibi inceler, sonra yayına alınır.",
+    "newProject": "Yeni proje",
+    "pendingQuestions": "Cevabını bekleyen sorular: {count}",
+    "adminQueue": "İncelemeni bekleyen projeler: {count}",
+    "professionalPending": "Mesleki hesabın onay bekliyor.",
+    "howTitle": "Platform nasıl çalışır"
+  },
+  "filters": {
+    "title": "Projeleri filtrele",
+    "reset": "Temizle",
+    "apply": "{count} projeyi göster",
+    "applyShort": "Sonuçları göster",
+    "sortMatch": "Profilime en uygunlar önce",
+    "active": "Filtreler: {count}"
+  },
+  "account": {
+    "title": "Hesabım",
+    "signedOutTitle": "Giriş yap",
+    "signedOutText": "projeleri kaydetmek, ilgi kaydetmek ve soru sormak için.",
+    "language": "Dil",
+    "languageRestart": "Dili uygulamak için uygulama yeniden başlar.",
+    "security": "Güvenlik",
+    "website": "Tam görünüm için web sitesini aç",
+    "about": "Hakkında",
+    "version": "Sürüm {version}",
+    "logout": "Çıkış yap",
+    "verification": "Doğrulama seviyesi: {level}",
+    "status": "Hesap durumu",
+    "statusActive": "Etkin",
+    "statusPending": "Onay bekliyor"
+  },
+  "common": {
+    "retry": "Tekrar dene",
+    "offline": "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "loading": "Yükleniyor",
+    "cancel": "İptal",
+    "done": "Tamam",
+    "close": "Kapat",
+    "choose": "Seç",
+    "saved": "Kaydedildi",
+    "removed": "Kayıtlılardan çıkarıldı",
+    "sent": "Gönderildi",
+    "optional": "İsteğe bağlı",
+    "seeOnWebsite": "Web sitesinde gör",
+    "share": "Paylaş"
+  },
+  "manage": {
+    "title": "Projelerim",
+    "questions": "Cevabını bekleyen sorular",
+    "answer": "Cevapla",
+    "adminTitle": "İnceleme",
+    "queue": "İnceleme bekleyenler",
+    "professionals": "Onay bekleyen mesleki hesaplar",
+    "settings": "Arayüz ayarları",
+    "audit": "Son işlemler",
+    "decisionDone": "Karar kaydedildi"
+  },
+  "newProject": {
+    "step": "Adım {n} / {total}",
+    "basics": "Proje",
+    "money": "Finansman ve teklif",
+    "risks": "Riskler",
+    "milestones": "Finansman aşamaları",
+    "submitted": "Proje incelemeye gönderildi."
+  }
+}

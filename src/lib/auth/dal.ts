@@ -2,7 +2,7 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import type { Role } from "@/generated/prisma/enums";
-import { readSessionUserId } from "./session";
+import { readBearerUserId, readSessionUserId } from "./session";
 
 export type CurrentUser = {
   id: string;
@@ -12,9 +12,7 @@ export type CurrentUser = {
   verificationLevel: number;
 };
 
-// Data Access Layer: the only place that turns a session cookie into a user.
-export async function getCurrentUser(): Promise<CurrentUser | null> {
-  const userId = await readSessionUserId();
+async function loadUser(userId: string | null): Promise<CurrentUser | null> {
   if (!userId) return null;
   const user = await db.user.findUnique({
     where: { id: userId },
@@ -22,6 +20,16 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   });
   if (!user || user.status === "SUSPENDED") return null;
   return user;
+}
+
+// Data Access Layer: the only place that turns a session cookie (web) or a
+// bearer token (mobile API) into a user.
+export async function getCurrentUser(): Promise<CurrentUser | null> {
+  return loadUser(await readSessionUserId());
+}
+
+export async function getApiUser(request: Request): Promise<CurrentUser | null> {
+  return loadUser(await readBearerUserId(request));
 }
 
 export async function requireUser(lang: string): Promise<CurrentUser> {

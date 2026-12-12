@@ -46,20 +46,55 @@
     },
     "howTitle": "Platform nasıl çalışır",
     "steps": [
-      { "title": "Hesabını oluştur ve kimliğini doğrula", "text": "Yatırımcı, proje sahibi, emek ortağı, danışman veya avukat." },
-      { "title": "Profiline uyan projeler sana gelsin", "text": "Sektör, il, tutar ve ortaklık türüne göre." },
-      { "title": "Tanışma iste ve gizlilik sözleşmesini imzala", "text": "Fizibilite çalışması, mali tablolar ve ruhsatlar sana açılır." },
-      { "title": "Sözleşmeyi imzala ve raporları takip et", "text": "Onaylı bir avukatla, ardından projeden zorunlu üç aylık rapor." }
+      {
+        "title": "Hesabını oluştur ve kimliğini doğrula",
+        "text": "Yatırımcı, proje sahibi, emek ortağı, danışman veya avukat."
+      },
+      {
+        "title": "Profiline uyan projeler sana gelsin",
+        "text": "Sektör, il, tutar ve ortaklık türüne göre."
+      },
+      {
+        "title": "Tanışma iste ve gizlilik sözleşmesini imzala",
+        "text": "Fizibilite çalışması, mali tablolar ve ruhsatlar sana açılır."
+      },
+      {
+        "title": "Sözleşmeyi imzala ve raporları takip et",
+        "text": "Onaylı bir avukatla, ardından projeden zorunlu üç aylık rapor."
+      }
     ],
     "servicesTitle": "Platform hizmetleri",
     "soon": "Yakında",
     "services": {
-      "investment": { "title": "Yatırım", "text": "Tüm illerde faaliyetteki, erken aşamadaki, fikir aşamasındaki ve zor durumdaki projeler; küçük yatırımcıları bir araya getiren lider yatırımcıyla.", "cta": "Projelere göz at" },
-      "accelerator": { "title": "Hızlandırıcı", "text": "Her projeye bir mentor atanan, yatırımcılar önünde sunum günüyle biten dönemli program.", "cta": "İlgini kaydet" },
-      "incubator": { "title": "Kuluçka merkezi", "text": "Kuruluştan önceki fikir sahipleri için: fikrin önceliğini kanıtlayan zaman damgası, fizibilite ve mentorluk.", "cta": "Fikrini kaydet" },
-      "consulting": { "title": "Danışmanlık", "text": "Finans, fizibilite, pazarlama, ihracat ve teknolojide onaylı danışmanlar.", "cta": "Danışman olarak katıl" },
-      "legal": { "title": "Hukuki hizmetler", "text": "Ortaklık sözleşmeleri, şirket kuruluşu ve yatırım izni için baroya kayıtlı avukatlar.", "cta": "Avukat olarak katıl" },
-      "crowdfunding": { "title": "Kitle fonlaması", "text": "Lisanstan sonra açılacak. Şimdi mevcut: her projeye bağlayıcı olmayan toplu ilgi." }
+      "investment": {
+        "title": "Yatırım",
+        "text": "Tüm illerde faaliyetteki, erken aşamadaki, fikir aşamasındaki ve zor durumdaki projeler; küçük yatırımcıları bir araya getiren lider yatırımcıyla.",
+        "cta": "Projelere göz at"
+      },
+      "accelerator": {
+        "title": "Hızlandırıcı",
+        "text": "Her projeye bir mentor atanan, yatırımcılar önünde sunum günüyle biten dönemli program.",
+        "cta": "İlgini kaydet"
+      },
+      "incubator": {
+        "title": "Kuluçka merkezi",
+        "text": "Kuruluştan önceki fikir sahipleri için: fikrin önceliğini kanıtlayan zaman damgası, fizibilite ve mentorluk.",
+        "cta": "Fikrini kaydet"
+      },
+      "consulting": {
+        "title": "Danışmanlık",
+        "text": "Finans, fizibilite, pazarlama, ihracat ve teknolojide onaylı danışmanlar.",
+        "cta": "Danışman olarak katıl"
+      },
+      "legal": {
+        "title": "Hukuki hizmetler",
+        "text": "Ortaklık sözleşmeleri, şirket kuruluşu ve yatırım izni için baroya kayıtlı avukatlar.",
+        "cta": "Avukat olarak katıl"
+      },
+      "crowdfunding": {
+        "title": "Kitle fonlaması",
+        "text": "Lisanstan sonra açılacak. Şimdi mevcut: her projeye bağlayıcı olmayan toplu ilgi."
+      }
     }
   },
   "projects": {
@@ -185,7 +220,11 @@
     "employees": "Çalışan sayısı",
     "licensed": "Ruhsatlı",
     "premises": "İşyeri",
-    "premisesValue": { "owned": "Mülk", "rented": "Kira", "none": "Yok" },
+    "premisesValue": {
+      "owned": "Mülk",
+      "rented": "Kira",
+      "none": "Yok"
+    },
     "about": "Proje hakkında",
     "offer": "Ortağa teklif",
     "exit": "Çıkış",
@@ -240,31 +279,66 @@
     "investor": {
       "title": "Yatırımcı profili",
       "type": "Yatırımcı türü",
-      "types": { "individual": "Bireysel", "company": "Şirket", "fund": "Fon", "group": "Gurbetçi grubu" },
+      "types": {
+        "individual": "Bireysel",
+        "company": "Şirket",
+        "fund": "Fon",
+        "group": "Gurbetçi grubu"
+      },
       "budget": "Ayrılabilecek yatırım tutarı",
-      "budgets": { "0-10000": "10.000 $ altı", "10000-50000": "10.000 – 50.000 $", "50000-250000": "50.000 – 250.000 $", "250000-2000000": "250.000 $ üzeri" },
+      "budgets": {
+        "0-10000": "10.000 $ altı",
+        "10000-50000": "10.000 – 50.000 $",
+        "50000-250000": "50.000 – 250.000 $",
+        "250000-2000000": "250.000 $ üzeri"
+      },
       "experience": "Yatırım deneyimi",
-      "experiences": { "first": "İlk yatırım", "few": "Bir ila üç işlem", "many": "Üçten fazla" },
+      "experiences": {
+        "first": "İlk yatırım",
+        "few": "Bir ila üç işlem",
+        "many": "Üçten fazla"
+      },
       "sectors": "Tercih edilen sektörler",
       "governorates": "Tercih edilen iller",
       "stages": "Tercih edilen proje aşamaları",
       "partnerTypes": "Katılım biçimi",
       "horizon": "Beklenen yatırım süresi",
-      "horizons": { "short": "İki yıla kadar", "mid": "İki ila beş yıl", "long": "Beş yıldan fazla" },
+      "horizons": {
+        "short": "İki yıla kadar",
+        "mid": "İki ila beş yıl",
+        "long": "Beş yıldan fazla"
+      },
       "risk": "Risk toleransı",
-      "risks": { "low": "Düşük", "medium": "Orta", "high": "Yüksek" },
+      "risks": {
+        "low": "Düşük",
+        "medium": "Orta",
+        "high": "Yüksek"
+      },
       "funds": "Fonların kaynağı",
-      "fundsOptions": { "salary": "Çalışma geliri", "business": "Ticari kâr", "savings": "Birikim", "inheritance": "Miras" },
+      "fundsOptions": {
+        "salary": "Çalışma geliri",
+        "business": "Ticari kâr",
+        "savings": "Birikim",
+        "inheritance": "Miras"
+      },
       "anyHint": "\"Herhangi biri\" anlamında seçenekleri boş bırak."
     },
     "owner": {
       "title": "Proje sahibi profili",
       "stage": "Projenin durumu",
       "legalForm": "Hukuki yapı",
-      "legalForms": { "individual": "Bireysel", "company": "Kayıtlı şirket", "registering": "Kayıt aşamasında" },
+      "legalForms": {
+        "individual": "Bireysel",
+        "company": "Kayıtlı şirket",
+        "registering": "Kayıt aşamasında"
+      },
       "field": "Çalışma alanı",
       "experience": "Deneyim yılı",
-      "experiences": { "lt2": "İki yıldan az", "2to5": "2 – 5", "gt5": "5'ten fazla" },
+      "experiences": {
+        "lt2": "İki yıldan az",
+        "2to5": "2 – 5",
+        "gt5": "5'ten fazla"
+      },
       "governorate": "İl",
       "hasLicense": "Projenin ruhsatı veya ticaret sicili var"
     },
@@ -272,14 +346,21 @@
       "title": "Emek ortağı profili",
       "skills": "Meslek, beceriler ve sertifikalar",
       "availability": "Müsaitlik",
-      "availabilities": { "full": "Tam zamanlı", "part": "Yarı zamanlı" }
+      "availabilities": {
+        "full": "Tam zamanlı",
+        "part": "Yarı zamanlı"
+      }
     },
     "professional": {
       "advisorTitle": "Danışman veya mentor profili",
       "lawyerTitle": "Avukat profili",
       "specialty": "Uzmanlık alanı",
       "years": "Deneyim yılı",
-      "yearsOptions": { "lt5": "5'ten az", "5to10": "5 – 10", "gt10": "10'dan fazla" },
+      "yearsOptions": {
+        "lt5": "5'ten az",
+        "5to10": "5 – 10",
+        "gt10": "10'dan fazla"
+      },
       "qualification": "Mesleki yeterlilik veya sertifika",
       "languages": "Diller",
       "references": "İki mesleki referans (ad ve iletişim numarası)",
@@ -304,7 +385,8 @@
       "required": "Zorunlu alanları doldur.",
       "passwordShort": "Şifre en az 10 karakter olmalı.",
       "consents": "Tüm onayları kabul etmelisin.",
-      "generic": "Kaydedilemedi. Bilgileri kontrol edip tekrar dene."
+      "generic": "Kaydedilemedi. Bilgileri kontrol edip tekrar dene.",
+      "rateLimited": "Çok fazla deneme. 15 dakika bekleyip tekrar dene."
     }
   },
   "dashboard": {

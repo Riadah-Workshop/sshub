@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "SShub",
+    "slug": "sshub",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "sshub",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F3F5F9",
+    "ios": {
+      "bundleIdentifier": "com.sshub.app",
+      "supportsTablet": true,
+      "config": { "usesNonExemptEncryption": false },
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "SShub uses Face ID to unlock your saved log-in."
+      }
+    },
+    "android": {
+      "package": "com.sshub.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#021D57",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#021D57",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 220
+        }
+      ],
+      [
+        "expo-secure-store",
+        { "faceIDPermission": "SShub uses Face ID to unlock your saved log-in." }
+      ],
+      [
+        "expo-local-authentication",
+        { "faceIDPermission": "SShub uses Face ID to unlock your saved log-in." }
+      ],
+      ["expo-localization", { "supportsRTL": true }],
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

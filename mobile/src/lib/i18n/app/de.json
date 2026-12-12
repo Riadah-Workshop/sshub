@@ -1,0 +1,110 @@
+{
+  "tabs": {
+    "home": "Start",
+    "projects": "Projekte",
+    "saved": "Gemerkt",
+    "mine": "Meine Projekte",
+    "review": "Prüfung",
+    "account": "Konto"
+  },
+  "welcome": {
+    "title": "Hundert erfolgreiche Projekte statt tausend gescheiterter",
+    "subtitle": "Entdecken Sie geprüfte Projekte in Syrien oder stellen Sie Ihr Projekt ernsthaften Investoren im In- und Ausland vor.",
+    "browse": "Projekte ohne Konto ansehen",
+    "login": "Anmelden",
+    "register": "Konto erstellen"
+  },
+  "unlock": {
+    "title": "Willkommen zurück",
+    "subtitle": "Entsperren Sie Ihr Konto mit Face ID oder Fingerabdruck.",
+    "button": "Entsperren",
+    "usePassword": "Mit Passwort anmelden",
+    "prompt": "SShub-Konto entsperren",
+    "failed": "Überprüfung fehlgeschlagen. Erneut versuchen oder Passwort verwenden."
+  },
+  "biometric": {
+    "faceId": "Face ID",
+    "fingerprint": "Fingerabdruck",
+    "generic": "biometrische Entsperrung",
+    "offerTitle": "Beim nächsten Mal schneller anmelden?",
+    "offerText": "Speichern Sie Ihre Anmeldung sicher auf diesem Gerät und entsperren Sie sie mit {method}.",
+    "enable": "{method} aktivieren",
+    "later": "Später",
+    "toggle": "Anmelden mit {method}",
+    "toggleHint": "Ihre Anmeldung wird verschlüsselt auf diesem Gerät gespeichert und erst nach der Überprüfung geöffnet.",
+    "unavailable": "Biometrische Entsperrung ist auf diesem Gerät nicht verfügbar oder nicht eingerichtet."
+  },
+  "home": {
+    "greeting": "Hallo {name}",
+    "guest": "Willkommen",
+    "forYou": "Beste Übereinstimmungen für Sie",
+    "newest": "Neueste Projekte",
+    "seeAll": "Alle ansehen",
+    "completeProfile": "Bestätigen Sie Ihre Identität, um Projektinhaber zu kontaktieren.",
+    "ownerCta": "Stellen Sie Ihr Projekt Investoren vor",
+    "ownerCtaText": "Das Plattformteam prüft es, dann wird es veröffentlicht.",
+    "newProject": "Neues Projekt",
+    "pendingQuestions": "Fragen, die auf Ihre Antwort warten: {count}",
+    "adminQueue": "Projekte, die auf Ihre Prüfung warten: {count}",
+    "professionalPending": "Ihr berufliches Konto wartet auf Freigabe.",
+    "howTitle": "So funktioniert die Plattform"
+  },
+  "filters": {
+    "title": "Projekte filtern",
+    "reset": "Zurücksetzen",
+    "apply": "{count} Projekte anzeigen",
+    "applyShort": "Ergebnisse anzeigen",
+    "sortMatch": "Beste Übereinstimmung zuerst",
+    "active": "Filter: {count}"
+  },
+  "account": {
+    "title": "Konto",
+    "signedOutTitle": "Anmelden",
+    "signedOutText": "um Projekte zu merken, Interesse anzumelden und Fragen zu stellen.",
+    "language": "Sprache",
+    "languageRestart": "Die App startet neu, um die Sprache zu übernehmen.",
+    "security": "Sicherheit",
+    "website": "Website für die vollständige Ansicht öffnen",
+    "about": "Über SShub",
+    "version": "Version {version}",
+    "logout": "Abmelden",
+    "verification": "Verifizierungsstufe: {level}",
+    "status": "Kontostatus",
+    "statusActive": "Aktiv",
+    "statusPending": "Wartet auf Freigabe"
+  },
+  "common": {
+    "retry": "Erneut versuchen",
+    "offline": "Server nicht erreichbar. Prüfen Sie Ihre Verbindung.",
+    "loading": "Wird geladen",
+    "cancel": "Abbrechen",
+    "done": "Fertig",
+    "close": "Schließen",
+    "choose": "Auswählen",
+    "saved": "Gemerkt",
+    "removed": "Aus Merkliste entfernt",
+    "sent": "Gesendet",
+    "optional": "Optional",
+    "seeOnWebsite": "Auf der Website ansehen",
+    "share": "Teilen"
+  },
+  "manage": {
+    "title": "Meine Projekte",
+    "questions": "Fragen, die auf Ihre Antwort warten",
+    "answer": "Antworten",
+    "adminTitle": "Prüfung",
+    "queue": "Wartet auf Prüfung",
+    "professionals": "Berufliche Konten in Warteschlange",
+    "settings": "Oberflächeneinstellungen",
+    "audit": "Letzte Aktionen",
+    "decisionDone": "Entscheidung gespeichert"
+  },
+  "newProject": {
+    "step": "Schritt {n} von {total}",
+    "basics": "Das Projekt",
+    "money": "Finanzierung und Angebot",
+    "risks": "Risiken",
+    "milestones": "Finanzierungsetappen",
+    "submitted": "Projekt zur Prüfung gesendet."
+  }
+}

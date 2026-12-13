@@ -1,6 +1,6 @@
 // Client for the SShub website's mobile API (/api/v1).
-// Set EXPO_PUBLIC_API_URL to the live site, for example https://sshub.com.
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? "https://sshub.com").replace(/\/$/, "");
+// Set EXPO_PUBLIC_API_URL to the live site, for example https://www.ss-hub.tech.
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? "https://www.ss-hub.tech").replace(/\/$/, "");
 export const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL ?? API_URL).replace(/\/$/, "");
 
 let token: string | null = null;

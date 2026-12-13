@@ -24,7 +24,7 @@ All accounts get:
 ```bash
 cd mobile
 npm install
-cp .env.example .env      # then set EXPO_PUBLIC_API_URL to the live site, e.g. https://sshub.com
+cp .env.example .env      # then set EXPO_PUBLIC_API_URL to the live site, https://www.ss-hub.tech
 npx expo start
 ```
 
@@ -48,7 +48,7 @@ The builds run in Expo's cloud, so you don't need a Mac or Android Studio.
    - an [Expo account](https://expo.dev/signup) (free);
    - an Apple Developer account ($99 a year), needed for the App Store and TestFlight;
    - a Google Play developer account (one-off $25).
-2. In `eas.json`, replace `https://your-sshub-domain.com` with the live address in all three profiles.
+2. In `eas.json`, replace `https://www.ss-hub.tech` with the live address in all three profiles.
 3. Log in and link the project. This adds the project ID to `app.json`:
 
    ```bash

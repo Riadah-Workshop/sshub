@@ -4,15 +4,15 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "env": { "EXPO_PUBLIC_API_URL": "https://your-sshub-domain.com" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://www.ss-hub.tech" }
     },
     "preview": {
       "distribution": "internal",
-      "env": { "EXPO_PUBLIC_API_URL": "https://your-sshub-domain.com" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://www.ss-hub.tech" }
     },
     "production": {
       "autoIncrement": true,
-      "env": { "EXPO_PUBLIC_API_URL": "https://your-sshub-domain.com" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://www.ss-hub.tech" }
     }
   },
   "submit": { "production": {} }

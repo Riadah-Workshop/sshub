@@ -30,7 +30,7 @@ npx expo start
 
 The app needs the website running with the `/api/v1` routes (same repository, `src/app/api/v1`).
 
-Face ID and the Keychain don't run in Expo Go. Use a development build on a real phone (see below).
+Face ID and the Keychain don't run in Expo Go. Test them on a TestFlight or Android test build (see below).
 
 When you change website wording in `src/lib/i18n/dictionaries`, copy it into the app with:
 
@@ -40,38 +40,34 @@ npm run sync-strings
 
 App-only wording lives in `src/lib/i18n/app/*.json`.
 
-## Building for the App Store and Google Play
+## Building for TestFlight and the stores
 
-The builds run in Expo's cloud, so you don't need a Mac or Android Studio.
+Builds run on GitHub, so you don't need a Mac.
 
-1. Create accounts:
-   - an [Expo account](https://expo.dev/signup) (free);
-   - an Apple Developer account ($99 a year), needed for the App Store and TestFlight;
-   - a Google Play developer account (one-off $25).
-2. In `eas.json`, replace `https://www.ss-hub.tech` with the live address in all three profiles.
-3. Log in and link the project. This adds the project ID to `app.json`:
+### iPhone → TestFlight (same setup as Khotwa)
 
-   ```bash
-   npx eas-cli@latest login
-   npx eas-cli@latest init
-   ```
+Workflow: `.github/workflows/ios-testflight.yml`. It runs on GitHub's Mac with Xcode 26, generates the Xcode project from `app.json`, then archives the app. Apple's cloud signing signs it and the workflow uploads it to TestFlight.
 
-4. Test build on your own phone (installs like a normal app, with Face ID working):
+One-time setup:
 
-   ```bash
-   npx eas-cli@latest build --profile preview --platform android   # an .apk link you can open on the phone
-   npx eas-cli@latest build --profile preview --platform ios       # registers your iPhone and builds for it
-   ```
+1. On developer.apple.com, open **Certificates, Identifiers & Profiles → Identifiers → +** and register the App ID `com.sshub.app`.
+2. In App Store Connect, open **Apps → + → New App**: platform iOS, name SShub, bundle ID `com.sshub.app`, SKU `sshub`.
+3. In this repository's **Settings → Secrets and variables → Actions**, add the same four secrets as Khotwa:
+   - `APP_STORE_CONNECT_KEY_ID`
+   - `APP_STORE_CONNECT_ISSUER_ID`
+   - `APP_STORE_CONNECT_KEY` (the whole text of the .p8 file)
+   - `APPLE_TEAM_ID`
 
-5. Store builds, then submit:
+To build: **Actions → iOS TestFlight → Run workflow** on `main`. Apple processes the build for 10–30 minutes, then it appears under **TestFlight** in App Store Connect.
 
-   ```bash
-   npx eas-cli@latest build --profile production --platform all
-   npx eas-cli@latest submit --platform ios        # to App Store Connect / TestFlight
-   npx eas-cli@latest submit --platform android    # to Google Play
-   ```
+The repository is private, so GitHub counts Mac minutes at ten times the normal rate against the organisation's free minutes.
 
-The bundle ID is `com.sshub.app` on both platforms. Change it in `app.json` before the first store build if you want another; it can't change after publishing.
+### Android
+
+Workflow: `.github/workflows/android-build.yml`. It builds in Expo's cloud and needs the repository secret `EXPO_TOKEN` (expo.dev → Settings → Access tokens).
+
+- `android-test-apk` gives an .apk you can install on your phone.
+- `android-play-store` gives an .aab for Google Play.
 
 ## Checks
 

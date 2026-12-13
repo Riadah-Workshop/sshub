@@ -1,0 +1,64 @@
+# Builds the Android app in Expo's cloud (EAS) from GitHub. The iPhone app has its own workflow: ios-testflight.yml.
+# Run it from GitHub: Actions > "Android app build" > Run workflow.
+# Needs one repository secret: EXPO_TOKEN (expo.dev > Settings > Access tokens).
+name: Android app build
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "What to build"
+        type: choice
+        options:
+          - android-test-apk
+          - android-play-store
+        default: android-test-apk
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Check the Expo token is set
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Add the EXPO_TOKEN repository secret first (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - run: npm ci
+
+      # Links the app to the Expo account (creates the project on the first run).
+      - run: eas init --non-interactive --force
+
+      - name: Build an Android test app (.apk)
+        if: inputs.target == 'android-test-apk'
+        run: eas build --platform android --profile preview --non-interactive --no-wait
+
+      - name: Build for Google Play (.aab)
+        if: inputs.target == 'android-play-store'
+        run: eas build --platform android --profile production --non-interactive --no-wait
+
+      - name: Where to find it
+        run: |
+          echo "Builds: https://expo.dev > your account > Projects > sshub > Builds"

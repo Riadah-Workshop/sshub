@@ -1,0 +1,43 @@
+# Checks every pull request and every push to main: lint, typecheck and a production build.
+# Runs on GitHub's machines and needs no secrets. The mobile app (mobile/) is not checked here.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      # Same Node.js major as the Dockerfile (node:22-alpine).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # postinstall runs `prisma generate`, like the Dockerfile's deps stage.
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Like the Dockerfile: no database or secrets are needed at build time.
+      - name: Build
+        run: npx prisma generate && npm run build

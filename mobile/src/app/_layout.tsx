@@ -74,6 +74,7 @@ function Navigator() {
       <Stack.Protected guard={signedOut} redirectTo={status === "locked" ? "unlock" : "(tabs)"}>
         <Stack.Screen name="login" options={{ title: t.auth.loginTitle }} />
         <Stack.Screen name="register" options={{ title: t.auth.registerTitle }} />
+        <Stack.Screen name="forgot-password" options={{ title: t.auth.forgot.title }} />
       </Stack.Protected>
 
       <Stack.Protected guard={status === "signedIn"} redirectTo={status === "locked" ? "unlock" : "login"}>

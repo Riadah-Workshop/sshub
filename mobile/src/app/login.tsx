@@ -69,6 +69,9 @@ export default function Login() {
           onSubmitEditing={submit}
         />
         <Button label={t.auth.loginButton} loading={busy} onPress={submit} />
+        <View style={{ alignItems: "center" }}>
+          <LinkText label={t.auth.forgotLink} onPress={() => router.push({ pathname: "/forgot-password", params: { email: email.trim() } })} />
+        </View>
         <View style={{ flexDirection: "row", justifyContent: "center", gap: 6, paddingTop: 8 }}>
           <Text color={colors.slate}>{t.auth.noAccount}</Text>
           <LinkText label={t.auth.registerTitle} onPress={() => router.replace("/register")} />

@@ -78,6 +78,7 @@ export type Me = {
   country: string;
   city: string;
   locale: string;
+  emailVerifiedAt: string | null;
 };
 
 export type ProjectCard = {

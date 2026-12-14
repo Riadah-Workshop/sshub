@@ -6,6 +6,7 @@ export type ErrorCode =
   | "invalid"
   | "required"
   | "passwordShort"
+  | "passwordWeak"
   | "consents"
   | "emailTaken"
   | "usernameTaken"

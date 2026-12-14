@@ -392,7 +392,8 @@
       "passwordMismatch": "The passwords don't match.",
       "wrongPassword": "The current password is incorrect.",
       "sameEmail": "That's already your email address.",
-      "adminDelete": "Admin accounts can't be deleted here. Ask another admin to change your role first."
+      "adminDelete": "Admin accounts can't be deleted here. Ask another admin to change your role first.",
+      "passwordWeak": "This password is easy to guess. Choose a longer phrase without your name or email."
     },
     "forgotLink": "Forgot your password?",
     "forgot": {
@@ -426,7 +427,10 @@
       "button": "Use this email",
       "done": "Your account email has changed. Log in with the new address from now on.",
       "expired": "This link has expired or was already used. Ask to change your email again in account settings."
-    }
+    },
+    "showPassword": "Show",
+    "hidePassword": "Hide",
+    "remember": "Keep me logged in on this device"
   },
   "dashboard": {
     "welcome": "Welcome, {name}",

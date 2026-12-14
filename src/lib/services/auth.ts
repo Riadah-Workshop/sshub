@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { requiredConsents } from "@/lib/consents";
 import { isLocale } from "@/lib/i18n/config";
+import { passwordProblem } from "@/lib/password-policy";
 import { rateLimit } from "@/lib/rate-limit";
 import {
   basicsSchema,
@@ -67,6 +68,8 @@ export async function registerUser(
     return fail(pw ? "passwordShort" : "required");
   }
   const { role } = basics.data;
+  const weak = passwordProblem(basics.data.password, basics.data);
+  if (weak) return fail(weak);
 
   const consents = requiredConsents(role);
   const accepted = new Set(arr(raw.consents));

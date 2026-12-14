@@ -392,7 +392,8 @@
       "passwordMismatch": "Şifreler eşleşmiyor.",
       "wrongPassword": "Mevcut şifre hatalı.",
       "sameEmail": "Bu zaten senin e-posta adresin.",
-      "adminDelete": "Yönetici hesapları buradan silinemez. Önce başka bir yöneticiden rolünü değiştirmesini iste."
+      "adminDelete": "Yönetici hesapları buradan silinemez. Önce başka bir yöneticiden rolünü değiştirmesini iste.",
+      "passwordWeak": "Bu şifre kolay tahmin edilir. Adını veya e-postanı içermeyen daha uzun bir ifade seç."
     },
     "forgotLink": "Şifreni mi unuttun?",
     "forgot": {
@@ -426,7 +427,10 @@
       "button": "Bu e-postayı kullan",
       "done": "Hesabının e-posta adresi değişti. Bundan sonra yeni adresle giriş yap.",
       "expired": "Bu bağlantının süresi dolmuş ya da daha önce kullanılmış. Hesap ayarlarından e-posta değişikliğini tekrar iste."
-    }
+    },
+    "showPassword": "Göster",
+    "hidePassword": "Gizle",
+    "remember": "Bu cihazda oturumum açık kalsın"
   },
   "dashboard": {
     "welcome": "Hoş geldin, {name}",

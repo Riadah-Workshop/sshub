@@ -3,9 +3,10 @@ import { db } from "@/lib/db";
 import { queueAccountMail } from "@/lib/account-mail";
 import { hashPassword } from "@/lib/auth/password";
 import { revokeAllSessions } from "@/lib/auth/session";
-import { consumeToken, issueToken, lastIssuedAt } from "@/lib/auth/tokens";
+import { consumeToken, issueToken, lastIssuedAt, peekToken } from "@/lib/auth/tokens";
+import { passwordProblem } from "@/lib/password-policy";
 import { rateLimit } from "@/lib/rate-limit";
-import { emailSchema, newPasswordSchema } from "@/lib/validation";
+import { emailSchema } from "@/lib/validation";
 import { fail, s, type Result } from "./common";
 
 const MINUTE = 60 * 1000;
@@ -39,10 +40,15 @@ export async function resetPassword(raw: Record<string, unknown>, clientKey: str
   const token = s(raw.token) ?? "";
   const password = s(raw.password) ?? "";
   if (raw.confirm !== undefined && s(raw.confirm) !== password) return fail("passwordMismatch");
-  if (!newPasswordSchema.safeParse(password).success) return fail("passwordShort");
   if (!rateLimit(`reset-use-ip:${clientKey}`, 10, LIMIT_WINDOW)) return fail("rateLimited");
 
-  // Checked last, so a typo in the password doesn't use up the link.
+  // The password is checked before the link is used up, so a weak password or a typo doesn't spend it.
+  const live = await peekToken(token, "RESET_PASSWORD");
+  if (!live) return fail("tokenInvalid");
+  const owner = await db.user.findUnique({ where: { id: live.userId }, select: { username: true } });
+  const weak = passwordProblem(password, { email: live.email, username: owner?.username });
+  if (weak) return fail(weak);
+
   const used = await consumeToken(token, "RESET_PASSWORD");
   if (!used) return fail("tokenInvalid");
   const user = await db.user.findUnique({ where: { id: used.userId }, select: { id: true, status: true, emailVerifiedAt: true, ...recipient } });

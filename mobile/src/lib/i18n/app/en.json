@@ -71,7 +71,9 @@
     "verification": "Verification level: {level}",
     "status": "Account status",
     "statusActive": "Active",
-    "statusPending": "Waiting for approval"
+    "statusPending": "Waiting for approval",
+    "sessionEndedTitle": "You were logged out",
+    "sessionEnded": "Your session ended, perhaps because the password changed or other devices were logged out. Log in again."
   },
   "common": {
     "retry": "Try again",

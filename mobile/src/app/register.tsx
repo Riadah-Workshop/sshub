@@ -73,7 +73,7 @@ export default function Register() {
       tap("warning");
       const code = e instanceof ApiError ? e.code : "generic";
       setError(code === "offline" ? t.app.common.offline : ((t.auth.errors as Record<string, string>)[code] ?? t.auth.errors.generic));
-      if (code === "emailTaken" || code === "usernameTaken" || code === "passwordShort") setStep(0);
+      if (code === "emailTaken" || code === "usernameTaken" || code === "passwordShort" || code === "passwordWeak") setStep(0);
     } finally {
       setBusy(false);
     }

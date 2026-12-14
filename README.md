@@ -56,6 +56,7 @@ The repo ships a `Dockerfile`. On every start the container applies pending data
 3. **Environment variables:**
    - `DATABASE_URL`: the internal URL from step 1
    - `SESSION_SECRET`: 64 random characters (`openssl rand -hex 32`)
+   - `TRUSTED_PROXY_COUNT` (optional, default `1`): how many reverse proxies sit in front of the app. Coolify's Traefik is one, so leave it unset unless you add another proxy in front of Traefik. The sign-in and sign-up rate limits use it to find the visitor's real IP address.
 4. **Domain:** set it, for example `https://sshub.com`. Coolify issues the SSL certificate. Log-in cookies are HTTPS-only in production, so use the domain, not the server's IP over plain HTTP.
 5. **Deploy.** Every push to `main` can redeploy automatically if you enable it in Coolify.
 6. **First admin:** register on the site, then run this in the PostgreSQL resource's terminal in Coolify (replace the email):

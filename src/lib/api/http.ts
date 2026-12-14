@@ -1,5 +1,6 @@
 import "server-only";
 import { getApiUser, type CurrentUser } from "@/lib/auth/dal";
+import { clientIp } from "@/lib/client-ip";
 import type { ErrorCode, Result } from "@/lib/services/common";
 
 const STATUS: Partial<Record<ErrorCode, number>> = {
@@ -38,7 +39,7 @@ export async function body(request: Request): Promise<Record<string, unknown>> {
 }
 
 export function clientKey(request: Request) {
-  return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
+  return clientIp(request.headers);
 }
 
 type Handler = (user: CurrentUser) => Promise<Response>;

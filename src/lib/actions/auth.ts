@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createSession, destroySession } from "@/lib/auth/session";
+import { clientIp } from "@/lib/client-ip";
 import { bool, list, str, type FormState } from "@/lib/forms";
 import { isLocale } from "@/lib/i18n/config";
 import { authenticate, registerUser } from "@/lib/services/auth";
@@ -22,8 +23,7 @@ function safeLang(lang: string) {
 }
 
 async function clientKey() {
-  const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  return clientIp(await headers());
 }
 
 export async function loginAction(lang: string, _prev: FormState, fd: FormData): Promise<FormState> {
@@ -45,7 +45,7 @@ export async function registerAction(lang: string, _prev: FormState, fd: FormDat
     ...Object.fromEntries(BOOLS.map((k) => [k, bool(fd, k)])),
     consents: CONSENT_KINDS.filter((c) => bool(fd, `consent_${c}`)),
   };
-  const result = await registerUser(raw, safeLang(lang));
+  const result = await registerUser(raw, safeLang(lang), await clientKey());
   if (!result.ok) return { error: result.error };
   await createSession(result.userId);
   redirect(`/${safeLang(lang)}/dashboard`);

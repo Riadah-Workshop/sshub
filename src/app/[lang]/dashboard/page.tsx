@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ResendVerificationButton } from "@/components/auth/recovery-forms";
 import { requireUser } from "@/lib/auth/dal";
 import { formatUsd } from "@/lib/constants";
 import { db } from "@/lib/db";
@@ -30,6 +31,12 @@ async function Dashboard({ params }: { params: Promise<{ lang: string }> }) {
     <main className="flex flex-col gap-5 px-[5%] pt-8 pb-14">
       <h1 className="m-0 text-[clamp(26px,3vw,34px)] font-bold">{fmt(d.welcome, { name: user.username })}</h1>
       <p className="m-0 text-slate">{fmt(d.roleLine, { role: dict.labels.role[user.role], level: user.verificationLevel })}</p>
+      {!user.emailVerified && (
+        <div className="flex flex-col gap-3 rounded-2xl bg-warn-tint p-4 text-warn">
+          <p className="m-0">{fmt(d.emailUnverified, { email: user.email })}</p>
+          <ResendVerificationButton label={d.resendVerification} sent={d.verificationSent} rateLimited={dict.auth.errors.rateLimited} />
+        </div>
+      )}
       {user.status === "PENDING_APPROVAL" && <p className="m-0 rounded-2xl bg-warn-tint p-4 text-warn">{d.pending}</p>}
       {user.verificationLevel === 0 && <p className="m-0 rounded-2xl bg-mist p-4 text-navy">{d.verifyCta}</p>}
 

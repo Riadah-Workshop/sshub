@@ -15,6 +15,7 @@ import {
 import { Prisma } from "@/generated/prisma/client";
 import type { Role } from "@/generated/prisma/enums";
 import { arr, b, fail, s, type Result } from "./common";
+import { remindToVerify, sendVerificationEmail } from "./recovery";
 
 const DUMMY_HASH = "scrypt$32768$8$1$AAAAAAAAAAAAAAAAAAAAAA==$AAAA";
 // The rateLimited message tells people to wait 15 minutes.
@@ -41,6 +42,8 @@ export async function authenticate(
   // Always run the hash check so response time doesn't reveal whether the email exists.
   const ok = await verifyPassword(parsed.data.password, user?.passwordHash ?? DUMMY_HASH);
   if (!user || !ok || user.status === "SUSPENDED") return fail("invalid");
+  // A failed reminder must never block signing in.
+  await remindToVerify(user).catch((e) => console.error("[mail] verification reminder", e));
   return { ok: true, user: { id: user.id, role: user.role } };
 }
 
@@ -165,6 +168,7 @@ export async function registerUser(
       select: { id: true },
     });
     await db.auditLog.create({ data: { actorId: user.id, action: "user.register", targetType: "User", targetId: user.id, detail: role } });
+    await sendVerificationEmail(user.id).catch((e) => console.error("[mail] verification email", e));
     return { ok: true, userId: user.id };
   } catch (e) {
     // A concurrent sign-up with the same email or username.

@@ -16,6 +16,8 @@ export type ErrorCode =
   | "notFound"
   | "milestonesSum"
   | "debts"
+  | "tokenInvalid"
+  | "passwordMismatch"
   | "generic";
 
 export const fail = (error: ErrorCode): { ok: false; error: ErrorCode } => ({ ok: false, error });

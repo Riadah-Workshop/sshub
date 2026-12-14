@@ -386,7 +386,35 @@
       "passwordShort": "Das Passwort braucht mindestens 10 Zeichen.",
       "consents": "Bitte stimmen Sie allen Erklärungen zu.",
       "generic": "Speichern nicht möglich. Prüfen Sie die Angaben und versuchen Sie es erneut.",
-      "rateLimited": "Zu viele Versuche. Warten Sie 15 Minuten und versuchen Sie es erneut."
+      "rateLimited": "Zu viele Versuche. Warten Sie 15 Minuten und versuchen Sie es erneut.",
+      "tokenInvalid": "Der Link ist abgelaufen oder wurde bereits verwendet. Fordern Sie einen neuen an.",
+      "passwordMismatch": "Die Passwörter stimmen nicht überein."
+    },
+    "forgotLink": "Passwort vergessen?",
+    "forgot": {
+      "title": "Passwort zurücksetzen",
+      "intro": "Geben Sie Ihre registrierte E-Mail-Adresse ein. Wir senden Ihnen einen Link, mit dem Sie ein neues Passwort wählen.",
+      "button": "Link senden",
+      "sent": "Wenn diese E-Mail-Adresse registriert ist, erhalten Sie in wenigen Minuten eine Nachricht. Öffnen Sie den Link innerhalb einer Stunde und prüfen Sie auch den Spam-Ordner.",
+      "backToLogin": "Zurück zur Anmeldung"
+    },
+    "reset": {
+      "title": "Neues Passwort wählen",
+      "intro": "Nach der Änderung werden Sie auf allen Geräten abgemeldet.",
+      "newPassword": "Neues Passwort",
+      "confirmPassword": "Neues Passwort wiederholen",
+      "button": "Passwort speichern",
+      "done": "Ihr Passwort wurde geändert. Melden Sie sich jetzt damit an.",
+      "expired": "Dieser Link ist abgelaufen oder wurde bereits verwendet.",
+      "requestNew": "Neuen Link anfordern"
+    },
+    "verify": {
+      "title": "E-Mail-Adresse bestätigen",
+      "intro": "Drücken Sie die Schaltfläche, um zu bestätigen, dass diese Adresse Ihnen gehört.",
+      "button": "E-Mail bestätigen",
+      "done": "Ihre E-Mail-Adresse ist bestätigt. Vielen Dank.",
+      "expired": "Dieser Link ist abgelaufen oder wurde bereits verwendet. Einen neuen Link können Sie auf Ihrer Kontoseite anfordern.",
+      "goDashboard": "Zu meinem Konto"
     }
   },
   "dashboard": {
@@ -403,7 +431,10 @@
     "noInterests": "Sie haben noch kein Interesse angemeldet.",
     "questions": "Fragen, die auf Ihre Antwort warten",
     "noQuestions": "Keine offenen Fragen.",
-    "professionalSoon": "Serviceanfragen erscheinen hier, sobald Ihr Konto aktiv ist."
+    "professionalSoon": "Serviceanfragen erscheinen hier, sobald Ihr Konto aktiv ist.",
+    "emailUnverified": "Bestätigen Sie Ihre E-Mail-Adresse: Wir haben einen Link an {email} gesendet.",
+    "resendVerification": "Link erneut senden",
+    "verificationSent": "Gesendet. Prüfen Sie Ihren Posteingang und den Spam-Ordner."
   },
   "newProject": {
     "title": "Neues Projekt",
@@ -463,5 +494,32 @@
     "off": "Aus",
     "audit": "Prüfprotokoll",
     "auditEmpty": "Noch keine Aktionen."
+  },
+  "email": {
+    "hello": "Hallo {name},",
+    "footer": "SShub · Dies ist eine automatische Nachricht. Bitte antworten Sie nicht darauf.",
+    "ignore": "Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail. An Ihrem Konto ändert sich nichts.",
+    "verify": {
+      "subject": "Bestätigen Sie Ihre E-Mail-Adresse bei SShub",
+      "body": "Danke, dass Sie SShub beigetreten sind. Bestätigen Sie, dass diese Adresse Ihnen gehört, damit wir Sie zu Ihrem Konto erreichen und Sie es wiederherstellen können, falls Sie Ihr Passwort vergessen.",
+      "button": "E-Mail bestätigen",
+      "expiry": "Der Link gilt 48 Stunden."
+    },
+    "verifyReminder": {
+      "subject": "Erinnerung: Bestätigen Sie Ihre E-Mail-Adresse bei SShub",
+      "body": "Ihre E-Mail-Adresse bei SShub ist noch nicht bestätigt. Bestätigen Sie sie, damit Sie Ihr Konto wiederherstellen können, falls Sie Ihr Passwort vergessen."
+    },
+    "reset": {
+      "subject": "SShub-Passwort zurücksetzen",
+      "body": "Wir haben eine Anfrage erhalten, das Passwort Ihres Kontos zurückzusetzen.",
+      "button": "Neues Passwort wählen",
+      "expiry": "Der Link funktioniert einmal, innerhalb einer Stunde."
+    },
+    "passwordChanged": {
+      "subject": "Ihr SShub-Passwort wurde geändert",
+      "body": "Das Passwort Ihres Kontos wurde soeben geändert, und andere Geräte wurden abgemeldet.",
+      "notYou": "Wenn Sie das nicht waren, setzen Sie Ihr Passwort jetzt zurück:",
+      "button": "Passwort zurücksetzen"
+    }
   }
 }

@@ -10,6 +10,8 @@ const STATUS: Partial<Record<ErrorCode, number>> = {
   notFound: 404,
   emailTaken: 409,
   usernameTaken: 409,
+  wrongPassword: 403,
+  adminDelete: 403,
   rateLimited: 429,
   generic: 500,
 };

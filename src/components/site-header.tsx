@@ -59,6 +59,9 @@ async function AccountLinks({ lang, dict }: { lang: Locale; dict: Dictionary }) 
       <Link href={`/${lang}/dashboard`} className="rounded-full bg-navy px-5 py-2.5 font-semibold text-white hover:bg-navy-deep">
         {dict.nav.dashboard}
       </Link>
+      <Link href={`/${lang}/account`} className={link}>
+        {dict.nav.settings}
+      </Link>
       <form action={logoutAction.bind(null, lang)}>
         <button type="submit" className={`${link} cursor-pointer`}>
           {dict.nav.logout}

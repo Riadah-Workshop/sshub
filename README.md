@@ -93,6 +93,8 @@ The iOS and Android app lives in [`mobile/`](mobile/README.md). It is native (Re
 - Log-in is rate limited: 10 attempts per email and 30 per client every 15 minutes.
 - Account emails (`src/lib/mail.ts`, `src/lib/account-mail.ts`) use an HTTP email API through `fetch`. In development, with `MAIL_PROVIDER` unset, each email is printed in the server log, links included.
 - Emailed links (`AuthToken`) are single use and stored hashed: password reset works for 1 hour, email confirmation for 48 hours. A reset ends every session on every device. Signing in with an unconfirmed address re-sends the confirmation link at most every 3 days.
+- Account settings (`/[lang]/account` on the website; `POST /api/v1/me/profile`, `/me/email`, `/me/password`, `/me/sessions`, `/me/delete` and `GET /me/export` for the app; Account tab in the app): edit username, phone, country and city; change email (confirmed from the new address, the old one is told); change password (needs the current one, signs out other devices, sends a notice); sign out of other devices; download my data (JSON); delete account.
+- Deleting an account needs the password and a confirmation, and removes the user with everything linked to it: profile, consents, projects (with their milestones, questions and the interest others registered in them), interest, questions, introduction requests, saved projects, sessions. Audit log entries stay without the person. Admin accounts can't delete themselves.
 - `npm test` runs the unit tests in `tests/` with plain Node (no database).
 
 In Coolify, you can stop app-only changes from rebuilding the website. Under the application's **Watch paths**, add:

@@ -47,6 +47,15 @@ export async function destroySession() {
   store.delete(COOKIE);
 }
 
+// The raw token of this browser's session, to keep it when signing out other devices.
+export async function currentWebToken(): Promise<string | null> {
+  return (await cookies()).get(COOKIE)?.value ?? null;
+}
+
+export async function clearSessionCookie() {
+  (await cookies()).delete(COOKIE);
+}
+
 // ---- Mobile (Authorization: Bearer <token>) ----
 
 export async function issueMobileToken(userId: string) {
@@ -59,12 +68,24 @@ export async function readBearerUserId(request: Request): Promise<string | null>
   return match ? userIdForToken(match[1]) : null;
 }
 
+export function bearerToken(request: Request): string | null {
+  return /^Bearer\s+([A-Za-z0-9_-]{20,200})$/.exec(request.headers.get("authorization") ?? "")?.[1] ?? null;
+}
+
 // Ends every session of a user, on the website and in the app (after a password reset).
 export async function revokeAllSessions(userId: string) {
   await db.session.deleteMany({ where: { userId } });
 }
 
+// Ends every session except the one making the request ("sign out of other devices").
+export async function revokeOtherSessions(userId: string, keepToken: string | null): Promise<number> {
+  const { count } = await db.session.deleteMany({
+    where: { userId, ...(keepToken && { tokenHash: { not: hashToken(keepToken) } }) },
+  });
+  return count;
+}
+
 export async function revokeBearer(request: Request) {
-  const match = /^Bearer\s+([A-Za-z0-9_-]{20,200})$/.exec(request.headers.get("authorization") ?? "");
-  if (match) await db.session.deleteMany({ where: { tokenHash: hashToken(match[1]) } });
+  const token = bearerToken(request);
+  if (token) await db.session.deleteMany({ where: { tokenHash: hashToken(token) } });
 }

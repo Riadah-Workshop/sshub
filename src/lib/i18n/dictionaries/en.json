@@ -12,7 +12,8 @@
     "login": "Log in",
     "register": "Create account",
     "logout": "Log out",
-    "language": "Language"
+    "language": "Language",
+    "settings": "Account settings"
   },
   "footer": {
     "disclaimer": "The platform introduces parties to each other. It does not guarantee investments and never holds funds.",
@@ -388,7 +389,10 @@
       "generic": "Couldn't save. Check the details and try again.",
       "rateLimited": "Too many attempts. Wait 15 minutes and try again.",
       "tokenInvalid": "The link has expired or was already used. Request a new one.",
-      "passwordMismatch": "The passwords don't match."
+      "passwordMismatch": "The passwords don't match.",
+      "wrongPassword": "The current password is incorrect.",
+      "sameEmail": "That's already your email address.",
+      "adminDelete": "Admin accounts can't be deleted here. Ask another admin to change your role first."
     },
     "forgotLink": "Forgot your password?",
     "forgot": {
@@ -415,6 +419,13 @@
       "done": "Your email address is confirmed. Thank you.",
       "expired": "This link has expired or was already used. You can request a new one from your account page.",
       "goDashboard": "Go to my account"
+    },
+    "confirmEmail": {
+      "title": "Confirm your new email",
+      "intro": "Press the button to use this address for your SShub account.",
+      "button": "Use this email",
+      "done": "Your account email has changed. Log in with the new address from now on.",
+      "expired": "This link has expired or was already used. Ask to change your email again in account settings."
     }
   },
   "dashboard": {
@@ -520,6 +531,70 @@
       "body": "The password for your account was just changed, and other devices were logged out.",
       "notYou": "If this wasn't you, reset your password now:",
       "button": "Reset password"
+    },
+    "emailChange": {
+      "subject": "Confirm your new SShub email address",
+      "body": "You asked to use this address for your SShub account. Press the button to confirm it.",
+      "button": "Use this email",
+      "expiry": "The link works once, within 24 hours."
+    },
+    "emailChangeRequested": {
+      "subject": "Request to change your SShub email",
+      "body": "Someone asked to change your account email to {email}. It won't change until the link sent to the new address is opened."
+    },
+    "emailChanged": {
+      "subject": "Your SShub email was changed",
+      "body": "Your account email was changed to {email}. Account messages won't come to this address any more."
+    },
+    "accountDeleted": {
+      "subject": "Your SShub account was deleted",
+      "body": "Your SShub account and all data linked to it were deleted, as you asked.",
+      "bye": "Thank you. You're welcome back any time."
+    }
+  },
+  "account": {
+    "title": "Account settings",
+    "profile": {
+      "title": "Basic details",
+      "save": "Save changes",
+      "saved": "Changes saved."
+    },
+    "email": {
+      "title": "Email",
+      "current": "Current email",
+      "verified": "Confirmed",
+      "unverified": "Not confirmed",
+      "newEmail": "New email",
+      "password": "Current password",
+      "button": "Change email",
+      "sent": "We sent a link to {email}. The address changes when you open it within 24 hours; until then your current email stays as it is."
+    },
+    "password": {
+      "title": "Password",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Repeat the new password",
+      "button": "Change password",
+      "done": "Password changed. Other devices were logged out."
+    },
+    "sessions": {
+      "title": "Devices",
+      "intro": "Log out everywhere except this device, for example if you lost a phone or used a shared computer.",
+      "button": "Log out of other devices",
+      "done": "Logged out of {count} other devices."
+    },
+    "data": {
+      "title": "Your data",
+      "intro": "Download a copy of everything we store about you (a JSON file).",
+      "button": "Download my data"
+    },
+    "delete": {
+      "title": "Delete account",
+      "intro": "This permanently deletes your account with your profile, your projects and the interest investors registered in them, your interest, questions, introduction requests and saved projects. It can't be undone.",
+      "password": "Current password",
+      "confirm": "I understand my account and data will be deleted permanently.",
+      "button": "Delete my account permanently",
+      "done": "Your account was deleted."
     }
   }
 }

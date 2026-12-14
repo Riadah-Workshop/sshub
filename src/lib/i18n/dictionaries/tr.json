@@ -12,7 +12,8 @@
     "login": "Giriş yap",
     "register": "Hesap oluştur",
     "logout": "Çıkış yap",
-    "language": "Dil"
+    "language": "Dil",
+    "settings": "Hesap ayarları"
   },
   "footer": {
     "disclaimer": "Platform tarafları tanıştırır. Yatırımları garanti etmez ve hiçbir zaman para tutmaz.",
@@ -388,7 +389,10 @@
       "generic": "Kaydedilemedi. Bilgileri kontrol edip tekrar dene.",
       "rateLimited": "Çok fazla deneme. 15 dakika bekleyip tekrar dene.",
       "tokenInvalid": "Bağlantının süresi dolmuş ya da daha önce kullanılmış. Yeni bir bağlantı iste.",
-      "passwordMismatch": "Şifreler eşleşmiyor."
+      "passwordMismatch": "Şifreler eşleşmiyor.",
+      "wrongPassword": "Mevcut şifre hatalı.",
+      "sameEmail": "Bu zaten senin e-posta adresin.",
+      "adminDelete": "Yönetici hesapları buradan silinemez. Önce başka bir yöneticiden rolünü değiştirmesini iste."
     },
     "forgotLink": "Şifreni mi unuttun?",
     "forgot": {
@@ -415,6 +419,13 @@
       "done": "E-posta adresin doğrulandı. Teşekkürler.",
       "expired": "Bu bağlantının süresi dolmuş ya da daha önce kullanılmış. Hesap sayfandan yeni bir bağlantı isteyebilirsin.",
       "goDashboard": "Hesabıma git"
+    },
+    "confirmEmail": {
+      "title": "Yeni e-postanı doğrula",
+      "intro": "Bu adresi SShub hesabında kullanmak için düğmeye bas.",
+      "button": "Bu e-postayı kullan",
+      "done": "Hesabının e-posta adresi değişti. Bundan sonra yeni adresle giriş yap.",
+      "expired": "Bu bağlantının süresi dolmuş ya da daha önce kullanılmış. Hesap ayarlarından e-posta değişikliğini tekrar iste."
     }
   },
   "dashboard": {
@@ -520,6 +531,70 @@
       "body": "Hesabının şifresi az önce değiştirildi ve diğer cihazlardaki oturumlar kapatıldı.",
       "notYou": "Bunu sen yapmadıysan şifreni hemen sıfırla:",
       "button": "Şifreyi sıfırla"
+    },
+    "emailChange": {
+      "subject": "Yeni SShub e-posta adresini doğrula",
+      "body": "Bu adresi SShub hesabında kullanmak istedin. Onaylamak için düğmeye bas.",
+      "button": "Bu e-postayı kullan",
+      "expiry": "Bağlantı 24 saat içinde, yalnızca bir kez çalışır."
+    },
+    "emailChangeRequested": {
+      "subject": "SShub e-posta değişikliği isteği",
+      "body": "Hesabının e-posta adresini {email} olarak değiştirme isteği yapıldı. Yeni adrese gönderilen bağlantı açılmadan değişmez."
+    },
+    "emailChanged": {
+      "subject": "SShub e-posta adresin değişti",
+      "body": "Hesabının e-posta adresi {email} olarak değiştirildi. Hesap mesajları artık bu adrese gelmeyecek."
+    },
+    "accountDeleted": {
+      "subject": "SShub hesabın silindi",
+      "body": "İsteğin üzerine SShub hesabın ve ona bağlı tüm veriler silindi.",
+      "bye": "Teşekkürler. İstediğin zaman yeniden katılabilirsin."
+    }
+  },
+  "account": {
+    "title": "Hesap ayarları",
+    "profile": {
+      "title": "Temel bilgiler",
+      "save": "Değişiklikleri kaydet",
+      "saved": "Değişiklikler kaydedildi."
+    },
+    "email": {
+      "title": "E-posta",
+      "current": "Mevcut e-posta",
+      "verified": "Doğrulandı",
+      "unverified": "Doğrulanmadı",
+      "newEmail": "Yeni e-posta",
+      "password": "Mevcut şifre",
+      "button": "E-postayı değiştir",
+      "sent": "{email} adresine bir bağlantı gönderdik. Adres, bağlantıyı 24 saat içinde açtığında değişir; o zamana kadar mevcut e-postan aynı kalır."
+    },
+    "password": {
+      "title": "Şifre",
+      "current": "Mevcut şifre",
+      "new": "Yeni şifre",
+      "confirm": "Yeni şifreyi tekrar yaz",
+      "button": "Şifreyi değiştir",
+      "done": "Şifre değişti. Diğer cihazlardaki oturumlar kapatıldı."
+    },
+    "sessions": {
+      "title": "Cihazlar",
+      "intro": "Bu cihaz dışındaki her yerde oturumu kapat; örneğin telefonunu kaybettiysen veya ortak bir bilgisayar kullandıysan.",
+      "button": "Diğer cihazlarda oturumu kapat",
+      "done": "{count} diğer cihazda oturum kapatıldı."
+    },
+    "data": {
+      "title": "Verilerin",
+      "intro": "Hakkında sakladığımız her şeyin bir kopyasını indir (JSON dosyası).",
+      "button": "Verilerimi indir"
+    },
+    "delete": {
+      "title": "Hesabı sil",
+      "intro": "Hesabın; profilin, projelerin ve yatırımcıların bunlara kaydettiği ilgi, ilgilerin, soruların, tanışma isteklerin ve kaydettiğin projelerle birlikte kalıcı olarak silinir. Bu geri alınamaz.",
+      "password": "Mevcut şifre",
+      "confirm": "Hesabımın ve verilerimin kalıcı olarak silineceğini anlıyorum.",
+      "button": "Hesabımı kalıcı olarak sil",
+      "done": "Hesabın silindi."
     }
   }
 }

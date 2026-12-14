@@ -46,7 +46,7 @@ Builds run on GitHub, so you don't need a Mac.
 
 ### iPhone → TestFlight (same setup as Khotwa)
 
-Workflow: `.github/workflows/ios-testflight.yml`. It runs on GitHub's Mac with Xcode 27 (what Expo SDK 58 needs), generates the Xcode project from `app.json`, then archives the app. Apple's cloud signing signs it and the workflow uploads it to TestFlight.
+Workflow: `.github/workflows/ios-testflight.yml`. It runs on GitHub's Mac with the newest Xcode (Expo SDK 58 needs 26.4 or later), generates the Xcode project from `app.json`, then archives the app. Apple's cloud signing signs it and the workflow uploads it to TestFlight.
 
 One-time setup:
 

@@ -72,6 +72,7 @@ export type Me = {
   id: string;
   email: string;
   username: string;
+  phone: string;
   role: Role;
   status: "ACTIVE" | "PENDING_APPROVAL" | "SUSPENDED";
   verificationLevel: number;

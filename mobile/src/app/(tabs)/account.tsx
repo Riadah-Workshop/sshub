@@ -1,4 +1,5 @@
 import Constants from "expo-constants";
+import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as WebBrowser from "expo-web-browser";
 import { useState } from "react";
@@ -8,13 +9,14 @@ import { SignInPrompt } from "@/components/sign-in-prompt";
 import { PageHeader, Screen } from "@/components/states";
 import { useToast } from "@/components/toast";
 import { Button, Card, Divider, LinkText, Notice, Row, Text, tap } from "@/components/ui";
-import { api, ApiError, SITE_URL } from "@/lib/api";
+import { api, SITE_URL } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { fmt } from "@/lib/constants";
+import { errorText } from "@/lib/errors";
 import { LOCALE_NAMES, LOCALES, useI18n, type Locale } from "@/lib/i18n";
 import { colors, radius } from "@/lib/theme";
 
-function SettingRow({ label, onPress, value }: { label: string; onPress: () => void; value?: string }) {
+function SettingRow({ label, onPress, value, danger }: { label: string; onPress: () => void; value?: string; danger?: boolean }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -24,7 +26,7 @@ function SettingRow({ label, onPress, value }: { label: string; onPress: () => v
       }}
       style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 14, opacity: pressed ? 0.6 : 1 })}
     >
-      <Text weight="medium" style={{ flex: 1 }}>
+      <Text weight="medium" color={danger ? colors.danger : colors.ink} style={{ flex: 1 }}>
         {label}
       </Text>
       {value ? (
@@ -62,6 +64,24 @@ export default function Account() {
     Alert.alert(t.app.account.language, undefined, [...LOCALES.map((l) => ({ text: LOCALE_NAMES[l], onPress: () => pickLang(l) })), { text: t.app.common.cancel, style: "cancel" as const }]);
   };
 
+  const signOutOthers = () =>
+    Alert.alert(t.account.sessions.title, t.account.sessions.intro, [
+      { text: t.app.common.cancel, style: "cancel" },
+      {
+        text: t.account.sessions.button,
+        onPress: async () => {
+          try {
+            const { count } = await api<{ count: number }>("/me/sessions", { method: "POST" });
+            tap("success");
+            toast(fmt(t.account.sessions.done, { count }));
+          } catch (e) {
+            tap("warning");
+            toast(errorText(t, e), "error");
+          }
+        },
+      },
+    ]);
+
   const resendVerification = async () => {
     try {
       await api("/me/verify-email", { method: "POST" });
@@ -69,8 +89,7 @@ export default function Account() {
       setVerifySent(true);
     } catch (e) {
       tap("warning");
-      const code = e instanceof ApiError ? e.code : "generic";
-      toast(code === "offline" ? t.app.common.offline : ((t.auth.errors as Record<string, string>)[code] ?? t.auth.errors.generic));
+      toast(errorText(t, e), "error");
     }
   };
 
@@ -148,6 +167,27 @@ export default function Account() {
                   }}
                 />
               </View>
+            </Card>
+          </>
+        )}
+
+        {user && (
+          <>
+            <Text weight="bold" size={16} style={{ marginTop: 6 }}>
+              {t.account.title}
+            </Text>
+            <Card style={{ paddingVertical: 4 }}>
+              <SettingRow label={t.account.profile.title} value={`@${user.username}`} onPress={() => router.push("/settings/profile")} />
+              <Divider />
+              <SettingRow label={t.account.email.title} onPress={() => router.push("/settings/email")} />
+              <Divider />
+              <SettingRow label={t.account.password.title} onPress={() => router.push("/settings/password")} />
+              <Divider />
+              <SettingRow label={t.account.sessions.button} onPress={signOutOthers} />
+              <Divider />
+              <SettingRow label={t.account.data.button} onPress={() => openSite("/account")} />
+              <Divider />
+              <SettingRow label={t.account.delete.title} danger onPress={() => router.push("/settings/delete")} />
             </Card>
           </>
         )}

@@ -5,7 +5,8 @@ import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { revokeOtherSessions } from "@/lib/auth/session";
 import { consumeToken, issueToken } from "@/lib/auth/tokens";
 import { rateLimit } from "@/lib/rate-limit";
-import { emailSchema, newPasswordSchema, profileSchema } from "@/lib/validation";
+import { passwordProblem } from "@/lib/password-policy";
+import { emailSchema, profileSchema } from "@/lib/validation";
 import { Prisma } from "@/generated/prisma/client";
 import { b, fail, s, type Result } from "./common";
 
@@ -48,9 +49,11 @@ export async function updateProfile(userId: string, raw: Record<string, unknown>
 export async function changePassword(userId: string, raw: Record<string, unknown>, keepToken: string | null): Promise<Result> {
   const password = s(raw.password) ?? "";
   if (raw.confirm !== undefined && s(raw.confirm) !== password) return fail("passwordMismatch");
-  if (!newPasswordSchema.safeParse(password).success) return fail("passwordShort");
+  if (password.length < 10) return fail("passwordShort");
   const check = await checkPassword(userId, raw.current);
   if (!check.ok) return check;
+  const weak = passwordProblem(password, check.user);
+  if (weak) return fail(weak);
 
   await db.user.update({ where: { id: userId }, data: { passwordHash: await hashPassword(password) } });
   // Anyone holding an old reset link loses it too.

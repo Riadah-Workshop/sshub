@@ -7,6 +7,7 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { useFormAction } from "../use-form-action";
 import { SubmitButton } from "../submit-button";
 import { field, input } from "./styles";
+import { PasswordField } from "./password-field";
 
 type T = Dictionary["auth"];
 
@@ -78,24 +79,8 @@ export function ResetPasswordForm({ lang, t, token }: { lang: string; t: T; toke
     >
       <input type="hidden" name="token" value={token} />
       <p className="m-0 text-[15px] text-slate">{t.reset.intro}</p>
-      <label className={field}>
-        {t.reset.newPassword}
-        <input type="password" name="password" required minLength={10} maxLength={200} autoComplete="new-password" dir="ltr" className={input} />
-      </label>
-      <label className={field}>
-        {t.reset.confirmPassword}
-        <input
-          type="password"
-          name="confirm"
-          required
-          minLength={10}
-          maxLength={200}
-          autoComplete="new-password"
-          dir="ltr"
-          className={input}
-          onInput={(e) => e.currentTarget.setCustomValidity("")}
-        />
-      </label>
+      <PasswordField label={t.reset.newPassword} show={t.showPassword} hide={t.hidePassword} name="password" required minLength={10} maxLength={200} autoComplete="new-password" />
+      <PasswordField label={t.reset.confirmPassword} show={t.showPassword} hide={t.hidePassword} name="confirm" required minLength={10} maxLength={200} autoComplete="new-password" onInput={(e) => e.currentTarget.setCustomValidity("")} />
       <ErrorNote t={t} error={state?.error} />
       {state?.error === "tokenInvalid" && (
         <Link href={`/${lang}/forgot-password`} className={linkCls}>

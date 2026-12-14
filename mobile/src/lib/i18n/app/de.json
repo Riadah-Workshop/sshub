@@ -71,7 +71,9 @@
     "verification": "Verifizierungsstufe: {level}",
     "status": "Kontostatus",
     "statusActive": "Aktiv",
-    "statusPending": "Wartet auf Freigabe"
+    "statusPending": "Wartet auf Freigabe",
+    "sessionEndedTitle": "Sie wurden abgemeldet",
+    "sessionEnded": "Ihre Sitzung ist beendet, vielleicht weil das Passwort geändert oder andere Geräte abgemeldet wurden. Melden Sie sich erneut an."
   },
   "common": {
     "retry": "Erneut versuchen",

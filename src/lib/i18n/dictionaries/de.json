@@ -392,7 +392,8 @@
       "passwordMismatch": "Die Passwörter stimmen nicht überein.",
       "wrongPassword": "Das aktuelle Passwort ist falsch.",
       "sameEmail": "Das ist bereits Ihre E-Mail-Adresse.",
-      "adminDelete": "Administratorkonten können hier nicht gelöscht werden. Bitten Sie zuerst einen anderen Administrator, Ihre Rolle zu ändern."
+      "adminDelete": "Administratorkonten können hier nicht gelöscht werden. Bitten Sie zuerst einen anderen Administrator, Ihre Rolle zu ändern.",
+      "passwordWeak": "Dieses Passwort ist leicht zu erraten. Wählen Sie eine längere Wortfolge ohne Ihren Namen oder Ihre E-Mail-Adresse."
     },
     "forgotLink": "Passwort vergessen?",
     "forgot": {
@@ -426,7 +427,10 @@
       "button": "Diese E-Mail verwenden",
       "done": "Die E-Mail-Adresse Ihres Kontos wurde geändert. Melden Sie sich ab jetzt mit der neuen Adresse an.",
       "expired": "Dieser Link ist abgelaufen oder wurde bereits verwendet. Fordern Sie die Änderung in den Kontoeinstellungen erneut an."
-    }
+    },
+    "showPassword": "Anzeigen",
+    "hidePassword": "Verbergen",
+    "remember": "Auf diesem Gerät angemeldet bleiben"
   },
   "dashboard": {
     "welcome": "Willkommen, {name}",

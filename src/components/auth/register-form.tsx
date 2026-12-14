@@ -8,6 +8,7 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { useFormAction } from "../use-form-action";
 import { SubmitButton } from "../submit-button";
 import { chip, field, fieldWide, input, textarea } from "./styles";
+import { PasswordField } from "./password-field";
 
 type SignupRole = (typeof SIGNUP_ROLES)[number];
 type Props = { lang: string; t: Dictionary["auth"]; labels: Dictionary["labels"]; initialRole: SignupRole | null };
@@ -61,10 +62,7 @@ export function RegisterForm({ lang, t, labels, initialRole }: Props) {
             {t.phone}
             <input type="tel" name="phone" required pattern="\+?[0-9 ()\-]{7,20}" placeholder="+963" autoComplete="tel" dir="ltr" className={input} />
           </label>
-          <label className={fieldWide}>
-            {t.password}
-            <input type="password" name="password" required minLength={10} autoComplete="new-password" dir="ltr" className={input} />
-          </label>
+          <PasswordField label={t.password} wide show={t.showPassword} hide={t.hidePassword} name="password" required minLength={10} autoComplete="new-password" />
           <label className={fieldWide}>
             {t.country}
             <input name="country" required maxLength={60} autoComplete="country-name" className={input} />

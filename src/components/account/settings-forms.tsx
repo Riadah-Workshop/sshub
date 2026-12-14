@@ -10,7 +10,8 @@ import {
 } from "@/lib/actions/account";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { fmt } from "@/lib/i18n/format";
-import { field, fieldWide, input } from "../auth/styles";
+import { fieldWide, input } from "../auth/styles";
+import { PasswordField } from "../auth/password-field";
 import { SubmitButton } from "../submit-button";
 import { useFormAction } from "../use-form-action";
 
@@ -98,10 +99,7 @@ export function EmailForm({ t, auth, email, verified }: { t: A; auth: Auth; emai
           {t.email.newEmail}
           <input type="email" name="email" required maxLength={200} autoComplete="email" dir="ltr" className={input} />
         </label>
-        <label className={fieldWide}>
-          {t.email.password}
-          <input type="password" name="password" required maxLength={200} autoComplete="current-password" dir="ltr" className={input} />
-        </label>
+        <PasswordField label={t.email.password} wide show={auth.showPassword} hide={auth.hidePassword} name="password" required maxLength={200} autoComplete="current-password" />
       </div>
       <Feedback errors={auth.errors} error={state?.error} done={state?.ok && fmt(t.email.sent, { email: sentTo })} />
       <SubmitButton pending={pending} className={primary}>
@@ -127,29 +125,10 @@ export function PasswordForm({ t, auth, email }: { t: A; auth: Auth; email: stri
     >
       {/* Tells password managers which saved log-in the new password belongs to. */}
       <input type="email" name="account" autoComplete="username" value={email} readOnly hidden />
-      <label className={field}>
-        {t.password.current}
-        <input type="password" name="current" required maxLength={200} autoComplete="current-password" dir="ltr" className={input} />
-      </label>
+      <PasswordField label={t.password.current} show={auth.showPassword} hide={auth.hidePassword} name="current" required maxLength={200} autoComplete="current-password" />
       <div className="flex flex-wrap gap-3.5">
-        <label className={fieldWide}>
-          {t.password.new}
-          <input type="password" name="password" required minLength={10} maxLength={200} autoComplete="new-password" dir="ltr" className={input} />
-        </label>
-        <label className={fieldWide}>
-          {t.password.confirm}
-          <input
-            type="password"
-            name="confirm"
-            required
-            minLength={10}
-            maxLength={200}
-            autoComplete="new-password"
-            dir="ltr"
-            className={input}
-            onInput={(e) => e.currentTarget.setCustomValidity("")}
-          />
-        </label>
+        <PasswordField label={t.password.new} wide show={auth.showPassword} hide={auth.hidePassword} name="password" required minLength={10} maxLength={200} autoComplete="new-password" />
+        <PasswordField label={t.password.confirm} wide show={auth.showPassword} hide={auth.hidePassword} name="confirm" required minLength={10} maxLength={200} autoComplete="new-password" onInput={(e) => e.currentTarget.setCustomValidity("")} />
       </div>
       <Feedback errors={auth.errors} error={state?.error} done={state?.ok && t.password.done} />
       <SubmitButton pending={pending} className={primary}>
@@ -177,10 +156,7 @@ export function DeleteAccountForm({ lang, t, auth }: { lang: string; t: A; auth:
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4">
       <p className="m-0 text-[15px] leading-relaxed">{t.delete.intro}</p>
-      <label className={field}>
-        {t.delete.password}
-        <input type="password" name="password" required maxLength={200} autoComplete="current-password" dir="ltr" className={input} />
-      </label>
+      <PasswordField label={t.delete.password} show={auth.showPassword} hide={auth.hidePassword} name="password" required maxLength={200} autoComplete="current-password" />
       <label className="flex min-h-11 cursor-pointer items-start gap-2.5 text-[15px] leading-[1.7]">
         <input type="checkbox" name="confirm" required className="mt-1 size-5 shrink-0 accent-danger" />
         <span>{t.delete.confirm}</span>

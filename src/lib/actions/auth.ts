@@ -31,7 +31,8 @@ async function clientKey() {
 export async function loginAction(lang: string, _prev: FormState, fd: FormData): Promise<FormState> {
   const result = await authenticate({ email: str(fd, "email"), password: str(fd, "password") }, await clientKey());
   if (!result.ok) return { error: result.error };
-  await createSession(result.user.id);
+  // The box is ticked by default; an unticked box isn't sent at all.
+  await createSession(result.user.id, bool(fd, "remember"));
   redirect(`/${safeLang(lang)}/${result.user.role === "ADMIN" ? "admin" : "dashboard"}`);
 }
 

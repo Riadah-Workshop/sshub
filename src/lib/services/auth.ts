@@ -17,6 +17,8 @@ import type { Role } from "@/generated/prisma/enums";
 import { arr, b, fail, s, type Result } from "./common";
 
 const DUMMY_HASH = "scrypt$32768$8$1$AAAAAAAAAAAAAAAAAAAAAA==$AAAA";
+// The rateLimited message tells people to wait 15 minutes.
+const LIMIT_WINDOW = 15 * 60 * 1000;
 
 export async function authenticate(
   raw: Record<string, unknown>,
@@ -24,12 +26,18 @@ export async function authenticate(
 ): Promise<Result<{ user: { id: string; role: Role } }>> {
   const parsed = loginSchema.safeParse({ email: s(raw.email), password: s(raw.password) });
   if (!parsed.success) return fail("invalid");
-  // 10 attempts per 15 minutes per email and per client.
-  const window = 15 * 60 * 1000;
-  if (!rateLimit(`login:${parsed.data.email}`, 10, window) || !rateLimit(`login-ip:${clientKey}`, 30, window)) {
+  // Per 15 minutes: 10 attempts per email from one client, 30 per client, and 100 per email overall.
+  // Keying the tight limit on email + client means a stranger can't lock someone out of their account
+  // from one address; the loose per-email limit still slows guessing one password from many addresses.
+  const { email } = parsed.data;
+  if (
+    !rateLimit(`login-ip:${clientKey}`, 30, LIMIT_WINDOW) ||
+    !rateLimit(`login:${email}:${clientKey}`, 10, LIMIT_WINDOW) ||
+    !rateLimit(`login:${email}`, 100, LIMIT_WINDOW)
+  ) {
     return fail("rateLimited");
   }
-  const user = await db.user.findUnique({ where: { email: parsed.data.email } });
+  const user = await db.user.findUnique({ where: { email } });
   // Always run the hash check so response time doesn't reveal whether the email exists.
   const ok = await verifyPassword(parsed.data.password, user?.passwordHash ?? DUMMY_HASH);
   if (!user || !ok || user.status === "SUSPENDED") return fail("invalid");
@@ -37,7 +45,11 @@ export async function authenticate(
 }
 
 // raw: flat fields (strings), lists (string arrays), booleans, and `consents` (array of kinds).
-export async function registerUser(raw: Record<string, unknown>, locale: string): Promise<Result<{ userId: string }>> {
+export async function registerUser(
+  raw: Record<string, unknown>,
+  locale: string,
+  clientKey: string,
+): Promise<Result<{ userId: string }>> {
   const basics = basicsSchema.safeParse({
     email: s(raw.email),
     username: s(raw.username),
@@ -126,6 +138,10 @@ export async function registerUser(raw: Record<string, unknown>, locale: string)
     if (role === "LAWYER" && (!p.data.barAssociation || !p.data.barNumber)) return fail("required");
     profile = { kind: "professional", data: p.data };
   }
+
+  // 5 sign-ups per 15 minutes per client. Each password hash takes about 32 MiB of memory,
+  // so this also caps how much one client can make the server allocate at once.
+  if (!rateLimit(`register-ip:${clientKey}`, 5, LIMIT_WINDOW)) return fail("rateLimited");
 
   const { password, ...rest } = basics.data;
   const clash = await db.user.findFirst({

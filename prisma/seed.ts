@@ -21,6 +21,7 @@ async function user(email: string, username: string, role: "ADMIN" | "INVESTOR" 
       country: role === "INVESTOR" ? "Germany" : "Syria",
       city: role === "INVESTOR" ? "Berlin" : "Hama",
       verificationLevel: role === "OWNER" ? 2 : 1,
+      emailVerifiedAt: new Date(),
       consents: { create: [{ kind: "TERMS" }, { kind: "PRIVACY" }, { kind: "SANCTIONS_AND_FUNDS" }, { kind: "NON_CIRCUMVENTION" }] },
       ...extra,
     },

@@ -14,6 +14,7 @@ export async function loadMe(userId: string) {
       country: true,
       city: true,
       locale: true,
+      emailVerifiedAt: true,
       createdAt: true,
       investorProfile: { select: { sectors: true, governorates: true, stages: true, partnerTypes: true, budgetMin: true, budgetMax: true } },
       ownerProfile: { select: { stage: true, field: true, governorate: true, skills: true, availability: true } },

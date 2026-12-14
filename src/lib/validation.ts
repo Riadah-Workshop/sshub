@@ -10,13 +10,16 @@ const optionalText = (max: number) =>
     .optional()
     .transform((v) => (v ? v : undefined));
 
+export const emailSchema = z.string().trim().toLowerCase().email().max(200);
+export const newPasswordSchema = z.string().min(10).max(200);
+
 export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
   password: z.string().min(1).max(200),
 });
 
 export const basicsSchema = z.object({
-  email: z.string().trim().toLowerCase().email().max(200),
+  email: emailSchema,
   username: z
     .string()
     .trim()
@@ -27,7 +30,7 @@ export const basicsSchema = z.object({
     .string()
     .trim()
     .regex(/^\+?[0-9 ()-]{7,20}$/),
-  password: z.string().min(10).max(200),
+  password: newPasswordSchema,
   country: text(60),
   city: text(60),
   role: z.enum(SIGNUP_ROLES),

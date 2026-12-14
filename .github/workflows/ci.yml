@@ -1,4 +1,4 @@
-# Checks every pull request and every push to main: lint, typecheck and a production build.
+# Checks every pull request and every push to main: lint, typecheck, unit tests and a production build.
 # Runs on GitHub's machines and needs no secrets. The mobile app (mobile/) is not checked here.
 name: CI
 
@@ -37,6 +37,10 @@ jobs:
 
       - name: Typecheck
         run: npm run typecheck
+
+      # Plain Node tests for code with no database (tests/*.test.mjs).
+      - name: Unit tests
+        run: npm test
 
       # Like the Dockerfile: no database or secrets are needed at build time.
       - name: Build

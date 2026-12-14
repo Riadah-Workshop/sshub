@@ -41,10 +41,13 @@ model User {
   country           String
   city              String
   locale            String        @default("ar")
+  // Set when the user opens the link we email them. Null = not confirmed yet.
+  emailVerifiedAt   DateTime?
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
 
   sessions            Session[]
+  authTokens          AuthToken[]
   consents            Consent[]
   documents           VerificationDocument[] @relation("DocumentOwner")
   reviewedDocuments   VerificationDocument[] @relation("DocumentReviewer")
@@ -69,6 +72,29 @@ model Session {
   createdAt DateTime @default(now())
 
   @@index([userId])
+}
+
+enum TokenPurpose {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+  CHANGE_EMAIL
+}
+
+// Single-use links sent by email (confirm address, reset password, confirm a new address).
+// Only a keyed SHA-256 hash of the token is stored, like sessions.
+model AuthToken {
+  id        String       @id @default(cuid())
+  tokenHash String       @unique
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose   TokenPurpose
+  // The address the link was sent to (the new address for CHANGE_EMAIL).
+  email     String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime     @default(now())
+
+  @@index([userId, purpose])
 }
 
 enum ConsentKind {

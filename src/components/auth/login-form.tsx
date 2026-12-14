@@ -12,7 +12,8 @@ export function LoginForm({ lang, t }: { lang: string; t: Dictionary["auth"] }) 
     <form onSubmit={onSubmit} className="flex flex-col gap-4">
       <label className={field}>
         {t.email}
-        <input type="email" name="email" required autoComplete="email" dir="ltr" className={input} />
+        {/* "username" (not "email") is what password managers look for to pair the address with the password. */}
+        <input type="email" name="email" required autoComplete="username" dir="ltr" className={input} />
       </label>
       <label className={field}>
         {t.password}

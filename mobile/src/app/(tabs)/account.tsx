@@ -7,8 +7,8 @@ import { FlagRibbon, Logo } from "@/components/brand";
 import { SignInPrompt } from "@/components/sign-in-prompt";
 import { PageHeader, Screen } from "@/components/states";
 import { useToast } from "@/components/toast";
-import { Button, Card, Divider, Row, Text, tap } from "@/components/ui";
-import { SITE_URL } from "@/lib/api";
+import { Button, Card, Divider, LinkText, Notice, Row, Text, tap } from "@/components/ui";
+import { api, ApiError, SITE_URL } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { fmt } from "@/lib/constants";
 import { LOCALE_NAMES, LOCALES, useI18n, type Locale } from "@/lib/i18n";
@@ -42,6 +42,7 @@ export default function Account() {
   const { user, logout, biometric, setBiometric } = useAuth();
   const toast = useToast();
   const [bioBusy, setBioBusy] = useState(false);
+  const [verifySent, setVerifySent] = useState(false);
   const method = t.app.biometric[biometric.kind ?? "generic"];
 
   const openSite = (path = "") => WebBrowser.openBrowserAsync(`${SITE_URL}/${lang}${path}`, { toolbarColor: colors.navy, controlsColor: colors.lime });
@@ -59,6 +60,18 @@ export default function Account() {
     };
     if (Platform.OS === "web") return pickLang(LOCALES[(LOCALES.indexOf(lang) + 1) % LOCALES.length]);
     Alert.alert(t.app.account.language, undefined, [...LOCALES.map((l) => ({ text: LOCALE_NAMES[l], onPress: () => pickLang(l) })), { text: t.app.common.cancel, style: "cancel" as const }]);
+  };
+
+  const resendVerification = async () => {
+    try {
+      await api("/me/verify-email", { method: "POST" });
+      tap("success");
+      setVerifySent(true);
+    } catch (e) {
+      tap("warning");
+      const code = e instanceof ApiError ? e.code : "generic";
+      toast(code === "offline" ? t.app.common.offline : ((t.auth.errors as Record<string, string>)[code] ?? t.auth.errors.generic));
+    }
   };
 
   return (
@@ -95,6 +108,15 @@ export default function Account() {
             <Row label={t.auth.country} value={`${user.country} · ${user.city}`} />
           </Card>
         )}
+
+        {user && !user.emailVerifiedAt ? (
+          <Notice
+            tone="warn"
+            action={verifySent ? <Text size={14}>{t.dashboard.verificationSent}</Text> : <LinkText label={t.dashboard.resendVerification} onPress={resendVerification} />}
+          >
+            {fmt(t.dashboard.emailUnverified, { email: user.email })}
+          </Notice>
+        ) : null}
 
         {user && (
           <>

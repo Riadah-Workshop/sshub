@@ -386,7 +386,35 @@
       "passwordShort": "Şifre en az 10 karakter olmalı.",
       "consents": "Tüm onayları kabul etmelisin.",
       "generic": "Kaydedilemedi. Bilgileri kontrol edip tekrar dene.",
-      "rateLimited": "Çok fazla deneme. 15 dakika bekleyip tekrar dene."
+      "rateLimited": "Çok fazla deneme. 15 dakika bekleyip tekrar dene.",
+      "tokenInvalid": "Bağlantının süresi dolmuş ya da daha önce kullanılmış. Yeni bir bağlantı iste.",
+      "passwordMismatch": "Şifreler eşleşmiyor."
+    },
+    "forgotLink": "Şifreni mi unuttun?",
+    "forgot": {
+      "title": "Şifreni sıfırla",
+      "intro": "Kayıtlı e-posta adresini yaz, yeni şifre seçmen için bir bağlantı gönderelim.",
+      "button": "Bağlantıyı gönder",
+      "sent": "Bu adres kayıtlıysa birkaç dakika içinde bir e-posta alacaksın. Bağlantıyı bir saat içinde aç; göremezsen istenmeyen klasörüne bak.",
+      "backToLogin": "Girişe dön"
+    },
+    "reset": {
+      "title": "Yeni şifre seç",
+      "intro": "Şifre değişince tüm cihazlarda oturumun kapanır.",
+      "newPassword": "Yeni şifre",
+      "confirmPassword": "Yeni şifreyi tekrar yaz",
+      "button": "Şifreyi kaydet",
+      "done": "Şifren değişti. Şimdi yeni şifrenle giriş yap.",
+      "expired": "Bu bağlantının süresi dolmuş ya da daha önce kullanılmış.",
+      "requestNew": "Yeni bağlantı iste"
+    },
+    "verify": {
+      "title": "E-posta adresini doğrula",
+      "intro": "Bu adresin sana ait olduğunu doğrulamak için düğmeye bas.",
+      "button": "E-postamı doğrula",
+      "done": "E-posta adresin doğrulandı. Teşekkürler.",
+      "expired": "Bu bağlantının süresi dolmuş ya da daha önce kullanılmış. Hesap sayfandan yeni bir bağlantı isteyebilirsin.",
+      "goDashboard": "Hesabıma git"
     }
   },
   "dashboard": {
@@ -403,7 +431,10 @@
     "noInterests": "Henüz ilgi kaydetmedin.",
     "questions": "Cevabını bekleyen sorular",
     "noQuestions": "Bekleyen soru yok.",
-    "professionalSoon": "Hesabın etkinleşince hizmet talepleri burada görünecek."
+    "professionalSoon": "Hesabın etkinleşince hizmet talepleri burada görünecek.",
+    "emailUnverified": "E-posta adresini doğrula: {email} adresine bir bağlantı gönderdik.",
+    "resendVerification": "Bağlantıyı tekrar gönder",
+    "verificationSent": "Gönderildi. Gelen kutunu ve istenmeyen klasörünü kontrol et."
   },
   "newProject": {
     "title": "Yeni proje",
@@ -463,5 +494,32 @@
     "off": "Kapalı",
     "audit": "Denetim kaydı",
     "auditEmpty": "Henüz işlem yok."
+  },
+  "email": {
+    "hello": "Merhaba {name},",
+    "footer": "SShub · Bu otomatik bir mesajdır, lütfen yanıtlama.",
+    "ignore": "Bunu sen istemediysen bu e-postayı yok say. Hesabında hiçbir şey değişmez.",
+    "verify": {
+      "subject": "SShub e-posta adresini doğrula",
+      "body": "SShub'a katıldığın için teşekkürler. Hesabınla ilgili sana ulaşabilmemiz ve şifreni unutursan hesabını kurtarabilmen için bu adresin sana ait olduğunu doğrula.",
+      "button": "E-postamı doğrula",
+      "expiry": "Bağlantı 48 saat geçerlidir."
+    },
+    "verifyReminder": {
+      "subject": "Hatırlatma: SShub e-posta adresini doğrula",
+      "body": "SShub e-posta adresin henüz doğrulanmadı. Şifreni unutursan hesabını kurtarabilmek için doğrula."
+    },
+    "reset": {
+      "subject": "SShub şifreni sıfırla",
+      "body": "Hesabının şifresini sıfırlama isteği aldık.",
+      "button": "Yeni şifre seç",
+      "expiry": "Bağlantı bir saat içinde, yalnızca bir kez çalışır."
+    },
+    "passwordChanged": {
+      "subject": "SShub şifren değiştirildi",
+      "body": "Hesabının şifresi az önce değiştirildi ve diğer cihazlardaki oturumlar kapatıldı.",
+      "notYou": "Bunu sen yapmadıysan şifreni hemen sıfırla:",
+      "button": "Şifreyi sıfırla"
+    }
   }
 }

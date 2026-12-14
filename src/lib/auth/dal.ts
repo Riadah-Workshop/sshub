@@ -10,16 +10,19 @@ export type CurrentUser = {
   role: Role;
   status: "ACTIVE" | "PENDING_APPROVAL" | "SUSPENDED";
   verificationLevel: number;
+  email: string;
+  emailVerified: boolean;
 };
 
 async function loadUser(userId: string | null): Promise<CurrentUser | null> {
   if (!userId) return null;
   const user = await db.user.findUnique({
     where: { id: userId },
-    select: { id: true, username: true, role: true, status: true, verificationLevel: true },
+    select: { id: true, username: true, role: true, status: true, verificationLevel: true, email: true, emailVerifiedAt: true },
   });
   if (!user || user.status === "SUSPENDED") return null;
-  return user;
+  const { emailVerifiedAt, ...rest } = user;
+  return { ...rest, emailVerified: emailVerifiedAt !== null };
 }
 
 // Data Access Layer: the only place that turns a session cookie (web) or a

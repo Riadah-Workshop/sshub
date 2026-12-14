@@ -23,7 +23,7 @@ It introduces parties to each other and never holds funds.
 - غرفة البيانات واتفاقية السرية الإلكترونية، والرسائل الخاصة.
 - دليل الحسابات والجولات التعريفية (المفاتيح موجودة في الإعدادات).
 - طلبات الخدمة: الاستشارات والمسرعة والحاضنة والخدمات القانونية (الجدول موجود: `ServiceRequest`).
-- الإشعارات بالبريد، واستعادة كلمة المرور.
+- الإشعارات بالبريد عن المشاريع والأسئلة (رسائل الحساب تعمل: تأكيد البريد واستعادة كلمة المرور وتنبيه تغييرها).
 - صفحات شروط الاستخدام وسياسة الخصوصية وإقرار المخاطر، بعد اعتماد النصوص القانونية.
 - مراجعة الترجمة التركية والألمانية من متحدث أصلي.
 
@@ -56,6 +56,8 @@ The repo ships a `Dockerfile`. On every start the container applies pending data
 3. **Environment variables:**
    - `DATABASE_URL`: the internal URL from step 1
    - `SESSION_SECRET`: 64 random characters (`openssl rand -hex 32`)
+   - `APP_URL`: the site's public address, for example `https://www.ss-hub.tech`. Links in emails use it.
+   - `MAIL_PROVIDER` (`resend` or `postmark`), `MAIL_API_KEY` and `MAIL_FROM` (for example `SShub <no-reply@ss-hub.tech>`): sends account emails (confirm email address, reset password, password changed). Verify the sending domain with the provider first (it gives you DNS records: SPF, DKIM). Without these, production logs an error and sends nothing, so nobody can reset a password.
    - `TRUSTED_PROXY_COUNT` (optional, default `1`): how many reverse proxies sit in front of the app. Coolify's Traefik is one, so leave it unset unless you add another proxy in front of Traefik. The sign-in and sign-up rate limits use it to find the visitor's real IP address.
 4. **Domain:** set it, for example `https://sshub.com`. Coolify issues the SSL certificate. Log-in cookies are HTTPS-only in production, so use the domain, not the server's IP over plain HTTP.
 5. **Deploy.** Every push to `main` can redeploy automatically if you enable it in Coolify.
@@ -89,6 +91,9 @@ The iOS and Android app lives in [`mobile/`](mobile/README.md). It is native (Re
 - Log-in returns a bearer token (90 days). The app sends it as `Authorization: Bearer <token>`. Tokens are stored hashed in the `Session` table, like web sessions.
 - The website's server actions and the API share the same rules in `src/lib/services/`, so both behave the same way.
 - Log-in is rate limited: 10 attempts per email and 30 per client every 15 minutes.
+- Account emails (`src/lib/mail.ts`, `src/lib/account-mail.ts`) use an HTTP email API through `fetch`. In development, with `MAIL_PROVIDER` unset, each email is printed in the server log, links included.
+- Emailed links (`AuthToken`) are single use and stored hashed: password reset works for 1 hour, email confirmation for 48 hours. A reset ends every session on every device. Signing in with an unconfirmed address re-sends the confirmation link at most every 3 days.
+- `npm test` runs the unit tests in `tests/` with plain Node (no database).
 
 In Coolify, you can stop app-only changes from rebuilding the website. Under the application's **Watch paths**, add:
 

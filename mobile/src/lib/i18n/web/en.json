@@ -386,7 +386,35 @@
       "passwordShort": "The password needs at least 10 characters.",
       "consents": "You need to accept all the agreements.",
       "generic": "Couldn't save. Check the details and try again.",
-      "rateLimited": "Too many attempts. Wait 15 minutes and try again."
+      "rateLimited": "Too many attempts. Wait 15 minutes and try again.",
+      "tokenInvalid": "The link has expired or was already used. Request a new one.",
+      "passwordMismatch": "The passwords don't match."
+    },
+    "forgotLink": "Forgot your password?",
+    "forgot": {
+      "title": "Reset your password",
+      "intro": "Enter the email you registered with and we'll send you a link to choose a new password.",
+      "button": "Send the link",
+      "sent": "If this email is registered, you'll receive a message within a few minutes. Open the link within one hour, and check your spam folder if you don't see it.",
+      "backToLogin": "Back to log in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "intro": "You'll be logged out on all devices after the password changes.",
+      "newPassword": "New password",
+      "confirmPassword": "Repeat the new password",
+      "button": "Save password",
+      "done": "Your password was changed. Log in with it now.",
+      "expired": "This link has expired or was already used.",
+      "requestNew": "Request a new link"
+    },
+    "verify": {
+      "title": "Confirm your email",
+      "intro": "Press the button to confirm this email address is yours.",
+      "button": "Confirm my email",
+      "done": "Your email address is confirmed. Thank you.",
+      "expired": "This link has expired or was already used. You can request a new one from your account page.",
+      "goDashboard": "Go to my account"
     }
   },
   "dashboard": {
@@ -403,7 +431,10 @@
     "noInterests": "You haven't registered interest yet.",
     "questions": "Questions waiting for your answer",
     "noQuestions": "No questions waiting.",
-    "professionalSoon": "Service requests will appear here once your account is active."
+    "professionalSoon": "Service requests will appear here once your account is active.",
+    "emailUnverified": "Confirm your email address: we sent a link to {email}.",
+    "resendVerification": "Send the link again",
+    "verificationSent": "Sent. Check your inbox and spam folder."
   },
   "newProject": {
     "title": "New project",
@@ -463,5 +494,32 @@
     "off": "Off",
     "audit": "Audit log",
     "auditEmpty": "No actions yet."
+  },
+  "email": {
+    "hello": "Hello {name},",
+    "footer": "SShub · This is an automatic message. Please don't reply.",
+    "ignore": "If you didn't ask for this, ignore this email. Nothing changes in your account.",
+    "verify": {
+      "subject": "Confirm your SShub email address",
+      "body": "Thanks for joining SShub. Confirm this email address is yours so we can contact you about your account and you can recover it if you forget your password.",
+      "button": "Confirm my email",
+      "expiry": "The link works for 48 hours."
+    },
+    "verifyReminder": {
+      "subject": "Reminder: confirm your SShub email address",
+      "body": "Your SShub email address isn't confirmed yet. Confirm it so you can recover your account if you forget your password."
+    },
+    "reset": {
+      "subject": "Reset your SShub password",
+      "body": "We received a request to reset the password for your account.",
+      "button": "Choose a new password",
+      "expiry": "The link works once, within one hour."
+    },
+    "passwordChanged": {
+      "subject": "Your SShub password was changed",
+      "body": "The password for your account was just changed, and other devices were logged out.",
+      "notYou": "If this wasn't you, reset your password now:",
+      "button": "Reset password"
+    }
   }
 }

@@ -58,7 +58,7 @@ export function useAction<V, R = unknown>(fn: (v: V) => Promise<R>) {
   return useMutation({
     mutationFn: fn,
     onSuccess: () => {
-      for (const key of ["projects", "project", "dashboard", "admin", "settings"]) qc.invalidateQueries({ queryKey: [key] });
+      for (const key of ["projects", "project", "dashboard", "admin", "settings", "advisor", "report", "advisorShared", "advisorLegal"]) qc.invalidateQueries({ queryKey: [key] });
     },
   });
 }

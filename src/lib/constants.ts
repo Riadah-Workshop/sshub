@@ -44,5 +44,6 @@ export type Sector = (typeof SECTORS)[number];
 
 // "$85,000" wrapped in Unicode isolates (LRI ... PDI) so it reads correctly inside Arabic text.
 export function formatUsd(amount: number) {
-  return `\u2066$${amount.toLocaleString("en-US")}\u2069`;
+  const sign = amount < 0 ? "\u2212" : "";
+  return `\u2066${sign}$${Math.abs(amount).toLocaleString("en-US")}\u2069`;
 }

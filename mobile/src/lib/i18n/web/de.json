@@ -393,7 +393,10 @@
       "wrongPassword": "Das aktuelle Passwort ist falsch.",
       "sameEmail": "Das ist bereits Ihre E-Mail-Adresse.",
       "adminDelete": "Administratorkonten können hier nicht gelöscht werden. Bitten Sie zuerst einen anderen Administrator, Ihre Rolle zu ändern.",
-      "passwordWeak": "Dieses Passwort ist leicht zu erraten. Wählen Sie eine längere Wortfolge ohne Ihren Namen oder Ihre E-Mail-Adresse."
+      "passwordWeak": "Dieses Passwort ist leicht zu erraten. Wählen Sie eine längere Wortfolge ohne Ihren Namen oder Ihre E-Mail-Adresse.",
+      "advisorOff": "Der Projektberater ist noch nicht eingeschaltet.",
+      "advisorIncomplete": "Beschreiben Sie zuerst die Lage des Projekts und was Sie von einem Partner erwarten, und speichern Sie die Antworten.",
+      "advisorBusy": "Für dieses Projekt wird gerade ein Bericht geschrieben. Warten Sie, bis er fertig ist."
     },
     "forgotLink": "Passwort vergessen?",
     "forgot": {
@@ -599,6 +602,248 @@
       "confirm": "Ich verstehe, dass mein Konto und meine Daten dauerhaft gelöscht werden.",
       "button": "Mein Konto dauerhaft löschen",
       "done": "Ihr Konto wurde gelöscht."
+    }
+  },
+  "advisor": {
+    "title": "Projektberater",
+    "open": "Projektberater",
+    "openHint": "Bewertung Ihres Projekts, die passende Partnerschaft, Machbarkeitsstudie, Vertragsentwurf und Begleitplan.",
+    "intro": "Beantworten Sie einige kurze Fragen zu Ihrem Projekt. Der Berater schreibt dann eine ehrliche Einschätzung, einen ungefähren Wert, die passende Partnerschaft und den Anteil des Partners, eine erste Machbarkeitsstudie, Wettbewerber, einen Vertragsentwurf und einen Plan mit Phasen und Wochen, den wir gemeinsam bis zum Abschluss verfolgen.",
+    "off": "Der Projektberater ist noch nicht eingeschaltet. Wenden Sie sich an das Plattformteam.",
+    "disclaimer": "Dieser Bericht ist eine Orientierung auf Grundlage Ihrer Zahlen. Er ist keine geprüfte Bewertung und keine verbindliche Rechts- oder Finanzberatung. Sprechen Sie vor jeder Entscheidung oder Unterschrift mit einem Steuerberater und einem Anwalt.",
+    "stepQuestions": "Fragen",
+    "stepReport": "Bericht",
+    "stepPlan": "Begleitung",
+    "form": {
+      "sectionSituation": "Wo das Projekt steht",
+      "situation": "Was passiert gerade im Projekt? Wenn es Schwierigkeiten hat: warum?",
+      "situationHint": "Zum Beispiel: Die Fabrik arbeitet wegen Stromausfällen und fehlender Rohstoffe zwei Tage pro Woche, und wir haben Schulden bei Lieferanten.",
+      "goal": "Was erwarten Sie von einem Partner?",
+      "goalHint": "Zum Beispiel: Kapital für die Reparatur der Maschinen und Rohstoffe sowie Erfahrung im Verkauf außerhalb des Gouvernements.",
+      "products": "Produkte oder Leistungen",
+      "customers": "Wer sind Ihre Kunden?",
+      "knownCompetitors": "Wettbewerber, die Sie kennen",
+      "sectionAssets": "Vermögen und Schulden",
+      "usd": "In US-Dollar. Geben Sie 0 ein, wenn es nicht zutrifft.",
+      "landBuildingsValue": "Wert von eigenem Grund und Gebäuden zum heutigen Marktpreis",
+      "machineryValue": "Wert der Maschinen und Ausrüstung beim Verkauf in funktionsfähigem Zustand",
+      "machineryCondition": "Zustand der Maschinen",
+      "conditions": {
+        "good": "Gut",
+        "fair": "Mittel",
+        "poor": "Schlecht"
+      },
+      "inventoryValue": "Wert des Lagerbestands",
+      "receivables": "Forderungen an Kunden",
+      "cash": "Verfügbares Bargeld",
+      "debts": "Schulden insgesamt",
+      "debtsDetail": "Details zu den Schulden: bei wem, und wie viel überfällig ist",
+      "sectionOperations": "Betrieb und Gewinn",
+      "monthlyRevenue": "Durchschnittlicher Monatsumsatz (letzte 6 Monate)",
+      "monthlyCosts": "Durchschnittliche Monatskosten (Löhne, Miete, Material, Strom...)",
+      "bestMonthlyRevenue": "Monatsumsatz in der besten Zeit des Projekts",
+      "capacityUtilization": "Derzeit genutzte Produktionskapazität (%)",
+      "sectionPartner": "Der Partner, den Sie suchen",
+      "partnerRole": "Rolle des Partners",
+      "partnerRoles": {
+        "capital": "Nur Finanzierung",
+        "capital_and_management": "Finanzierung und Management",
+        "expertise": "Technisches Know-how",
+        "market_access": "Vertrieb und neue Märkte"
+      },
+      "keepControl": "Möchten Sie die Geschäftsführung behalten?",
+      "keepControlOptions": {
+        "yes": "Ja, ich führe",
+        "open": "Offen für gemeinsame Führung"
+      },
+      "horizonYears": "Geplante Dauer der Partnerschaft",
+      "horizons": {
+        "1": "1 Jahr",
+        "3": "3 Jahre",
+        "5": "5 Jahre oder länger"
+      },
+      "extra": "Was der Berater sonst noch wissen sollte",
+      "save": "Antworten speichern",
+      "saved": "Antworten gespeichert."
+    },
+    "preview": {
+      "title": "Erste Schätzung aus Ihren Zahlen",
+      "value": "Ungefährer Wert vor dem Einstieg des Partners",
+      "share": "Anteil des Partners für {capital}",
+      "monthlyProfit": "Aktueller Monatsgewinn",
+      "note": "Der Bericht erklärt diese Zahlen und passt sie an die Lage des Projekts an."
+    },
+    "generate": "Bericht schreiben",
+    "regenerate": "Neuer Bericht mit den aktuellen Antworten",
+    "generating": "Der Berater schreibt Ihren Bericht. Das dauert ein bis drei Minuten; Sie können die Seite schließen und später zurückkommen.",
+    "failed": "Der Bericht konnte nicht erstellt werden. Versuchen Sie es gleich noch einmal.",
+    "ready": "Bericht fertig",
+    "createdOn": "Erstellt am {date}",
+    "history": "Frühere Berichte",
+    "view": "Ansehen",
+    "tabs": {
+      "overview": "Überblick",
+      "valuation": "Bewertung",
+      "partnership": "Partnerschaft",
+      "feasibility": "Machbarkeit",
+      "market": "Markt",
+      "agreement": "Vertrag",
+      "plan": "Plan",
+      "advice": "Hinweise"
+    },
+    "health": "Bereitschaft für einen Partner",
+    "strengths": "Stärken",
+    "weaknesses": "Schwächen",
+    "indicativeValue": "Ungefährer Wert vor dem Einstieg des Partners",
+    "methods": {
+      "assets": "Nach Nettovermögen",
+      "blend": "Nettovermögen und Gewinn kombiniert",
+      "idea": "Idee ohne Vermögen: noch kein finanzieller Wert"
+    },
+    "netAssets": "Nettovermögen nach Abschlägen",
+    "earningsMethod": "Nach Gewinn ({low}–{high}-facher Jahresgewinn)",
+    "land": "Grund und Gebäude",
+    "machinery": "Maschinen",
+    "inventory": "Lagerbestand",
+    "receivables": "Forderungen",
+    "cash": "Bargeld",
+    "debts": "Schulden",
+    "adjustments": "Anpassungen und Hinweise",
+    "independentValuer": "Wir empfehlen vor der Unterschrift eine Bewertung durch einen unabhängigen Sachverständigen.",
+    "negativeEquity": "Die Schulden übersteigen das Vermögen. Jede Partnerschaft braucht zuerst eine Einigung über die Schulden.",
+    "recommended": "Empfohlene Partnerschaft",
+    "forms": {
+      "MUSHARAKA": "Muscharaka",
+      "MUDARABA": "Mudaraba",
+      "EQUITY": "Kauf eines Firmenanteils",
+      "PROFIT_SHARE": "Gewinnanteil auf Zeit",
+      "REVENUE_SHARE": "Umsatzanteil bis zur Rückzahlung",
+      "DEBT_TO_EQUITY": "Umwandlung von Schulden in Anteile"
+    },
+    "partnerShare": "Vorgeschlagener Anteil des Partners",
+    "computedShare": "Berechneter Bereich: {low} %–{high} %",
+    "profitSplit": "Gewinnverteilung",
+    "partnerRole": "Rolle des Partners",
+    "governance": "Führung und Kontrolle",
+    "exitOptions": "Ausstiegswege",
+    "alternatives": "Alternativen",
+    "when": "Wann sie passt",
+    "pros": "Vorteile",
+    "cons": "Nachteile",
+    "verdict": "Ergebnis",
+    "verdicts": {
+      "VIABLE": "Machbar",
+      "VIABLE_WITH_CONDITIONS": "Machbar unter Bedingungen",
+      "NOT_VIABLE": "So nicht machbar"
+    },
+    "scenarios": "Monatliche Szenarien",
+    "revenue": "Umsatz",
+    "costs": "Kosten",
+    "profit": "Gewinn",
+    "breakEven": "Gewinnschwelle",
+    "months": "{n} Monate",
+    "payback": "Rückfluss des Partnerkapitals",
+    "years": "{n} Jahre",
+    "useOfFunds": "Verwendung des Kapitals",
+    "assumptions": "Annahmen",
+    "risks": "Risiken",
+    "mitigation": "Wie man es verringert",
+    "marketNotes": "Markt",
+    "competitors": "Wettbewerber",
+    "differentiate": "Wie man sich abhebt",
+    "agreementNote": "Dies ist ein Entwurf zur Diskussion. Unterschreiben Sie ihn nicht, bevor ein Anwalt ihn geprüft hat.",
+    "lawyerChecklist": "Punkte, die ein Anwalt prüfen muss",
+    "copy": "Text kopieren",
+    "copied": "Text kopiert.",
+    "dos": "Tun",
+    "donts": "Vermeiden",
+    "tips": "Tipps",
+    "plan": {
+      "intro": "Ein Plan von der Vereinbarung bis zum Abschluss. Legen Sie einen Starttag fest, um für jeden Schritt ein Datum zu erhalten, und markieren Sie Erledigtes.",
+      "start": "Plan beginnen",
+      "startDate": "Starttag",
+      "startedOn": "Begonnen am {date}",
+      "weeks": "Woche {from} bis {to}",
+      "progress": "{done} von {total} Schritten erledigt",
+      "status": {
+        "TODO": "Nicht begonnen",
+        "DOING": "In Arbeit",
+        "DONE": "Erledigt",
+        "SKIPPED": "Ausgelassen"
+      },
+      "due": "Fällig am {date}",
+      "overdue": "Überfällig",
+      "note": "Ihre Notizen zu diesem Schritt",
+      "saveNote": "Speichern",
+      "ask": "Den Berater zu diesem Schritt fragen",
+      "askPlaceholder": "Zum Beispiel: Wie wähle ich einen Maschinenlieferanten?",
+      "askButton": "Fragen",
+      "asking": "Der Berater schreibt eine Antwort..."
+    },
+    "share": {
+      "title": "Bericht teilen",
+      "hint": "Der Bericht ist privat. Sie können ihn mit Investoren teilen, die Interesse gezeigt oder um eine Vorstellung gebeten haben.",
+      "none": "Noch keine Investoren haben Interesse an Ihrem Projekt gezeigt.",
+      "share": "Teilen",
+      "unshare": "Nicht mehr teilen",
+      "shared": "Geteilt"
+    },
+    "legal": {
+      "title": "Prüfung des Vertrags durch einen Anwalt",
+      "hint": "Wählen Sie einen der zugelassenen Anwälte der Plattform, der den Vertragsentwurf vor der Unterschrift prüft.",
+      "choose": "Anwalt wählen",
+      "message": "Nachricht an den Anwalt",
+      "request": "Prüfung anfragen",
+      "requested": "Anfrage an den Anwalt gesendet.",
+      "none": "Auf der Plattform gibt es noch keine zugelassenen Anwälte.",
+      "status": {
+        "REQUESTED": "Angefragt",
+        "IN_REVIEW": "In Prüfung",
+        "DONE": "Geprüft",
+        "DECLINED": "Anwalt hat abgelehnt"
+      },
+      "notes": "Anmerkungen des Anwalts"
+    },
+    "lawyer": {
+      "queue": "Anfragen zur Vertragsprüfung",
+      "empty": "Keine Prüfungsanfragen.",
+      "from": "Von {owner}",
+      "open": "Bericht öffnen",
+      "start": "Prüfung beginnen",
+      "notes": "Ihre Anmerkungen und Änderungen am Vertrag",
+      "done": "Anmerkungen senden",
+      "decline": "Prüfung ablehnen",
+      "sent": "Ihre Anmerkungen wurden an den Projektinhaber gesendet."
+    },
+    "investor": {
+      "title": "Von Projektinhabern mit Ihnen geteilte Berichte",
+      "empty": "Noch hat niemand einen Bericht mit Ihnen geteilt."
+    },
+    "viewer": {
+      "investor": "Der Projektinhaber hat diesen Bericht mit Ihnen geteilt.",
+      "lawyer": "Sie wurden gebeten, den Vertragsentwurf in diesem Bericht zu prüfen."
+    },
+    "mail": {
+      "reportReady": {
+        "subject": "Ihr Beraterbericht ist fertig: {project}",
+        "body": "Der Projektberater hat den Bericht zu Ihrem Projekt „{project}“ fertiggestellt: Einschätzung, passende Partnerschaft, Machbarkeit, Vertragsentwurf und Plan.",
+        "button": "Bericht ansehen"
+      },
+      "reportShared": {
+        "subject": "Ein Projektinhaber hat einen Bericht mit Ihnen geteilt: {project}",
+        "body": "Der Inhaber von „{project}“ hat seinen Beraterbericht mit Ihnen geteilt, damit Sie die Einschätzung und die vorgeschlagene Partnerschaft sehen.",
+        "button": "Bericht ansehen"
+      },
+      "legalRequested": {
+        "subject": "Anfrage zur Vertragsprüfung: {project}",
+        "body": "Der Inhaber von „{project}“ bittet Sie, seinen Partnerschaftsvertrag vor der Unterschrift zu prüfen.",
+        "button": "Anfrage öffnen"
+      },
+      "legalDone": {
+        "subject": "Der Anwalt hat zu {project} geantwortet",
+        "body": "Der Anwalt hat auf Ihre Anfrage zur Vertragsprüfung für „{project}“ geantwortet.",
+        "button": "Antwort ansehen"
+      }
     }
   }
 }

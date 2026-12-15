@@ -28,7 +28,8 @@ export function requiredConsents(role: (typeof SIGNUP_ROLES)[number]): ConsentKi
 
 // "$85,000" with Unicode isolates so it reads correctly inside Arabic text.
 export function usd(amount: number) {
-  return `⁦$${amount.toLocaleString("en-US")}⁩`;
+  const sign = amount < 0 ? "\u2212" : "";
+  return `\u2066${sign}$${Math.abs(amount).toLocaleString("en-US")}\u2069`;
 }
 
 export function fmt(template: string, vars: Record<string, string | number>) {

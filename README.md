@@ -84,6 +84,34 @@ src/lib/i18n/dictionaries/  ar, en, tr, de (identical keys; TypeScript enforces 
 src/components/             UI, including flag-band.tsx and hero-map.tsx
 ```
 
+## Project advisor
+
+Project owners answer a short questionnaire about their project. The platform computes an indicative valuation and the partner's share in code (`src/lib/advisor/valuation.ts`, unit tested). Claude then writes the report in the owner's language:
+
+- an assessment and a readiness score;
+- the valuation explained;
+- the recommended partnership (Musharaka, Mudaraba, equity, profit or revenue share, debt to equity) and the partner's share;
+- a first feasibility study with scenarios;
+- the market and competitors;
+- a draft partnership agreement;
+- a plan with phases and weeks, and what to do and avoid.
+
+After that:
+
+- Owners follow the plan step by step, mark progress and ask the advisor about any step.
+- They can share the report with investors who showed interest in their project.
+- They can ask one of the platform's approved lawyers to review the agreement. The lawyer replies with notes, on the website or in the app.
+- Reports are private to the owner until shared.
+
+Settings, in Coolify under Environment Variables (runtime only):
+
+- `ANTHROPIC_API_KEY` is required. Without it, the advisor shows as not switched on.
+- `ADVISOR_MODEL` is optional; the default is `claude-sonnet-5-5`.
+- `ADVISOR_REPORTS_PER_DAY` is optional (default 3 per owner).
+- `ADVISOR_QUESTIONS_PER_DAY` is optional (default 30 per owner).
+
+A report takes one to three minutes to write and costs roughly $0.10–0.30 at Sonnet prices. Every report says it is a guide, not a certified valuation or legal advice.
+
 ## Mobile app
 
 The iOS and Android app lives in [`mobile/`](mobile/README.md). It is native (React Native with Expo) and uses the mobile API under `src/app/api/v1`:

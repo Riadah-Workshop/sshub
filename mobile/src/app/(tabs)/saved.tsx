@@ -5,6 +5,7 @@ import { StageTag } from "@/components/project";
 import { SignInPrompt } from "@/components/sign-in-prompt";
 import { EmptyState, ErrorState, PageHeader, Screen, Skeleton } from "@/components/states";
 import { Card, LinkText, SectionTitle, Text } from "@/components/ui";
+import { useSharedReports } from "@/lib/advisor";
 import { useAuth } from "@/lib/auth";
 import { usd } from "@/lib/constants";
 import { useI18n } from "@/lib/i18n";
@@ -29,6 +30,7 @@ export default function Saved() {
           <ErrorState error={q.error} onRetry={() => q.refetch()} />
         ) : (
           <>
+            {user.role === "INVESTOR" && <SharedReports />}
             {user.role === "INVESTOR" && (
               <>
                 <SectionTitle>{t.dashboard.interests}</SectionTitle>
@@ -77,6 +79,28 @@ export default function Saved() {
           </>
         )}
       </Screen>
+    </>
+  );
+}
+
+function SharedReports() {
+  const { t } = useI18n();
+  const q = useSharedReports();
+  const reports = q.data?.reports ?? [];
+  if (!reports.length) return null;
+  return (
+    <>
+      <SectionTitle>{t.advisor.investor.title}</SectionTitle>
+      {reports.map((r) => (
+        <Card key={r.reportId} onPress={() => router.push({ pathname: "/advisor/report/[id]", params: { id: r.reportId } })} style={{ gap: 4, borderColor: colors.limeDeep }}>
+          <Text weight="bold" size={16}>
+            {r.project.title}
+          </Text>
+          <Text size={13} color={colors.slate}>
+            {t.advisor.title} ›
+          </Text>
+        </Card>
+      ))}
     </>
   );
 }

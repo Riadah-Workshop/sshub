@@ -61,6 +61,10 @@ model User {
   saved               SavedProject[]
   serviceRequests     ServiceRequest[]
   auditLogs           AuditLog[]
+  advisorReports      AdvisorReport[]        @relation("ReportCreator")
+  reportShares        ReportShare[]          @relation("ReportShares")
+  legalRequests       LegalReview[]          @relation("LegalRequester")
+  legalReviews        LegalReview[]          @relation("LegalLawyer")
 }
 
 model Session {
@@ -284,6 +288,8 @@ model Project {
   questions     Question[]
   updates       ProjectUpdate[]
   saved         SavedProject[]
+  intake        AdvisorIntake?
+  reports       AdvisorReport[]
 
   @@index([status, governorate])
   @@index([status, stage])
@@ -420,4 +426,121 @@ model AuditLog {
   createdAt  DateTime @default(now())
 
   @@index([createdAt])
+}
+
+// ---------- Project advisor ----------
+// The owner answers a questionnaire (AdvisorIntake); the platform computes indicative valuation figures in code
+// and Claude writes the assessment, partnership recommendation, feasibility study, competitors, a draft agreement
+// and a follow-up plan (AdvisorReport). Reports are private to the owner until shared.
+
+model AdvisorIntake {
+  projectId String   @id
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  data      Json
+  updatedAt DateTime @updatedAt
+}
+
+enum ReportStatus {
+  GENERATING
+  READY
+  FAILED
+}
+
+model AdvisorReport {
+  id           String       @id @default(cuid())
+  projectId    String
+  project      Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdById  String
+  createdBy    User         @relation("ReportCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  status       ReportStatus @default(GENERATING)
+  locale       String       @default("ar")
+  input        Json // intake snapshot used for this report
+  figures      Json // valuation and partnership figures computed in code
+  content      Json? // what Claude wrote (see src/lib/advisor/schema.ts)
+  error        String?
+  model        String?
+  inputTokens  Int?
+  outputTokens Int?
+  planStart    DateTime? // set when the owner starts following the plan
+  createdAt    DateTime     @default(now())
+  completedAt  DateTime?
+
+  shares  ReportShare[]
+  tasks   PlanTask[]
+  reviews LegalReview[]
+
+  @@index([projectId, createdAt])
+  @@index([createdById, createdAt])
+}
+
+model ReportShare {
+  reportId  String
+  report    AdvisorReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User          @relation("ReportShares", fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime      @default(now())
+
+  @@id([reportId, userId])
+}
+
+enum TaskStatus {
+  TODO
+  DOING
+  DONE
+  SKIPPED
+}
+
+model PlanTask {
+  id        String           @id @default(cuid())
+  reportId  String
+  report    AdvisorReport    @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  phase     Int
+  phaseName String
+  order     Int
+  title     String
+  detail    String
+  startWeek Int
+  weeks     Int
+  status    TaskStatus       @default(TODO)
+  note      String?
+  doneAt    DateTime?
+  updatedAt DateTime         @updatedAt
+  messages  AdvisorMessage[]
+
+  @@index([reportId, phase, order])
+}
+
+// Owner's question on a plan step and the advisor's answer.
+model AdvisorMessage {
+  id        String   @id @default(cuid())
+  taskId    String
+  task      PlanTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  question  String
+  answer    String?
+  createdAt DateTime @default(now())
+}
+
+enum LegalReviewStatus {
+  REQUESTED
+  IN_REVIEW
+  DONE
+  DECLINED
+}
+
+// The owner asks one of the platform's approved lawyers to review the draft agreement.
+model LegalReview {
+  id          String            @id @default(cuid())
+  reportId    String
+  report      AdvisorReport     @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  requesterId String
+  requester   User              @relation("LegalRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  lawyerId    String
+  lawyer      User              @relation("LegalLawyer", fields: [lawyerId], references: [id], onDelete: Cascade)
+  message     String?
+  status      LegalReviewStatus @default(REQUESTED)
+  notes       String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@index([lawyerId, status])
 }

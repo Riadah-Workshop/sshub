@@ -393,7 +393,10 @@
       "wrongPassword": "Mevcut şifre hatalı.",
       "sameEmail": "Bu zaten senin e-posta adresin.",
       "adminDelete": "Yönetici hesapları buradan silinemez. Önce başka bir yöneticiden rolünü değiştirmesini iste.",
-      "passwordWeak": "Bu şifre kolay tahmin edilir. Adını veya e-postanı içermeyen daha uzun bir ifade seç."
+      "passwordWeak": "Bu şifre kolay tahmin edilir. Adını veya e-postanı içermeyen daha uzun bir ifade seç.",
+      "advisorOff": "Proje danışmanı henüz açılmadı.",
+      "advisorIncomplete": "Önce projenin durumunu ve ortaktan ne istediğini yaz, sonra yanıtları kaydet.",
+      "advisorBusy": "Bu proje için şu anda bir rapor yazılıyor. Bitmesini bekle."
     },
     "forgotLink": "Şifreni mi unuttun?",
     "forgot": {
@@ -599,6 +602,248 @@
       "confirm": "Hesabımın ve verilerimin kalıcı olarak silineceğini anlıyorum.",
       "button": "Hesabımı kalıcı olarak sil",
       "done": "Hesabın silindi."
+    }
+  },
+  "advisor": {
+    "title": "Proje danışmanı",
+    "open": "Proje danışmanı",
+    "openHint": "Projenin değerlendirmesi, en uygun ortaklık, fizibilite, sözleşme taslağı ve takip planı.",
+    "intro": "Projen hakkında birkaç kısa soruyu yanıtla. Danışman dürüst bir değerlendirme, tahmini değer, sana uygun ortaklık ve ortağın payı, ilk fizibilite çalışması, rakipler, sözleşme taslağı ve proje bitene kadar birlikte takip edeceğimiz aşamalı ve haftalı bir plan yazar.",
+    "off": "Proje danışmanı henüz açılmadı. Platform ekibiyle iletişime geç.",
+    "disclaimer": "Bu rapor girdiğin rakamlara dayanan bir rehberdir; onaylı bir değerleme ya da bağlayıcı hukuki veya mali tavsiye değildir. Her karar ve imzadan önce bir muhasebeci ve avukata danış.",
+    "stepQuestions": "Sorular",
+    "stepReport": "Rapor",
+    "stepPlan": "Takip",
+    "form": {
+      "sectionSituation": "Projenin şu anki durumu",
+      "situation": "Projede şu anda ne oluyor? Zorlanıyorsa neden?",
+      "situationHint": "Örneğin: elektrik kesintileri ve hammadde eksikliği yüzünden fabrika haftada iki gün çalışıyor, tedarikçilere borcumuz var.",
+      "goal": "Ortaktan ne istiyorsun?",
+      "goalHint": "Örneğin: makineleri onarmak ve hammadde almak için sermaye, il dışında satış deneyimi.",
+      "products": "Ürünler veya hizmetler",
+      "customers": "Müşterilerin kimler?",
+      "knownCompetitors": "Bildiğin rakipler",
+      "sectionAssets": "Varlıklar ve borçlar",
+      "usd": "ABD doları olarak. Geçerli değilse 0 yaz.",
+      "landBuildingsValue": "Sahip olunan arazi ve binaların bugünkü piyasa değeri",
+      "machineryValue": "Makine ve ekipmanın çalışır durumda satış değeri",
+      "machineryCondition": "Makinelerin durumu",
+      "conditions": {
+        "good": "İyi",
+        "fair": "Orta",
+        "poor": "Kötü"
+      },
+      "inventoryValue": "Stok değeri",
+      "receivables": "Müşterilerin sana borcu",
+      "cash": "Eldeki nakit",
+      "debts": "Toplam borç",
+      "debtsDetail": "Borç ayrıntıları: kime ve ne kadarı gecikmiş",
+      "sectionOperations": "Faaliyet ve kâr",
+      "monthlyRevenue": "Ortalama aylık satış (son 6 ay)",
+      "monthlyCosts": "Ortalama aylık gider (maaş, kira, malzeme, elektrik...)",
+      "bestMonthlyRevenue": "Projenin en iyi dönemindeki aylık satış",
+      "capacityUtilization": "Şu an kullanılan üretim kapasitesi (%)",
+      "sectionPartner": "İhtiyacın olan ortak",
+      "partnerRole": "Ortağın rolü",
+      "partnerRoles": {
+        "capital": "Yalnızca finansman",
+        "capital_and_management": "Finansman ve yönetim",
+        "expertise": "Teknik uzmanlık",
+        "market_access": "Satış ve yeni pazarlar"
+      },
+      "keepControl": "Yönetimi elinde tutmak istiyor musun?",
+      "keepControlOptions": {
+        "yes": "Evet, ben yönetirim",
+        "open": "Ortak yönetime açığım"
+      },
+      "horizonYears": "Düşündüğün ortaklık süresi",
+      "horizons": {
+        "1": "1 yıl",
+        "3": "3 yıl",
+        "5": "5 yıl veya daha fazla"
+      },
+      "extra": "Danışmanın bilmesi gereken başka bir şey",
+      "save": "Yanıtları kaydet",
+      "saved": "Yanıtlar kaydedildi."
+    },
+    "preview": {
+      "title": "Rakamlarından ilk tahmin",
+      "value": "Ortak katılmadan önceki tahmini değer",
+      "share": "{capital} karşılığında ortağın payı",
+      "monthlyProfit": "Şu anki aylık kâr",
+      "note": "Rapor bu rakamları açıklar ve projenin durumuna göre düzeltir."
+    },
+    "generate": "Raporu yaz",
+    "regenerate": "Mevcut yanıtlarla yeni rapor",
+    "generating": "Danışman raporunu yazıyor. Bir ila üç dakika sürer; sayfayı kapatıp sonra dönebilirsin.",
+    "failed": "Rapor hazırlanamadı. Biraz sonra tekrar dene.",
+    "ready": "Rapor hazır",
+    "createdOn": "{date} tarihinde hazırlandı",
+    "history": "Önceki raporlar",
+    "view": "Gör",
+    "tabs": {
+      "overview": "Özet",
+      "valuation": "Değerleme",
+      "partnership": "Ortaklık",
+      "feasibility": "Fizibilite",
+      "market": "Pazar",
+      "agreement": "Sözleşme",
+      "plan": "Plan",
+      "advice": "Öneriler"
+    },
+    "health": "Ortağa hazır olma durumu",
+    "strengths": "Güçlü yönler",
+    "weaknesses": "Zayıf yönler",
+    "indicativeValue": "Ortak katılmadan önceki tahmini değer",
+    "methods": {
+      "assets": "Net varlıklara göre",
+      "blend": "Net varlıklar ve kâr birlikte",
+      "idea": "Varlığı olmayan fikir: henüz mali değer yok"
+    },
+    "netAssets": "İndirimlerden sonra net varlıklar",
+    "earningsMethod": "Kâra göre (yıllık kârın {low}–{high} katı)",
+    "land": "Arazi ve binalar",
+    "machinery": "Makineler",
+    "inventory": "Stok",
+    "receivables": "Müşteri alacakları",
+    "cash": "Nakit",
+    "debts": "Borçlar",
+    "adjustments": "Düzeltmeler ve notlar",
+    "independentValuer": "İmzadan önce bağımsız bir uzmandan değerleme öneririz.",
+    "negativeEquity": "Borçlar varlıklardan büyük. Her ortaklık önce borçlar konusunda anlaşma gerektirir.",
+    "recommended": "Önerilen ortaklık",
+    "forms": {
+      "MUSHARAKA": "Müşareke",
+      "MUDARABA": "Mudarebe",
+      "EQUITY": "Şirketten pay alma",
+      "PROFIT_SHARE": "Belirli süre kârdan pay",
+      "REVENUE_SHARE": "Geri ödenene kadar satıştan pay",
+      "DEBT_TO_EQUITY": "Borcun paya dönüştürülmesi"
+    },
+    "partnerShare": "Önerilen ortak payı",
+    "computedShare": "Hesaplanan aralık: %{low}–%{high}",
+    "profitSplit": "Kâr paylaşımı",
+    "partnerRole": "Ortağın rolü",
+    "governance": "Yönetim ve denetim",
+    "exitOptions": "Çıkış yolları",
+    "alternatives": "Alternatifler",
+    "when": "Ne zaman uygun",
+    "pros": "Artıları",
+    "cons": "Eksileri",
+    "verdict": "Sonuç",
+    "verdicts": {
+      "VIABLE": "Uygulanabilir",
+      "VIABLE_WITH_CONDITIONS": "Koşullu uygulanabilir",
+      "NOT_VIABLE": "Bu haliyle uygulanabilir değil"
+    },
+    "scenarios": "Aylık senaryolar",
+    "revenue": "Satış",
+    "costs": "Gider",
+    "profit": "Kâr",
+    "breakEven": "Başa baş",
+    "months": "{n} ay",
+    "payback": "Ortağın sermayesinin geri dönüşü",
+    "years": "{n} yıl",
+    "useOfFunds": "Sermayenin kullanımı",
+    "assumptions": "Varsayımlar",
+    "risks": "Riskler",
+    "mitigation": "Nasıl azaltılır",
+    "marketNotes": "Pazar",
+    "competitors": "Rakipler",
+    "differentiate": "Nasıl öne çıkılır",
+    "agreementNote": "Bu, görüşme için bir taslaktır. Bir avukat incelemeden imzalama.",
+    "lawyerChecklist": "Avukatın kontrol etmesi gereken noktalar",
+    "copy": "Metni kopyala",
+    "copied": "Metin kopyalandı.",
+    "dos": "Yap",
+    "donts": "Kaçın",
+    "tips": "İpuçları",
+    "plan": {
+      "intro": "Anlaşmadan proje bitene kadar bir plan. Her adımın tarihini görmek için başlangıç gününü seç, sonra bitirdiklerini işaretle.",
+      "start": "Planı takip etmeye başla",
+      "startDate": "Başlangıç günü",
+      "startedOn": "{date} tarihinde başladı",
+      "weeks": "{from}. haftadan {to}. haftaya",
+      "progress": "{total} adımdan {done} tanesi bitti",
+      "status": {
+        "TODO": "Başlamadı",
+        "DOING": "Devam ediyor",
+        "DONE": "Bitti",
+        "SKIPPED": "Atlandı"
+      },
+      "due": "Son tarih {date}",
+      "overdue": "Gecikti",
+      "note": "Bu adımla ilgili notların",
+      "saveNote": "Kaydet",
+      "ask": "Bu adımı danışmana sor",
+      "askPlaceholder": "Örneğin: makine tedarikçisini nasıl seçerim?",
+      "askButton": "Sor",
+      "asking": "Danışman yanıt yazıyor..."
+    },
+    "share": {
+      "title": "Raporu paylaş",
+      "hint": "Rapor sana özeldir. İlgi gösteren veya tanışma isteyen yatırımcılarla paylaşabilirsin.",
+      "none": "Henüz projene ilgi gösteren yatırımcı yok.",
+      "share": "Paylaş",
+      "unshare": "Paylaşımı kaldır",
+      "shared": "Paylaşıldı"
+    },
+    "legal": {
+      "title": "Sözleşmenin avukat incelemesi",
+      "hint": "İmzadan önce sözleşme taslağını incelemesi için platformun onaylı avukatlarından birini seç.",
+      "choose": "Avukat seç",
+      "message": "Avukata mesaj",
+      "request": "İnceleme iste",
+      "requested": "İstek avukata gönderildi.",
+      "none": "Platformda henüz onaylı avukat yok.",
+      "status": {
+        "REQUESTED": "İstendi",
+        "IN_REVIEW": "İnceleniyor",
+        "DONE": "İncelendi",
+        "DECLINED": "Avukat reddetti"
+      },
+      "notes": "Avukatın notları"
+    },
+    "lawyer": {
+      "queue": "Sözleşme inceleme istekleri",
+      "empty": "İnceleme isteği yok.",
+      "from": "{owner} tarafından",
+      "open": "Raporu aç",
+      "start": "İncelemeye başla",
+      "notes": "Sözleşmeyle ilgili notların ve değişikliklerin",
+      "done": "Notları gönder",
+      "decline": "İncelemeyi reddet",
+      "sent": "Notların proje sahibine gönderildi."
+    },
+    "investor": {
+      "title": "Proje sahiplerinin seninle paylaştığı raporlar",
+      "empty": "Henüz kimse seninle rapor paylaşmadı."
+    },
+    "viewer": {
+      "investor": "Proje sahibi bu raporu seninle paylaştı.",
+      "lawyer": "Bu rapordaki sözleşme taslağını incelemen istendi."
+    },
+    "mail": {
+      "reportReady": {
+        "subject": "Danışman raporun hazır: {project}",
+        "body": "Proje danışmanı «{project}» projen için raporu bitirdi: değerlendirme, en uygun ortaklık, fizibilite, sözleşme taslağı ve plan.",
+        "button": "Raporu gör"
+      },
+      "reportShared": {
+        "subject": "Bir proje sahibi seninle rapor paylaştı: {project}",
+        "body": "«{project}» projesinin sahibi danışman raporunu seninle paylaştı; değerlendirmeyi ve önerdiği ortaklığı görebilirsin.",
+        "button": "Raporu gör"
+      },
+      "legalRequested": {
+        "subject": "Sözleşme inceleme isteği: {project}",
+        "body": "«{project}» projesinin sahibi, imzadan önce ortaklık sözleşmesi taslağını incelemeni istiyor.",
+        "button": "İsteği aç"
+      },
+      "legalDone": {
+        "subject": "Avukat {project} hakkında yanıt verdi",
+        "body": "Avukat «{project}» projenin sözleşme inceleme isteğine yanıt verdi.",
+        "button": "Yanıtı gör"
+      }
     }
   }
 }

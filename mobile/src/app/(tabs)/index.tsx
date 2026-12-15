@@ -1,12 +1,13 @@
 import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
-import { ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { FlagRibbon, HeroArcs, Logo } from "@/components/brand";
 import { ProjectCard } from "@/components/project";
 import { EmptyState, ErrorState, Screen, Skeleton } from "@/components/states";
 import { Button, Card, LinkText, Notice, SectionTitle, Text } from "@/components/ui";
+import { useLegalQueue } from "@/lib/advisor";
 import { useAuth } from "@/lib/auth";
 import { fmt } from "@/lib/constants";
 import { useI18n } from "@/lib/i18n";
@@ -47,6 +48,7 @@ function RoleCards() {
   const { t } = useI18n();
   const { user } = useAuth();
   const dash = useDashboard();
+  const legal = useLegalQueue();
   const admin = useAdmin();
   if (!user) {
     return (
@@ -57,6 +59,29 @@ function RoleCards() {
     );
   }
   const cards = [];
+  if (user.role === "LAWYER" && legal.data?.reviews.length) {
+    cards.push(
+      <Card key="l" style={{ gap: 10 }}>
+        <Text weight="bold" size={17}>
+          {t.advisor.lawyer.queue}
+        </Text>
+        {legal.data.reviews.map((v) => (
+          <Pressable
+            key={v.id}
+            accessibilityRole="button"
+            disabled={v.status === "DECLINED"}
+            onPress={() => router.push({ pathname: "/advisor/report/[id]", params: { id: v.reportId } })}
+            style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: colors.line2, gap: 2 }}
+          >
+            <Text weight="semibold">{v.project.title}</Text>
+            <Text size={13} color={colors.slate}>
+              {fmt(t.advisor.lawyer.from, { owner: v.owner })} · {t.advisor.legal.status[v.status]}
+            </Text>
+          </Pressable>
+        ))}
+      </Card>,
+    );
+  }
   if (user.status === "PENDING_APPROVAL") cards.push(<Notice key="p" tone="warn">{t.app.home.professionalPending}</Notice>);
   if (user.role === "INVESTOR" && user.verificationLevel < 1) cards.push(<Notice key="v">{t.app.home.completeProfile}</Notice>);
   if (user.role === "OWNER") {

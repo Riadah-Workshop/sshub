@@ -393,7 +393,10 @@
       "wrongPassword": "The current password is incorrect.",
       "sameEmail": "That's already your email address.",
       "adminDelete": "Admin accounts can't be deleted here. Ask another admin to change your role first.",
-      "passwordWeak": "This password is easy to guess. Choose a longer phrase without your name or email."
+      "passwordWeak": "This password is easy to guess. Choose a longer phrase without your name or email.",
+      "advisorOff": "The project advisor isn't switched on yet.",
+      "advisorIncomplete": "First describe the project's situation and what you want from a partner, then save your answers.",
+      "advisorBusy": "A report for this project is being written. Wait until it's done."
     },
     "forgotLink": "Forgot your password?",
     "forgot": {
@@ -599,6 +602,248 @@
       "confirm": "I understand my account and data will be deleted permanently.",
       "button": "Delete my account permanently",
       "done": "Your account was deleted."
+    }
+  },
+  "advisor": {
+    "title": "Project advisor",
+    "open": "Project advisor",
+    "openHint": "Your project's assessment, the best partnership, a feasibility study, a draft agreement and a follow-up plan.",
+    "intro": "Answer a few short questions about your project. The advisor then writes an honest assessment, an indicative value, the partnership that suits you and the partner's share, a first feasibility study, competitors, a draft agreement, and a plan with phases and weeks that we follow together until the project is done.",
+    "off": "The project advisor isn't switched on yet. Contact the platform team.",
+    "disclaimer": "This report is a guide based on the figures you entered. It is not a certified valuation or binding legal or financial advice. Check with an accountant and a lawyer before any decision or signature.",
+    "stepQuestions": "Questions",
+    "stepReport": "Report",
+    "stepPlan": "Follow-up",
+    "form": {
+      "sectionSituation": "Where the project stands",
+      "situation": "What is happening in the project now? If it is struggling, why?",
+      "situationHint": "For example: the factory works two days a week because of power cuts and a lack of raw materials, and we owe suppliers.",
+      "goal": "What do you want from a partner?",
+      "goalHint": "For example: capital to repair the machines and buy raw materials, and experience selling outside the governorate.",
+      "products": "Products or services",
+      "customers": "Who are your customers?",
+      "knownCompetitors": "Competitors you know of",
+      "sectionAssets": "Assets and debts",
+      "usd": "In US dollars. Enter 0 if it doesn't apply.",
+      "landBuildingsValue": "Value of owned land and buildings at today's market price",
+      "machineryValue": "Value of machines and equipment if sold in working order",
+      "machineryCondition": "Condition of the machines",
+      "conditions": {
+        "good": "Good",
+        "fair": "Fair",
+        "poor": "Poor"
+      },
+      "inventoryValue": "Value of stock",
+      "receivables": "Money customers owe you",
+      "cash": "Cash on hand",
+      "debts": "Total debts",
+      "debtsDetail": "Debt details: to whom, and how much is overdue",
+      "sectionOperations": "Operations and profit",
+      "monthlyRevenue": "Average monthly sales (last 6 months)",
+      "monthlyCosts": "Average monthly costs (salaries, rent, materials, power...)",
+      "bestMonthlyRevenue": "Monthly sales in the project's best period",
+      "capacityUtilization": "Share of production capacity used now (%)",
+      "sectionPartner": "The partner you need",
+      "partnerRole": "Partner's role",
+      "partnerRoles": {
+        "capital": "Funding only",
+        "capital_and_management": "Funding and management",
+        "expertise": "Technical expertise",
+        "market_access": "Sales and new markets"
+      },
+      "keepControl": "Do you want to keep running the business?",
+      "keepControlOptions": {
+        "yes": "Yes, I manage it",
+        "open": "Open to joint management"
+      },
+      "horizonYears": "How long a partnership you have in mind",
+      "horizons": {
+        "1": "1 year",
+        "3": "3 years",
+        "5": "5 years or more"
+      },
+      "extra": "Anything else the advisor should know",
+      "save": "Save answers",
+      "saved": "Answers saved."
+    },
+    "preview": {
+      "title": "First estimate from your figures",
+      "value": "Indicative value before the partner joins",
+      "share": "Partner's share for {capital}",
+      "monthlyProfit": "Current monthly profit",
+      "note": "The report explains these figures and adjusts them to the project's situation."
+    },
+    "generate": "Write the report",
+    "regenerate": "New report with the current answers",
+    "generating": "The advisor is writing your report. It takes one to three minutes; you can close this page and come back.",
+    "failed": "The report couldn't be prepared. Try again in a little while.",
+    "ready": "Report ready",
+    "createdOn": "Prepared on {date}",
+    "history": "Earlier reports",
+    "view": "View",
+    "tabs": {
+      "overview": "Summary",
+      "valuation": "Valuation",
+      "partnership": "Partnership",
+      "feasibility": "Feasibility",
+      "market": "Market",
+      "agreement": "Agreement",
+      "plan": "Plan",
+      "advice": "Advice"
+    },
+    "health": "Readiness for a partner",
+    "strengths": "Strengths",
+    "weaknesses": "Weaknesses",
+    "indicativeValue": "Indicative value before the partner joins",
+    "methods": {
+      "assets": "Based on net assets",
+      "blend": "Net assets and profit combined",
+      "idea": "Idea with no assets: no financial value yet"
+    },
+    "netAssets": "Net assets after discounts",
+    "earningsMethod": "Based on profit ({low}–{high} times annual profit)",
+    "land": "Land and buildings",
+    "machinery": "Machines",
+    "inventory": "Stock",
+    "receivables": "Owed by customers",
+    "cash": "Cash",
+    "debts": "Debts",
+    "adjustments": "Adjustments and notes",
+    "independentValuer": "We recommend a valuation by an independent expert before signing.",
+    "negativeEquity": "Debts are larger than the assets. Any partnership first needs an agreement on the debts.",
+    "recommended": "Recommended partnership",
+    "forms": {
+      "MUSHARAKA": "Musharaka",
+      "MUDARABA": "Mudaraba",
+      "EQUITY": "Buying a share of the company",
+      "PROFIT_SHARE": "Share of profit for a fixed period",
+      "REVENUE_SHARE": "Share of sales until repaid",
+      "DEBT_TO_EQUITY": "Debts turned into a share"
+    },
+    "partnerShare": "Suggested partner's share",
+    "computedShare": "Computed range: {low}%–{high}%",
+    "profitSplit": "Profit split",
+    "partnerRole": "Partner's role",
+    "governance": "Management and oversight",
+    "exitOptions": "Ways out",
+    "alternatives": "Alternatives",
+    "when": "When it fits",
+    "pros": "Pros",
+    "cons": "Cons",
+    "verdict": "Verdict",
+    "verdicts": {
+      "VIABLE": "Viable",
+      "VIABLE_WITH_CONDITIONS": "Viable with conditions",
+      "NOT_VIABLE": "Not viable as it is"
+    },
+    "scenarios": "Monthly scenarios",
+    "revenue": "Sales",
+    "costs": "Costs",
+    "profit": "Profit",
+    "breakEven": "Break-even",
+    "months": "{n} months",
+    "payback": "Partner's capital paid back",
+    "years": "{n} years",
+    "useOfFunds": "Use of the capital",
+    "assumptions": "Assumptions",
+    "risks": "Risks",
+    "mitigation": "How to reduce it",
+    "marketNotes": "Market",
+    "competitors": "Competitors",
+    "differentiate": "How to stand out",
+    "agreementNote": "This is a draft for discussion. Don't sign it before a lawyer reviews it.",
+    "lawyerChecklist": "Points a lawyer must check",
+    "copy": "Copy text",
+    "copied": "Text copied.",
+    "dos": "Do",
+    "donts": "Avoid",
+    "tips": "Tips",
+    "plan": {
+      "intro": "A plan from the agreement until the project is done. Set a start day to get a date for each step, then mark what you finish.",
+      "start": "Start following the plan",
+      "startDate": "Start day",
+      "startedOn": "Started on {date}",
+      "weeks": "Week {from} to {to}",
+      "progress": "{done} of {total} steps done",
+      "status": {
+        "TODO": "Not started",
+        "DOING": "In progress",
+        "DONE": "Done",
+        "SKIPPED": "Skipped"
+      },
+      "due": "Due {date}",
+      "overdue": "Overdue",
+      "note": "Your notes on this step",
+      "saveNote": "Save",
+      "ask": "Ask the advisor about this step",
+      "askPlaceholder": "For example: how do I choose a machine supplier?",
+      "askButton": "Ask",
+      "asking": "The advisor is writing an answer..."
+    },
+    "share": {
+      "title": "Share the report",
+      "hint": "The report is private to you. You can share it with investors who showed interest or asked for an introduction to your project.",
+      "none": "No investors have shown interest in your project yet.",
+      "share": "Share",
+      "unshare": "Stop sharing",
+      "shared": "Shared"
+    },
+    "legal": {
+      "title": "Lawyer review of the agreement",
+      "hint": "Choose one of the platform's approved lawyers to review the draft agreement before signing.",
+      "choose": "Choose a lawyer",
+      "message": "Message to the lawyer",
+      "request": "Request review",
+      "requested": "Request sent to the lawyer.",
+      "none": "There are no approved lawyers on the platform yet.",
+      "status": {
+        "REQUESTED": "Requested",
+        "IN_REVIEW": "Under review",
+        "DONE": "Reviewed",
+        "DECLINED": "Lawyer declined"
+      },
+      "notes": "Lawyer's notes"
+    },
+    "lawyer": {
+      "queue": "Agreement review requests",
+      "empty": "No review requests.",
+      "from": "From {owner}",
+      "open": "Open report",
+      "start": "Start review",
+      "notes": "Your notes and changes to the agreement",
+      "done": "Send notes",
+      "decline": "Decline the review",
+      "sent": "Your notes were sent to the project owner."
+    },
+    "investor": {
+      "title": "Reports project owners shared with you",
+      "empty": "Nobody has shared a report with you yet."
+    },
+    "viewer": {
+      "investor": "The project owner shared this report with you.",
+      "lawyer": "You were asked to review the draft agreement in this report."
+    },
+    "mail": {
+      "reportReady": {
+        "subject": "Your advisor report is ready: {project}",
+        "body": "The project advisor finished the report on your project \"{project}\": assessment, best partnership, feasibility study, draft agreement and plan.",
+        "button": "View report"
+      },
+      "reportShared": {
+        "subject": "A project owner shared a report with you: {project}",
+        "body": "The owner of \"{project}\" shared their advisor report with you, so you can see the assessment and the partnership they propose.",
+        "button": "View report"
+      },
+      "legalRequested": {
+        "subject": "Agreement review request: {project}",
+        "body": "The owner of \"{project}\" asks you to review their draft partnership agreement before signing.",
+        "button": "Open request"
+      },
+      "legalDone": {
+        "subject": "The lawyer replied about {project}",
+        "body": "The lawyer replied to your request to review the agreement for \"{project}\".",
+        "button": "View reply"
+      }
     }
   }
 }

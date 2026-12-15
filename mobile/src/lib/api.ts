@@ -8,6 +8,13 @@ export function setApiToken(t: string | null) {
   token = t;
 }
 
+// Called when the server says the saved session no longer works (expired, password changed,
+// signed out from another device or the account was deleted). Set by AuthProvider.
+let onUnauthorized: (() => void) | null = null;
+export function setUnauthorizedHandler(fn: (() => void) | null) {
+  onUnauthorized = fn;
+}
+
 export class ApiError extends Error {
   constructor(
     public code: string,
@@ -21,6 +28,7 @@ type Options = { method?: "GET" | "POST"; body?: unknown };
 
 export async function api<T = Record<string, unknown>>(path: string, { method = "GET", body }: Options = {}): Promise<T> {
   let res: Response;
+  const sentToken = token;
   try {
     res = await fetch(`${API_URL}/api/v1${path}`, {
       method,
@@ -40,6 +48,7 @@ export async function api<T = Record<string, unknown>>(path: string, { method = 
   } catch {
     throw new ApiError(res.ok ? "generic" : "offline", res.status);
   }
+  if (res.status === 401 && token && sentToken === token) onUnauthorized?.();
   if (!res.ok || data.ok === false) throw new ApiError(data.error ?? "generic", res.status);
   return data as T;
 }
@@ -72,6 +81,7 @@ export type Me = {
   id: string;
   email: string;
   username: string;
+  phone: string;
   role: Role;
   status: "ACTIVE" | "PENDING_APPROVAL" | "SUSPENDED";
   verificationLevel: number;

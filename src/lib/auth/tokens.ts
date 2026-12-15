@@ -28,6 +28,12 @@ async function liveRow(token: string, purpose: TokenPurpose) {
   return row;
 }
 
+// Who a live link belongs to, without using it up (to check a new password before the link is spent).
+export async function peekToken(token: string, purpose: TokenPurpose): Promise<{ userId: string; email: string } | null> {
+  const row = await liveRow(token, purpose);
+  return row ? { userId: row.userId, email: row.email } : null;
+}
+
 // True if the link can still be used (to show "this link has expired" before asking for anything).
 export async function tokenIsLive(token: string, purpose: TokenPurpose): Promise<boolean> {
   return (await liveRow(token, purpose)) !== null;

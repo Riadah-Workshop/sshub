@@ -8,6 +8,7 @@ export async function loadMe(userId: string) {
       id: true,
       email: true,
       username: true,
+      phone: true,
       role: true,
       status: true,
       verificationLevel: true,

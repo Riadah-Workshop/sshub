@@ -12,7 +12,8 @@
     "login": "Anmelden",
     "register": "Konto erstellen",
     "logout": "Abmelden",
-    "language": "Sprache"
+    "language": "Sprache",
+    "settings": "Kontoeinstellungen"
   },
   "footer": {
     "disclaimer": "Die Plattform stellt Kontakte her. Sie garantiert keine Investitionen und verwahrt niemals Gelder.",
@@ -388,7 +389,11 @@
       "generic": "Speichern nicht möglich. Prüfen Sie die Angaben und versuchen Sie es erneut.",
       "rateLimited": "Zu viele Versuche. Warten Sie 15 Minuten und versuchen Sie es erneut.",
       "tokenInvalid": "Der Link ist abgelaufen oder wurde bereits verwendet. Fordern Sie einen neuen an.",
-      "passwordMismatch": "Die Passwörter stimmen nicht überein."
+      "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+      "wrongPassword": "Das aktuelle Passwort ist falsch.",
+      "sameEmail": "Das ist bereits Ihre E-Mail-Adresse.",
+      "adminDelete": "Administratorkonten können hier nicht gelöscht werden. Bitten Sie zuerst einen anderen Administrator, Ihre Rolle zu ändern.",
+      "passwordWeak": "Dieses Passwort ist leicht zu erraten. Wählen Sie eine längere Wortfolge ohne Ihren Namen oder Ihre E-Mail-Adresse."
     },
     "forgotLink": "Passwort vergessen?",
     "forgot": {
@@ -415,7 +420,17 @@
       "done": "Ihre E-Mail-Adresse ist bestätigt. Vielen Dank.",
       "expired": "Dieser Link ist abgelaufen oder wurde bereits verwendet. Einen neuen Link können Sie auf Ihrer Kontoseite anfordern.",
       "goDashboard": "Zu meinem Konto"
-    }
+    },
+    "confirmEmail": {
+      "title": "Neue E-Mail-Adresse bestätigen",
+      "intro": "Drücken Sie die Schaltfläche, um diese Adresse für Ihr SShub-Konto zu verwenden.",
+      "button": "Diese E-Mail verwenden",
+      "done": "Die E-Mail-Adresse Ihres Kontos wurde geändert. Melden Sie sich ab jetzt mit der neuen Adresse an.",
+      "expired": "Dieser Link ist abgelaufen oder wurde bereits verwendet. Fordern Sie die Änderung in den Kontoeinstellungen erneut an."
+    },
+    "showPassword": "Anzeigen",
+    "hidePassword": "Verbergen",
+    "remember": "Auf diesem Gerät angemeldet bleiben"
   },
   "dashboard": {
     "welcome": "Willkommen, {name}",
@@ -520,6 +535,70 @@
       "body": "Das Passwort Ihres Kontos wurde soeben geändert, und andere Geräte wurden abgemeldet.",
       "notYou": "Wenn Sie das nicht waren, setzen Sie Ihr Passwort jetzt zurück:",
       "button": "Passwort zurücksetzen"
+    },
+    "emailChange": {
+      "subject": "Bestätigen Sie Ihre neue E-Mail-Adresse bei SShub",
+      "body": "Sie möchten diese Adresse für Ihr SShub-Konto verwenden. Drücken Sie die Schaltfläche, um sie zu bestätigen.",
+      "button": "Diese E-Mail verwenden",
+      "expiry": "Der Link funktioniert einmal, innerhalb von 24 Stunden."
+    },
+    "emailChangeRequested": {
+      "subject": "Anfrage zur Änderung Ihrer SShub-E-Mail",
+      "body": "Es wurde beantragt, die E-Mail-Adresse Ihres Kontos in {email} zu ändern. Sie ändert sich erst, wenn der Link an die neue Adresse geöffnet wird."
+    },
+    "emailChanged": {
+      "subject": "Ihre SShub-E-Mail-Adresse wurde geändert",
+      "body": "Die E-Mail-Adresse Ihres Kontos wurde in {email} geändert. Kontonachrichten gehen nicht mehr an diese Adresse."
+    },
+    "accountDeleted": {
+      "subject": "Ihr SShub-Konto wurde gelöscht",
+      "body": "Ihr SShub-Konto und alle damit verbundenen Daten wurden auf Ihren Wunsch gelöscht.",
+      "bye": "Vielen Dank. Sie sind jederzeit wieder willkommen."
+    }
+  },
+  "account": {
+    "title": "Kontoeinstellungen",
+    "profile": {
+      "title": "Grunddaten",
+      "save": "Änderungen speichern",
+      "saved": "Änderungen gespeichert."
+    },
+    "email": {
+      "title": "E-Mail",
+      "current": "Aktuelle E-Mail",
+      "verified": "Bestätigt",
+      "unverified": "Nicht bestätigt",
+      "newEmail": "Neue E-Mail",
+      "password": "Aktuelles Passwort",
+      "button": "E-Mail ändern",
+      "sent": "Wir haben einen Link an {email} gesendet. Die Adresse ändert sich, wenn Sie ihn innerhalb von 24 Stunden öffnen; bis dahin bleibt Ihre aktuelle E-Mail bestehen."
+    },
+    "password": {
+      "title": "Passwort",
+      "current": "Aktuelles Passwort",
+      "new": "Neues Passwort",
+      "confirm": "Neues Passwort wiederholen",
+      "button": "Passwort ändern",
+      "done": "Passwort geändert. Andere Geräte wurden abgemeldet."
+    },
+    "sessions": {
+      "title": "Geräte",
+      "intro": "Überall außer auf diesem Gerät abmelden, etwa wenn Sie ein Telefon verloren oder einen fremden Computer benutzt haben.",
+      "button": "Auf anderen Geräten abmelden",
+      "done": "Auf {count} anderen Geräten abgemeldet."
+    },
+    "data": {
+      "title": "Ihre Daten",
+      "intro": "Laden Sie eine Kopie aller Daten herunter, die wir über Sie speichern (JSON-Datei).",
+      "button": "Meine Daten herunterladen"
+    },
+    "delete": {
+      "title": "Konto löschen",
+      "intro": "Ihr Konto wird dauerhaft gelöscht, mit Ihrem Profil, Ihren Projekten und dem Interesse, das Investoren daran angemeldet haben, Ihrem Interesse, Ihren Fragen, Kontaktanfragen und gemerkten Projekten. Das lässt sich nicht rückgängig machen.",
+      "password": "Aktuelles Passwort",
+      "confirm": "Ich verstehe, dass mein Konto und meine Daten dauerhaft gelöscht werden.",
+      "button": "Mein Konto dauerhaft löschen",
+      "done": "Ihr Konto wurde gelöscht."
     }
   }
 }

@@ -6,6 +6,7 @@ export type ErrorCode =
   | "invalid"
   | "required"
   | "passwordShort"
+  | "passwordWeak"
   | "consents"
   | "emailTaken"
   | "usernameTaken"
@@ -18,6 +19,9 @@ export type ErrorCode =
   | "debts"
   | "tokenInvalid"
   | "passwordMismatch"
+  | "wrongPassword"
+  | "sameEmail"
+  | "adminDelete"
   | "generic";
 
 export const fail = (error: ErrorCode): { ok: false; error: ErrorCode } => ({ ok: false, error });

@@ -36,6 +36,9 @@ export const basicsSchema = z.object({
   role: z.enum(SIGNUP_ROLES),
 });
 
+// What a user can change on the account page and in the app.
+export const profileSchema = basicsSchema.pick({ username: true, phone: true, country: true, city: true });
+
 export const investorSchema = z.object({
   investorType: z.enum(["individual", "company", "fund", "group"]),
   budget: z.enum(["0-10000", "10000-50000", "50000-250000", "250000-2000000"]),

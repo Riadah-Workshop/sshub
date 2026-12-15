@@ -71,7 +71,9 @@
     "verification": "Doğrulama seviyesi: {level}",
     "status": "Hesap durumu",
     "statusActive": "Etkin",
-    "statusPending": "Onay bekliyor"
+    "statusPending": "Onay bekliyor",
+    "sessionEndedTitle": "Oturumun kapandı",
+    "sessionEnded": "Oturumun sona erdi; şifre değişmiş ya da diğer cihazlarda oturum kapatılmış olabilir. Tekrar giriş yap."
   },
   "common": {
     "retry": "Tekrar dene",

@@ -1,7 +1,7 @@
 import * as LocalAuthentication from "expo-local-authentication";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { Platform } from "react-native";
-import { api, ApiError, setApiToken, type Me } from "./api";
+import { Alert, Platform } from "react-native";
+import { api, ApiError, setApiToken, setUnauthorizedHandler, type Me } from "./api";
 import { useI18n } from "./i18n";
 import { prefs, tokens } from "./storage";
 
@@ -104,6 +104,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return false; // cancelled or failed: stay on the lock screen
     }
   }, [activate, prompt]);
+
+  // The server no longer accepts the saved session: forget it and show the signed-out screens.
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      setApiToken(null);
+      setToken(null);
+      setUser(null);
+      setEnabled(false);
+      setStatus("signedOut");
+      void tokens.clear();
+      Alert.alert(t.app.account.sessionEndedTitle, t.app.account.sessionEnded);
+    });
+    return () => setUnauthorizedHandler(null);
+  }, [t]);
 
   const forgetSavedLogin = useCallback(async () => {
     await tokens.clear();

@@ -129,44 +129,64 @@ type FieldProps = TextInputProps & { label: string; hint?: string; error?: boole
 export const Field = forwardRef<TextInputInstance, FieldProps>(function Field({ label, hint, error, optional, style, multiline, ...rest }, ref) {
   const { t, rtl } = useI18n();
   const [focus, setFocus] = useState(false);
+  // Password fields get a Show / Hide button. Passwords are typed left to right in every language.
+  const secret = !!rest.secureTextEntry;
+  const [reveal, setReveal] = useState(false);
   return (
     <View style={{ gap: 6 }}>
       <Text weight="medium" size={14} color={colors.slate2}>
         {label}
         {optional ? <Text size={13} color={colors.slate}>{`  (${t.app.common.optional})`}</Text> : null}
       </Text>
-      <TextInput
-        ref={ref}
-        accessibilityLabel={label}
-        placeholderTextColor="#8A93AA"
-        multiline={multiline}
-        onFocus={(e) => {
-          setFocus(true);
-          rest.onFocus?.(e);
-        }}
-        onBlur={(e) => {
-          setFocus(false);
-          rest.onBlur?.(e);
-        }}
-        style={[
-          {
-            minHeight: multiline ? 110 : 52,
-            borderRadius: radius.md,
-            borderWidth: focus ? 2 : 1,
-            borderColor: error ? colors.danger : focus ? colors.navy : colors.line,
-            backgroundColor: colors.white,
-            paddingHorizontal: focus ? 13 : 14,
-            paddingTop: multiline ? 12 : 0,
-            fontFamily: font.regular,
-            fontSize: 16,
-            color: colors.ink,
-            textAlign: rtl ? "right" : "left",
-            textAlignVertical: multiline ? "top" : "center",
-          },
-          style,
-        ]}
-        {...rest}
-      />
+      <View>
+        <TextInput
+          ref={ref}
+          accessibilityLabel={label}
+          placeholderTextColor="#8A93AA"
+          multiline={multiline}
+          onFocus={(e) => {
+            setFocus(true);
+            rest.onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setFocus(false);
+            rest.onBlur?.(e);
+          }}
+          style={[
+            {
+              minHeight: multiline ? 110 : 52,
+              borderRadius: radius.md,
+              borderWidth: focus ? 2 : 1,
+              borderColor: error ? colors.danger : focus ? colors.navy : colors.line,
+              backgroundColor: colors.white,
+              paddingHorizontal: focus ? 13 : 14,
+              paddingTop: multiline ? 12 : 0,
+              fontFamily: font.regular,
+              fontSize: 16,
+              color: colors.ink,
+              textAlign: rtl ? "right" : "left",
+              textAlignVertical: multiline ? "top" : "center",
+            },
+            secret && { paddingEnd: 76 },
+            style,
+          ]}
+          {...rest}
+          secureTextEntry={secret && !reveal}
+        />
+        {secret ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${reveal ? t.auth.hidePassword : t.auth.showPassword}: ${label}`}
+            hitSlop={6}
+            onPress={() => setReveal((r) => !r)}
+            style={{ position: "absolute", end: 4, top: 0, bottom: 0, justifyContent: "center", paddingHorizontal: 12 }}
+          >
+            <Text weight="semibold" size={14} color={colors.navy}>
+              {reveal ? t.auth.hidePassword : t.auth.showPassword}
+            </Text>
+          </Pressable>
+        ) : null}
+      </View>
       {hint ? (
         <Text size={13} color={colors.slate}>
           {hint}

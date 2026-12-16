@@ -698,7 +698,8 @@
     "methods": {
       "assets": "Based on net assets",
       "blend": "Net assets and profit combined",
-      "idea": "Idea with no assets: no financial value yet"
+      "idea": "Idea with no assets: no financial value yet",
+      "missing": "No asset or sales figures yet. Add them in the questions to get an estimate of the value and the partner's share."
     },
     "netAssets": "Net assets after discounts",
     "earningsMethod": "Based on profit ({low}–{high} times annual profit)",
@@ -844,6 +845,7 @@
         "body": "The lawyer replied to your request to review the agreement for \"{project}\".",
         "button": "View reply"
       }
-    }
+    },
+    "failedDetail": "Technical details: {reason}"
   }
 }

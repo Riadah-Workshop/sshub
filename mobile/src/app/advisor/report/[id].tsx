@@ -174,8 +174,8 @@ function Valuation({ r, a }: { r: Report; a: A }) {
   return (
     <>
       <Box title={a.indicativeValue}>
-        {f.valuation.method === "idea" ? (
-          <Text color={colors.slate}>{a.methods.idea}</Text>
+        {f.valuation.method === "idea" || f.valuation.method === "missing" ? (
+          <Text color={colors.slate}>{a.methods[f.valuation.method]}</Text>
         ) : (
           <>
             <Big>

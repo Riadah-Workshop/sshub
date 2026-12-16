@@ -56,7 +56,7 @@ type Range = { low: number; mid: number; high: number };
 export type Figures = {
   netAssets: { land: number; machinery: number; inventory: number; receivables: number; cash: number; debts: number; value: number } & Range;
   earnings: ({ annualProfit: number; multipleLow: number; multipleHigh: number } & Range) | null;
-  valuation: Range & { method: "assets" | "blend" | "idea" };
+  valuation: Range & { method: "assets" | "blend" | "idea" | "missing" };
   negativeEquity: boolean;
   capital: number;
   partnerShare: Range | null;
@@ -122,6 +122,7 @@ export type PlanTask = {
 export type Report = {
   id: string;
   status: "GENERATING" | "READY" | "FAILED";
+  error: string | null;
   locale: string;
   createdAt: string;
   completedAt: string | null;

@@ -183,6 +183,8 @@ async function loadReport(id: string) {
   return {
     id: r.id,
     status: r.status,
+    // Technical reason when writing failed (for example a wrong API key); shown in small print.
+    error: r.status === "FAILED" ? r.error : null,
     locale: r.locale,
     createdAt: r.createdAt,
     completedAt: r.completedAt,
@@ -223,10 +225,10 @@ export async function getReport(user: CurrentUser, reportId: string): Promise<Re
   if (user.role === "ADMIN") return { ok: true, report: { ...r, viewer: "admin" } };
   if (r.status !== "READY") return fail("notFound");
   if (user.role === "LAWYER" && r.reviews.some((v) => v.lawyerId === user.id && v.status !== "DECLINED")) {
-    return { ok: true, report: { ...r, viewer: "lawyer", reviews: r.reviews.filter((v) => v.lawyerId === user.id), shares: [], tasks: r.tasks.map((t) => ({ ...t, note: null, messages: [] })) } };
+    return { ok: true, report: { ...r, error: null, viewer: "lawyer", reviews: r.reviews.filter((v) => v.lawyerId === user.id), shares: [], tasks: r.tasks.map((t) => ({ ...t, note: null, messages: [] })) } };
   }
   if (r.shares.some((x) => x.userId === user.id)) {
-    return { ok: true, report: { ...r, viewer: "investor", reviews: [], shares: [], tasks: r.tasks.map((t) => ({ ...t, note: null, messages: [] })) } };
+    return { ok: true, report: { ...r, error: null, viewer: "investor", reviews: [], shares: [], tasks: r.tasks.map((t) => ({ ...t, note: null, messages: [] })) } };
   }
   return fail("notFound");
 }

@@ -698,7 +698,8 @@
     "methods": {
       "assets": "Net varlıklara göre",
       "blend": "Net varlıklar ve kâr birlikte",
-      "idea": "Varlığı olmayan fikir: henüz mali değer yok"
+      "idea": "Varlığı olmayan fikir: henüz mali değer yok",
+      "missing": "Henüz varlık veya satış rakamı girilmedi. Değer ve ortak payı tahmini için bunları sorulara ekle."
     },
     "netAssets": "İndirimlerden sonra net varlıklar",
     "earningsMethod": "Kâra göre (yıllık kârın {low}–{high} katı)",
@@ -844,6 +845,7 @@
         "body": "Avukat «{project}» projenin sözleşme inceleme isteğine yanıt verdi.",
         "button": "Yanıtı gör"
       }
-    }
+    },
+    "failedDetail": "Teknik ayrıntılar: {reason}"
   }
 }

@@ -19,7 +19,29 @@ export function advisorConfigured() {
 type Usage = { input_tokens?: number; output_tokens?: number };
 type ApiResponse = { content?: { type: string; text?: string }[]; usage?: Usage; stop_reason?: string; error?: { message?: string } };
 
+// Busy or briefly unavailable: worth one more try after a pause.
+const RETRY = new Set([429, 500, 502, 503, 504, 529]);
+
 async function call(body: Record<string, unknown>, timeoutMs: number): Promise<ApiResponse> {
+  try {
+    return await callOnce(body, timeoutMs);
+  } catch (e) {
+    if (!(e instanceof ApiFailure) || !RETRY.has(e.status)) throw e;
+    await new Promise((r) => setTimeout(r, 15_000));
+    return callOnce(body, timeoutMs);
+  }
+}
+
+class ApiFailure extends Error {
+  constructor(
+    public status: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+async function callOnce(body: Record<string, unknown>, timeoutMs: number): Promise<ApiResponse> {
   const res = await fetch(api(), {
     method: "POST",
     headers: {
@@ -31,7 +53,7 @@ async function call(body: Record<string, unknown>, timeoutMs: number): Promise<A
     signal: AbortSignal.timeout(timeoutMs),
   });
   const data = (await res.json().catch(() => ({}))) as ApiResponse;
-  if (!res.ok) throw new Error(`Claude API ${res.status}: ${data.error?.message ?? "no details"}`);
+  if (!res.ok) throw new ApiFailure(res.status, `Claude API ${res.status}: ${data.error?.message ?? "no details"}`);
   return data;
 }
 
@@ -43,7 +65,7 @@ export async function generateReport(system: string, prompt: string): Promise<Ge
   if (fakeMode()) return { content: fakeReport(), inputTokens: 0, outputTokens: 0, model: "fake" };
   const r = await call(
     {
-      max_tokens: 20000,
+      max_tokens: 32000,
       system,
       messages: [{ role: "user", content: prompt }],
       output_config: { format: { type: "json_schema", schema: REPORT_JSON_SCHEMA } },
@@ -51,6 +73,7 @@ export async function generateReport(system: string, prompt: string): Promise<Ge
     8 * 60_000,
   );
   if (r.stop_reason === "max_tokens") throw new Error("The report was cut off (max_tokens).");
+  if (r.stop_reason === "refusal") throw new Error("Claude declined to write this report (refusal).");
   let parsed: unknown;
   try {
     parsed = JSON.parse(textOf(r));

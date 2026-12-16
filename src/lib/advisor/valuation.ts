@@ -34,7 +34,7 @@ export type Figures = {
     value: number;
   } & Range;
   earnings: ({ annualProfit: number; multipleLow: number; multipleHigh: number } & Range) | null;
-  valuation: Range & { method: "assets" | "blend" | "idea" };
+  valuation: Range & { method: "assets" | "blend" | "idea" | "missing" };
   negativeEquity: boolean;
   capital: number;
   partnerShare: Range | null; // % of the business for the capital, from the pre-money range
@@ -119,6 +119,9 @@ export function computeFigures(raw: ValuationInput): Figures {
     valuation = { low: blend(netAssets.low, earnings.low), mid: blend(netAssets.mid, earnings.mid), high: blend(netAssets.high, earnings.high), method: "blend" };
   } else if (i.stage === "IDEA" && assetsValue <= 0) {
     valuation = { low: 0, mid: 0, high: 0, method: "idea" };
+  } else if (land + machinery + inventory + receivables + cash === 0 && debts === 0) {
+    // No figures were entered: say so instead of showing a value of zero.
+    valuation = { low: 0, mid: 0, high: 0, method: "missing" };
   } else {
     valuation = { low: Math.max(0, netAssets.low), mid: Math.max(0, netAssets.mid), high: Math.max(0, netAssets.high), method: "assets" };
   }
@@ -126,7 +129,7 @@ export function computeFigures(raw: ValuationInput): Figures {
   const negativeEquity = assetsValue < 0;
   // A higher value means a smaller share for the same capital, so "low" share comes from the "high" value.
   const partnerShare =
-    i.capitalRequired > 0 && valuation.method !== "idea"
+    i.capitalRequired > 0 && valuation.method !== "idea" && valuation.method !== "missing"
       ? {
           low: shareFor(i.capitalRequired, valuation.high),
           mid: shareFor(i.capitalRequired, valuation.mid),

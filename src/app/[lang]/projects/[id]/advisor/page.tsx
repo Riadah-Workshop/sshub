@@ -60,7 +60,8 @@ async function Advisor({ params }: { params: Promise<{ lang: string; id: string 
         </div>
       </details>
 
-      {data.preview && data.preview.valuation.method !== "idea" && (
+      {data.preview?.valuation.method === "missing" && <p className="m-0 rounded-2xl bg-mist p-4 text-navy">{a.methods.missing}</p>}
+      {data.preview && data.preview.valuation.method !== "idea" && data.preview.valuation.method !== "missing" && (
         <section className={card}>
           <h2 className="m-0 text-lg font-bold">{a.preview.title}</h2>
           <div className="grid gap-4 sm:grid-cols-3">
@@ -99,7 +100,12 @@ async function Advisor({ params }: { params: Promise<{ lang: string; id: string 
           <ReportPoller />
         </div>
       )}
-      {latest?.status === "FAILED" && <p className="m-0 rounded-2xl bg-danger-tint p-4 text-danger">{a.failed}</p>}
+      {latest?.status === "FAILED" && (
+        <div role="alert" className="flex flex-col gap-1 rounded-2xl bg-danger-tint p-4 text-danger">
+          <p className="m-0">{a.failed}</p>
+          {latest.error && <p className="m-0 text-sm opacity-80" dir="ltr">{fmt(a.failedDetail, { reason: latest.error })}</p>}
+        </div>
+      )}
 
       {latest?.status === "READY" && latest.content && (
         <>

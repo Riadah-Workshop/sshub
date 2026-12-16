@@ -61,7 +61,11 @@ ${JSON.stringify(i, null, 2)}
 FIGURES COMPUTED BY THE PLATFORM (US dollars; use these)
 - Net assets after discounts (land x0.85, machines x condition factor x0.85, stock x0.7, receivables x0.6, plus cash, minus debts): ${JSON.stringify(f.netAssets)}
 - Earnings method (profit x multiple), null when there is no profit: ${JSON.stringify(f.earnings)}
-- Indicative value before the partner's money (low, mid, high) and method: ${JSON.stringify(f.valuation)}
+- Indicative value before the partner's money (low, mid, high) and method: ${JSON.stringify(f.valuation)}${
+    f.valuation.method === "missing"
+      ? "\n  (method \"missing\": the owner entered no asset or sales figures. Do not invent a value. Say which figures are needed, give the partner's share as a range you recommend and explain it, and keep scenario numbers clearly marked as rough.)"
+      : ""
+  }
 - Debts exceed assets: ${f.negativeEquity}
 - Capital the owner is asking for: ${f.capital}
 - Partner's share for that capital, % of the business (low, mid, high): ${JSON.stringify(f.partnerShare)}

@@ -64,3 +64,9 @@ test("bad numbers are treated as zero", () => {
   assert.equal(f.netAssets.inventory, 0);
   assert.equal(f.utilization, 100);
 });
+
+test("running business with no figures entered: 'missing', no share", () => {
+  const f = computeFigures({ ...factory, landBuildingsValue: 0, machineryValue: 0, inventoryValue: 0, receivables: 0, cash: 0, debts: 0, monthlyRevenue: 0, monthlyCosts: 0 });
+  assert.equal(f.valuation.method, "missing");
+  assert.equal(f.partnerShare, null);
+});

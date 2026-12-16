@@ -136,8 +136,8 @@ export function ReportView({
       {tab === "valuation" && (
         <>
           <Section title={a.indicativeValue}>
-            {f.valuation.method === "idea" ? (
-              <p className="m-0 text-slate">{a.methods.idea}</p>
+            {f.valuation.method === "idea" || f.valuation.method === "missing" ? (
+              <p className="m-0 text-slate">{a.methods[f.valuation.method]}</p>
             ) : (
               <>
                 <p className="m-0 text-[28px] font-bold text-navy">

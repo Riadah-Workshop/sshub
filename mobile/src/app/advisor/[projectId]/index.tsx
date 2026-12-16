@@ -78,7 +78,8 @@ export default function AdvisorHub() {
         <Text color={colors.slate}>›</Text>
       </Card>
 
-      {pv && pv.valuation.method !== "idea" && (
+      {pv?.valuation.method === "missing" && <Notice>{a.methods.missing}</Notice>}
+      {pv && pv.valuation.method !== "idea" && pv.valuation.method !== "missing" && (
         <Card style={{ gap: 12 }}>
           <Text weight="bold" size={16}>
             {a.preview.title}
@@ -139,7 +140,12 @@ export default function AdvisorHub() {
           </Text>
         </View>
       )}
-      {latest?.status === "FAILED" && <Notice tone="danger">{a.failed}</Notice>}
+      {latest?.status === "FAILED" && (
+        <Notice tone="danger">
+          {a.failed}
+          {latest.error ? `\n${fmt(a.failedDetail, { reason: latest.error })}` : ""}
+        </Notice>
+      )}
 
       {latest?.status === "READY" && latest.content && (
         <Card onPress={() => router.push({ pathname: "/advisor/report/[id]", params: { id: latest.id } })} style={{ backgroundColor: colors.navy, borderColor: colors.navy, gap: 12 }}>

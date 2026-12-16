@@ -698,7 +698,8 @@
     "methods": {
       "assets": "Nach Nettovermögen",
       "blend": "Nettovermögen und Gewinn kombiniert",
-      "idea": "Idee ohne Vermögen: noch kein finanzieller Wert"
+      "idea": "Idee ohne Vermögen: noch kein finanzieller Wert",
+      "missing": "Noch keine Angaben zu Vermögen oder Umsatz. Ergänzen Sie diese in den Fragen, um eine Schätzung von Wert und Partneranteil zu erhalten."
     },
     "netAssets": "Nettovermögen nach Abschlägen",
     "earningsMethod": "Nach Gewinn ({low}–{high}-facher Jahresgewinn)",
@@ -844,6 +845,7 @@
         "body": "Der Anwalt hat auf Ihre Anfrage zur Vertragsprüfung für „{project}“ geantwortet.",
         "button": "Antwort ansehen"
       }
-    }
+    },
+    "failedDetail": "Technische Details: {reason}"
   }
 }

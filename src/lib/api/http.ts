@@ -15,6 +15,7 @@ const STATUS: Partial<Record<ErrorCode, number>> = {
   rateLimited: 429,
   advisorOff: 503,
   advisorBusy: 409,
+  advisorLimit: 429,
   generic: 500,
 };
 

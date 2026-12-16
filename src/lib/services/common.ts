@@ -25,6 +25,7 @@ export type ErrorCode =
   | "advisorOff"
   | "advisorIncomplete"
   | "advisorBusy"
+  | "advisorLimit"
   | "generic";
 
 export const fail = (error: ErrorCode): { ok: false; error: ErrorCode } => ({ ok: false, error });

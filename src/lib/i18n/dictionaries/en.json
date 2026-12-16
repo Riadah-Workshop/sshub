@@ -396,7 +396,8 @@
       "passwordWeak": "This password is easy to guess. Choose a longer phrase without your name or email.",
       "advisorOff": "The project advisor isn't switched on yet.",
       "advisorIncomplete": "First describe the project's situation and what you want from a partner, then save your answers.",
-      "advisorBusy": "A report for this project is being written. Wait until it's done."
+      "advisorBusy": "A report for this project is being written. Wait until it's done.",
+      "advisorLimit": "You've reached the advisor's daily limit. Try again tomorrow."
     },
     "forgotLink": "Forgot your password?",
     "forgot": {

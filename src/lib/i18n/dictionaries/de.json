@@ -396,7 +396,8 @@
       "passwordWeak": "Dieses Passwort ist leicht zu erraten. Wählen Sie eine längere Wortfolge ohne Ihren Namen oder Ihre E-Mail-Adresse.",
       "advisorOff": "Der Projektberater ist noch nicht eingeschaltet.",
       "advisorIncomplete": "Beschreiben Sie zuerst die Lage des Projekts und was Sie von einem Partner erwarten, und speichern Sie die Antworten.",
-      "advisorBusy": "Für dieses Projekt wird gerade ein Bericht geschrieben. Warten Sie, bis er fertig ist."
+      "advisorBusy": "Für dieses Projekt wird gerade ein Bericht geschrieben. Warten Sie, bis er fertig ist.",
+      "advisorLimit": "Sie haben das Tageslimit des Beraters erreicht. Versuchen Sie es morgen erneut."
     },
     "forgotLink": "Passwort vergessen?",
     "forgot": {

@@ -61,7 +61,7 @@ const obj = (properties: Record<string, unknown>) => ({
 });
 const list = (item: Record<string, unknown>) => ({ type: "array", items: obj(item) });
 
-export const REPORT_JSON_SCHEMA = obj({
+const SECTIONS = {
   summary: str,
   health: obj({ score: int, label: str, strengths: strings, weaknesses: strings }),
   valuation: obj({ narrative: str, adjustments: strings, recommendIndependentValuer: { type: "boolean" } }),
@@ -92,7 +92,23 @@ export const REPORT_JSON_SCHEMA = obj({
   dos: strings,
   donts: strings,
   tips: strings,
-});
+} as const;
+
+export type Section = keyof typeof SECTIONS;
+
+// The whole report as one schema is too large for the API's structured-output grammar
+// ("The compiled grammar is too large"), so it is written in four parts, each with its own small schema.
+// Part 1 decides the partnership; parts 2-4 are written together and are given part 1 for consistency.
+export const REPORT_PARTS: Section[][] = [
+  ["summary", "health", "valuation", "partnership"],
+  ["feasibility", "market"],
+  ["agreement"],
+  ["plan", "dos", "donts", "tips"],
+];
+
+export function partSchema(sections: Section[]) {
+  return obj(Object.fromEntries(sections.map((k) => [k, SECTIONS[k]])));
+}
 
 // Light check of what came back, so a malformed answer is caught before it is shown or saved.
 export function looksLikeReport(v: unknown): v is ReportContent {

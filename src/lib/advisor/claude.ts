@@ -1,5 +1,5 @@
 import "server-only";
-import { REPORT_JSON_SCHEMA, looksLikeReport, type ReportContent } from "./schema";
+import { REPORT_PARTS, looksLikeReport, partSchema, type ReportContent, type Section } from "./schema";
 import { fakeReport } from "./fake";
 
 // Calls the Claude API (Messages) with fetch; no SDK needed.
@@ -61,27 +61,64 @@ const textOf = (r: ApiResponse) => (r.content ?? []).filter((c) => c.type === "t
 
 export type Generated = { content: ReportContent; inputTokens: number; outputTokens: number; model: string };
 
+// Pulls the JSON object out of a text answer (used when a part is written without a schema).
+function parseJson(text: string): unknown {
+  const t = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
+  const start = t.indexOf("{");
+  const end = t.lastIndexOf("}");
+  if (start < 0 || end <= start) throw new Error("No JSON object in the answer.");
+  return JSON.parse(t.slice(start, end + 1));
+}
+
+const isGrammarError = (e: unknown) => e instanceof ApiFailure && e.status === 400 && /grammar|too complex|compil/i.test(e.message);
+
+async function writePart(system: string, prompt: string, sections: Section[], context: string, usage: { in: number; out: number }) {
+  const ask = `${prompt}${context}\n\nSECTIONS: ${sections.join(", ")}\nWrite only these sections of the report now.`;
+  let r: ApiResponse;
+  let structured = true;
+  try {
+    r = await call(
+      { max_tokens: 16000, system, messages: [{ role: "user", content: ask }], output_config: { format: { type: "json_schema", schema: partSchema(sections) } } },
+      8 * 60_000,
+    );
+  } catch (e) {
+    if (!isGrammarError(e)) throw e;
+    // Still too large for the grammar: ask for plain JSON and check it here instead.
+    structured = false;
+    r = await call(
+      {
+        max_tokens: 16000,
+        system,
+        messages: [{ role: "user", content: `${ask}\n\nReply with only one JSON object (no Markdown, no other text) that follows this JSON Schema exactly:\n${JSON.stringify(partSchema(sections))}` }],
+      },
+      8 * 60_000,
+    );
+  }
+  usage.in += r.usage?.input_tokens ?? 0;
+  usage.out += r.usage?.output_tokens ?? 0;
+  if (r.stop_reason === "max_tokens") throw new Error(`Part ${sections.join("+")} was cut off (max_tokens).`);
+  if (r.stop_reason === "refusal") throw new Error("Claude declined to write this report (refusal).");
+  let part: Record<string, unknown>;
+  try {
+    part = (structured ? JSON.parse(textOf(r)) : parseJson(textOf(r))) as Record<string, unknown>;
+  } catch {
+    throw new Error(`Part ${sections.join("+")} was not valid JSON.`);
+  }
+  const missing = sections.filter((k) => part[k] === undefined);
+  if (missing.length) throw new Error(`Part ${sections.join("+")} is missing: ${missing.join(", ")}.`);
+  return part;
+}
+
 export async function generateReport(system: string, prompt: string): Promise<Generated> {
   if (fakeMode()) return { content: fakeReport(), inputTokens: 0, outputTokens: 0, model: "fake" };
-  const r = await call(
-    {
-      max_tokens: 32000,
-      system,
-      messages: [{ role: "user", content: prompt }],
-      output_config: { format: { type: "json_schema", schema: REPORT_JSON_SCHEMA } },
-    },
-    8 * 60_000,
-  );
-  if (r.stop_reason === "max_tokens") throw new Error("The report was cut off (max_tokens).");
-  if (r.stop_reason === "refusal") throw new Error("Claude declined to write this report (refusal).");
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(textOf(r));
-  } catch {
-    throw new Error("The report was not valid JSON.");
-  }
-  if (!looksLikeReport(parsed)) throw new Error("The report did not have the expected sections.");
-  return { content: parsed, inputTokens: r.usage?.input_tokens ?? 0, outputTokens: r.usage?.output_tokens ?? 0, model: advisorModel() };
+  const usage = { in: 0, out: 0 };
+  const [first, ...rest] = REPORT_PARTS;
+  const head = await writePart(system, prompt, first, "", usage);
+  const context = `\n\nALREADY WRITTEN (keep everything consistent with this, especially the partnership form and the partner's share):\n${JSON.stringify({ summary: head.summary, partnership: head.partnership })}`;
+  const others = await Promise.all(rest.map((sections) => writePart(system, prompt, sections, context, usage)));
+  const content = Object.assign({}, head, ...others);
+  if (!looksLikeReport(content)) throw new Error("The report did not have the expected sections.");
+  return { content, inputTokens: usage.in, outputTokens: usage.out, model: advisorModel() };
 }
 
 export async function answerQuestion(system: string, prompt: string): Promise<string> {

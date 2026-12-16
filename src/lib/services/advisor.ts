@@ -111,11 +111,12 @@ export async function requestReport(user: CurrentUser, projectId: string, locale
 
   const since = new Date(Date.now() - DAY);
   const [recent, running] = await Promise.all([
-    db.advisorReport.count({ where: { createdById: user.id, createdAt: { gte: since } } }),
+    // Failed attempts don't use up the daily allowance.
+    db.advisorReport.count({ where: { createdById: user.id, createdAt: { gte: since }, status: { not: "FAILED" } } }),
     db.advisorReport.count({ where: { projectId, status: "GENERATING", createdAt: { gte: new Date(Date.now() - STALE_MS) } } }),
   ]);
   if (running) return fail("advisorBusy");
-  if (recent >= REPORTS_PER_DAY && user.role !== "ADMIN") return fail("rateLimited");
+  if (recent >= REPORTS_PER_DAY && user.role !== "ADMIN") return fail("advisorLimit");
 
   const lang = typeof locale === "string" && isLocale(locale) ? locale : "ar";
   const figures = figuresFor(p.stage, p.capitalRequired, intake);
@@ -312,7 +313,7 @@ export async function askAboutTask(user: CurrentUser, taskId: string, raw: Recor
   const question = s(raw.question)?.trim().slice(0, 1000) ?? "";
   if (question.length < 3) return fail("required");
   const asked = await db.advisorMessage.count({ where: { task: { report: { createdById: user.id } }, createdAt: { gte: new Date(Date.now() - DAY) } } });
-  if (asked >= QUESTIONS_PER_DAY && user.role !== "ADMIN") return fail("rateLimited");
+  if (asked >= QUESTIONS_PER_DAY && user.role !== "ADMIN") return fail("advisorLimit");
   const content = t.report.content as ReportContent | null;
   if (!content) return fail("notFound");
   let answer: string;

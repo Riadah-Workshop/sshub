@@ -396,7 +396,8 @@
       "passwordWeak": "Bu şifre kolay tahmin edilir. Adını veya e-postanı içermeyen daha uzun bir ifade seç.",
       "advisorOff": "Proje danışmanı henüz açılmadı.",
       "advisorIncomplete": "Önce projenin durumunu ve ortaktan ne istediğini yaz, sonra yanıtları kaydet.",
-      "advisorBusy": "Bu proje için şu anda bir rapor yazılıyor. Bitmesini bekle."
+      "advisorBusy": "Bu proje için şu anda bir rapor yazılıyor. Bitmesini bekle.",
+      "advisorLimit": "Danışmanın günlük sınırına ulaştın. Yarın tekrar dene."
     },
     "forgotLink": "Şifreni mi unuttun?",
     "forgot": {

@@ -321,6 +321,7 @@ export function Card({ children, style, onPress, padded = true }: { children: Re
   if (!onPress) return <View style={[base, style]}>{children}</View>;
   return (
     <Pressable
+      accessibilityRole="button"
       onPress={() => {
         tap();
         onPress();

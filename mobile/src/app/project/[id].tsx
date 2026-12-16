@@ -140,6 +140,16 @@ export default function ProjectScreen() {
             {t.project.reviewNote}: {p.reviewNote}
           </Notice>
         ) : null}
+        {d.isOwner ? (
+          <Card onPress={() => router.push({ pathname: "/advisor/[projectId]", params: { projectId: p.id } })} style={{ backgroundColor: colors.navy, borderColor: colors.navy, gap: 6 }}>
+            <Text weight="bold" size={16} color={colors.lime}>
+              {t.advisor.open} ›
+            </Text>
+            <Text size={14} color={colors.onNavy}>
+              {t.advisor.openHint}
+            </Text>
+          </Card>
+        ) : null}
         <Badges badges={p.badges} />
 
         {/* Interest and introduction */}

@@ -22,6 +22,9 @@ export type ErrorCode =
   | "wrongPassword"
   | "sameEmail"
   | "adminDelete"
+  | "advisorOff"
+  | "advisorIncomplete"
+  | "advisorBusy"
   | "generic";
 
 export const fail = (error: ErrorCode): { ok: false; error: ErrorCode } => ({ ok: false, error });

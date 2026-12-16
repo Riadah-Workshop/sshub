@@ -81,6 +81,9 @@ function Navigator() {
         <Stack.Screen name="biometric" options={{ presentation: "formSheet", sheetAllowedDetents: "fitToContents", sheetGrabberVisible: true, headerShown: false }} />
         <Stack.Screen name="new-project" options={{ presentation: "modal", title: t.newProject.title }} />
         <Stack.Screen name="answer/[id]" options={{ presentation: "formSheet", sheetAllowedDetents: [0.6, 1], sheetGrabberVisible: true, headerShown: false }} />
+        <Stack.Screen name="advisor/[projectId]/index" options={{ title: t.advisor.title }} />
+        <Stack.Screen name="advisor/[projectId]/questions" options={{ presentation: "modal", title: t.advisor.stepQuestions }} />
+        <Stack.Screen name="advisor/report/[id]" options={{ title: t.advisor.title }} />
         <Stack.Screen name="settings/profile" options={{ title: t.account.profile.title }} />
         <Stack.Screen name="settings/email" options={{ title: t.account.email.title }} />
         <Stack.Screen name="settings/password" options={{ title: t.account.password.title }} />

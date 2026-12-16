@@ -59,6 +59,13 @@ async function ProjectContent({ params }: { params: Promise<{ lang: string; id: 
         </p>
       )}
 
+      {data.isOwner && (
+        <Link href={`/${lang}/projects/${p.id}/advisor`} className="flex flex-wrap items-center gap-3 rounded-2xl bg-navy p-4 text-white">
+          <span className="rounded-full bg-lime px-3 py-1 text-sm font-bold text-navy-deep">{dict.advisor.open}</span>
+          <span className="text-on-navy">{dict.advisor.openHint}</span>
+        </Link>
+      )}
+
       <header className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2 text-[13px]">
           <StageTag stage={p.stage} label={L.stage[p.stage]} />

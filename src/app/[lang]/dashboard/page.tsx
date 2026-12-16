@@ -5,6 +5,7 @@ import { ResendVerificationButton } from "@/components/auth/recovery-forms";
 import { requireUser } from "@/lib/auth/dal";
 import { formatUsd } from "@/lib/constants";
 import { db } from "@/lib/db";
+import { legalQueue, sharedWithMe } from "@/lib/services/advisor";
 import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { fmt } from "@/lib/i18n/format";
@@ -42,8 +43,10 @@ async function Dashboard({ params }: { params: Promise<{ lang: string }> }) {
 
       {user.role === "OWNER" && <OwnerPanel lang={lang} dict={dict} userId={user.id} />}
       {user.role === "INVESTOR" && <InvestorPanel lang={lang} dict={dict} userId={user.id} />}
+      {user.role === "INVESTOR" && <SharedReportsPanel lang={lang} dict={dict} user={user} />}
+      {user.role === "LAWYER" && <LegalPanel lang={lang} dict={dict} user={user} />}
       {(user.role === "EFFORT" || user.role === "INVESTOR") && <SavedPanel lang={lang} dict={dict} userId={user.id} />}
-      {(user.role === "ADVISOR" || user.role === "LAWYER") && <p className={`${card} m-0 text-slate`}>{d.professionalSoon}</p>}
+      {user.role === "ADVISOR" && <p className={`${card} m-0 text-slate`}>{d.professionalSoon}</p>}
     </main>
   );
 }
@@ -80,6 +83,9 @@ async function OwnerPanel({ lang, dict, userId }: { lang: Locale; dict: Dictiona
               </Link>
               <span className="rounded-xl bg-mist px-2.5 py-0.5 text-[13px] text-navy">{dict.labels.status[p.status]}</span>
               <span className="text-sm text-slate">{formatUsd(p.capitalRequired)}</span>
+              <Link href={`/${lang}/projects/${p.id}/advisor`} className="ms-auto rounded-full bg-lime-tint px-3.5 py-1.5 text-sm font-semibold text-[#2E4300]">
+                {dict.advisor.open}
+              </Link>
               {p.reviewNote && (
                 <p className="m-0 w-full text-sm text-warn">
                   {dict.project.reviewNote}: {p.reviewNote}
@@ -104,6 +110,52 @@ async function OwnerPanel({ lang, dict, userId }: { lang: Locale; dict: Dictiona
         </ul>
       </section>
     </>
+  );
+}
+
+async function SharedReportsPanel({ lang, dict, user }: { lang: Locale; dict: Dictionary; user: Awaited<ReturnType<typeof requireUser>> }) {
+  const a = dict.advisor;
+  const reports = await sharedWithMe(user);
+  return (
+    <section className={card}>
+      <h2 className="m-0 text-xl">{a.investor.title}</h2>
+      {reports.length === 0 && <p className="m-0 text-slate">{a.investor.empty}</p>}
+      <ul className="m-0 flex list-none flex-col p-0">
+        {reports.map((r) => (
+          <li key={r.reportId} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line-2 py-3">
+            <Link href={`/${lang}/advisor/reports/${r.reportId}`} className="font-semibold text-navy underline">
+              {r.project.title}
+            </Link>
+            <span className="text-sm text-slate">{dict.labels.stage[r.project.stage]}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+async function LegalPanel({ lang, dict, user }: { lang: Locale; dict: Dictionary; user: Awaited<ReturnType<typeof requireUser>> }) {
+  const a = dict.advisor;
+  const reviews = await legalQueue(user);
+  return (
+    <section className={card}>
+      <h2 className="m-0 text-xl">{a.lawyer.queue}</h2>
+      {reviews.length === 0 && <p className="m-0 text-slate">{a.lawyer.empty}</p>}
+      <ul className="m-0 flex list-none flex-col p-0">
+        {reviews.map((v) => (
+          <li key={v.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line-2 py-3">
+            <span className="font-semibold">{v.project.title}</span>
+            <span className="text-sm text-slate">{fmt(a.lawyer.from, { owner: v.owner })}</span>
+            <span className="rounded-xl bg-mist px-2.5 py-0.5 text-[13px] text-navy">{a.legal.status[v.status]}</span>
+            {v.status !== "DECLINED" && (
+              <Link href={`/${lang}/advisor/reports/${v.reportId}`} className="ms-auto font-semibold text-navy underline">
+                {a.lawyer.open}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

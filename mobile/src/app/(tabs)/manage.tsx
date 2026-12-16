@@ -76,6 +76,7 @@ function OwnerView() {
                 {t.project.reviewNote}: {p.reviewNote}
               </Notice>
             ) : null}
+            <Button label={t.advisor.open} small variant="lime" style={{ alignSelf: "flex-start" }} onPress={() => router.push({ pathname: "/advisor/[projectId]", params: { projectId: p.id } })} />
           </Card>
         ))
       ) : (

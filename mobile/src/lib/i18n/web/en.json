@@ -19,7 +19,8 @@
     "disclaimer": "The platform introduces parties to each other. It does not guarantee investments and never holds funds.",
     "terms": "Terms of use",
     "privacy": "Privacy policy",
-    "risk": "Risk disclosure"
+    "risk": "Risk disclosure",
+    "support": "Support and contact"
   },
   "flag": {
     "label": "Flag of the Syrian Arab Republic"
@@ -397,7 +398,8 @@
       "advisorOff": "The project advisor isn't switched on yet.",
       "advisorIncomplete": "First describe the project's situation and what you want from a partner, then save your answers.",
       "advisorBusy": "A report for this project is being written. Wait until it's done.",
-      "advisorLimit": "You've reached the advisor's daily limit. Try again tomorrow."
+      "advisorLimit": "You've reached the advisor's daily limit. Try again tomorrow.",
+      "aiConsent": "First agree to AI processing of your project details on the project advisor page."
     },
     "forgotLink": "Forgot your password?",
     "forgot": {
@@ -512,7 +514,16 @@
     "on": "On",
     "off": "Off",
     "audit": "Audit log",
-    "auditEmpty": "No actions yet."
+    "auditEmpty": "No actions yet.",
+    "reports": "Reports",
+    "reportsEmpty": "No open reports.",
+    "reportDismiss": "Dismiss report",
+    "reportRemove": "Remove content",
+    "reportBy": "Reported by @{user}",
+    "reportProject": "Project",
+    "reportQuestion": "Question",
+    "reportGone": "The content was deleted after the report.",
+    "reportDone": "The report was settled."
   },
   "email": {
     "hello": "Hello {name},",
@@ -847,6 +858,42 @@
         "button": "View reply"
       }
     },
-    "failedDetail": "Technical details: {reason}"
+    "failedDetail": "Technical details: {reason}",
+    "aiConsent": "I agree that my project details and my answers are sent to Claude (an AI service from Anthropic) to write the report and answer my questions.",
+    "aiNotice": "The advisor is written by AI. Only the project details and your answers are sent, without your name, email or phone. See the privacy policy for details."
+  },
+  "moderation": {
+    "more": "More options",
+    "reportProject": "Report this project",
+    "reportQuestion": "Report this question",
+    "reasonTitle": "Why are you reporting this?",
+    "reasons": {
+      "SPAM": "Advertising or repeated content",
+      "FRAUD": "Fraud or a request for money",
+      "OFFENSIVE": "Offensive or inappropriate content",
+      "MISLEADING": "Misleading information",
+      "OTHER": "Another reason"
+    },
+    "reported": "We received your report. The administrators review it within 24 hours.",
+    "blockOwner": "Block this project's owner",
+    "blockAsker": "Block @{user}",
+    "blockConfirm": "You won't see this user's projects or questions, and they can't ask questions or register interest on your projects. You can unblock them from the Account page.",
+    "block": "Block",
+    "blocked": "Blocked.",
+    "blockedTitle": "Blocked users",
+    "blockedEmpty": "You haven't blocked anyone.",
+    "unblock": "Unblock",
+    "unblocked": "Unblocked."
+  },
+  "legal": {
+    "updated": "Last updated: {date}",
+    "supportIntro": "We are here to help with any question about your account or the platform.",
+    "contactTitle": "Write to us",
+    "contactText": "Email us at the address below and we reply within two working days.",
+    "deleteTitle": "Delete your account",
+    "deleteText": "Delete your account and data permanently in the app or on the website: Account → Delete account. You can also ask us by email.",
+    "reportTitle": "Report content",
+    "reportText": "On any project page in the app, press \"More options\" to report the project or a question, or to block its author. The administrators review reports within 24 hours and remove content that breaks the rules.",
+    "accept": "By creating an account you accept:"
   }
 }

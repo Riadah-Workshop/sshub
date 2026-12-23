@@ -11,7 +11,7 @@ import { useToast } from "@/components/toast";
 import { Button, Card, Divider, LinkText, Notice, Row, Text, tap } from "@/components/ui";
 import { api, SITE_URL } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { fmt } from "@/lib/constants";
+import { fmt, SUPPORT_EMAIL } from "@/lib/constants";
 import { errorText } from "@/lib/errors";
 import { LOCALE_NAMES, LOCALES, useI18n, type Locale } from "@/lib/i18n";
 import { colors, radius } from "@/lib/theme";
@@ -187,6 +187,8 @@ export default function Account() {
               <Divider />
               <SettingRow label={t.account.data.button} onPress={() => openSite("/account")} />
               <Divider />
+              <SettingRow label={t.moderation.blockedTitle} onPress={() => router.push("/settings/blocked")} />
+              <Divider />
               <SettingRow label={t.account.delete.title} danger onPress={() => router.push("/settings/delete")} />
             </Card>
           </>
@@ -196,6 +198,15 @@ export default function Account() {
           <SettingRow label={t.app.account.language} value={LOCALE_NAMES[lang]} onPress={chooseLanguage} />
           <Divider />
           <SettingRow label={t.app.account.website} onPress={() => openSite(user ? "/dashboard" : "")} />
+        </Card>
+
+        {/* Privacy policy, terms and contact details: reachable by guests too (App Store guidelines 5.1.1 and 1.2). */}
+        <Card style={{ paddingVertical: 4 }}>
+          <SettingRow label={t.footer.privacy} onPress={() => openSite("/privacy")} />
+          <Divider />
+          <SettingRow label={t.footer.terms} onPress={() => openSite("/terms")} />
+          <Divider />
+          <SettingRow label={t.footer.support} value={SUPPORT_EMAIL} onPress={() => openSite("/support")} />
         </Card>
 
         {user ? <Button label={t.app.account.logout} variant="danger" onPress={logout} /> : null}

@@ -1,9 +1,10 @@
+import * as WebBrowser from "expo-web-browser";
 import { router } from "expo-router";
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, View } from "react-native";
 import { Screen } from "@/components/states";
 import { Button, Check, ChipGroup, Field, LinkText, Notice, Text, tap } from "@/components/ui";
-import { ApiError } from "@/lib/api";
+import { ApiError, SITE_URL } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { GOVERNORATES, PARTNER_TYPES, requiredConsents, SECTORS, SIGNUP_ROLES, STAGES } from "@/lib/constants";
 import { useI18n } from "@/lib/i18n";
@@ -15,7 +16,7 @@ type Form = Record<string, string | string[] | boolean>;
 const STEPS = ["stepBasics", "stepRole", "stepProfile", "stepConsents"] as const;
 
 export default function Register() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { register, biometric } = useAuth();
   const [step, setStep] = useState(0);
   const [role, setRole] = useState<SignupRole | null>(null);
@@ -239,6 +240,13 @@ export default function Register() {
                 onChange={(on) => many("consents")(on ? [...list("consents"), c] : list("consents").filter((x) => x !== c))}
               />
             ))}
+            <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 14, rowGap: 6, marginTop: 8 }}>
+              <Text size={13} color={colors.slate2}>
+                {t.legal.accept}
+              </Text>
+              <LinkText label={t.footer.terms} onPress={() => WebBrowser.openBrowserAsync(`${SITE_URL}/${lang}/terms`)} />
+              <LinkText label={t.footer.privacy} onPress={() => WebBrowser.openBrowserAsync(`${SITE_URL}/${lang}/privacy`)} />
+            </View>
             <Text size={13} color={colors.slate} style={{ marginTop: 8 }}>
               {t.footer.disclaimer}
             </Text>

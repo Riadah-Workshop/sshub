@@ -11,9 +11,9 @@ import { chip, field, fieldWide, input, textarea } from "./styles";
 import { PasswordField } from "./password-field";
 
 type SignupRole = (typeof SIGNUP_ROLES)[number];
-type Props = { lang: string; t: Dictionary["auth"]; labels: Dictionary["labels"]; initialRole: SignupRole | null };
+type Props = { lang: string; t: Dictionary["auth"]; labels: Dictionary["labels"]; legal: { accept: string; terms: string; privacy: string }; initialRole: SignupRole | null };
 
-export function RegisterForm({ lang, t, labels, initialRole }: Props) {
+export function RegisterForm({ lang, t, labels, legal, initialRole }: Props) {
   const { state, onSubmit, pending } = useFormAction(registerAction.bind(null, lang));
   const [step, setStep] = useState(0);
   const [role, setRole] = useState<SignupRole>(initialRole ?? "INVESTOR");
@@ -101,6 +101,15 @@ export function RegisterForm({ lang, t, labels, initialRole }: Props) {
               <span>{t.consents[c]}</span>
             </label>
           ))}
+          <p className="m-0 flex flex-wrap gap-x-3 text-sm text-slate-2">
+            {legal.accept}
+            <a href={`/${lang}/terms`} target="_blank" rel="noreferrer" className="text-navy underline">
+              {legal.terms}
+            </a>
+            <a href={`/${lang}/privacy`} target="_blank" rel="noreferrer" className="text-navy underline">
+              {legal.privacy}
+            </a>
+          </p>
           {(role === "ADVISOR" || role === "LAWYER") && <p className="m-0 rounded-xl bg-mist p-3 text-sm">{t.professional.pendingNote}</p>}
         </fieldset>
 

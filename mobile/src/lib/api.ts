@@ -146,6 +146,7 @@ export type ProjectDetail = {
   };
   visible: boolean;
   isOwner: boolean;
+  canReport: boolean;
   pledged: number;
   investors: number;
   myInterest: number | null;
@@ -172,6 +173,17 @@ export type AdminOverview = {
     capitalRequired: number;
     createdAt: string;
     owner: { username: string; verificationLevel: number };
+  }[];
+  reports: {
+    id: string;
+    targetType: "PROJECT" | "QUESTION";
+    reason: "SPAM" | "FRAUD" | "OFFENSIVE" | "MISLEADING" | "OTHER";
+    details: string | null;
+    createdAt: string;
+    reporter: string;
+    projectId: string | null;
+    text: string | null;
+    author: string | null;
   }[];
   professionals: {
     id: string;

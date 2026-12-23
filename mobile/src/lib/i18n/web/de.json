@@ -19,7 +19,8 @@
     "disclaimer": "Die Plattform stellt Kontakte her. Sie garantiert keine Investitionen und verwahrt niemals Gelder.",
     "terms": "Nutzungsbedingungen",
     "privacy": "Datenschutzerklärung",
-    "risk": "Risikohinweis"
+    "risk": "Risikohinweis",
+    "support": "Support und Kontakt"
   },
   "flag": {
     "label": "Flagge der Arabischen Republik Syrien"
@@ -397,7 +398,8 @@
       "advisorOff": "Der Projektberater ist noch nicht eingeschaltet.",
       "advisorIncomplete": "Beschreiben Sie zuerst die Lage des Projekts und was Sie von einem Partner erwarten, und speichern Sie die Antworten.",
       "advisorBusy": "Für dieses Projekt wird gerade ein Bericht geschrieben. Warten Sie, bis er fertig ist.",
-      "advisorLimit": "Sie haben das Tageslimit des Beraters erreicht. Versuchen Sie es morgen erneut."
+      "advisorLimit": "Sie haben das Tageslimit des Beraters erreicht. Versuchen Sie es morgen erneut.",
+      "aiConsent": "Stimmen Sie zuerst auf der Seite des Projektberaters der KI-Verarbeitung Ihrer Projektdaten zu."
     },
     "forgotLink": "Passwort vergessen?",
     "forgot": {
@@ -512,7 +514,16 @@
     "on": "An",
     "off": "Aus",
     "audit": "Prüfprotokoll",
-    "auditEmpty": "Noch keine Aktionen."
+    "auditEmpty": "Noch keine Aktionen.",
+    "reports": "Meldungen",
+    "reportsEmpty": "Keine offenen Meldungen.",
+    "reportDismiss": "Meldung ablehnen",
+    "reportRemove": "Inhalt entfernen",
+    "reportBy": "Gemeldet von @{user}",
+    "reportProject": "Projekt",
+    "reportQuestion": "Frage",
+    "reportGone": "Der Inhalt wurde nach der Meldung gelöscht.",
+    "reportDone": "Die Meldung wurde erledigt."
   },
   "email": {
     "hello": "Hallo {name},",
@@ -847,6 +858,42 @@
         "button": "Antwort ansehen"
       }
     },
-    "failedDetail": "Technische Details: {reason}"
+    "failedDetail": "Technische Details: {reason}",
+    "aiConsent": "Ich stimme zu, dass meine Projektdaten und meine Antworten an Claude (einen KI-Dienst von Anthropic) gesendet werden, um den Bericht zu schreiben und meine Fragen zu beantworten.",
+    "aiNotice": "Der Berater wird von einer KI geschrieben. Gesendet werden nur die Projektdaten und Ihre Antworten, ohne Ihren Namen, Ihre E-Mail-Adresse oder Ihre Telefonnummer. Einzelheiten stehen in der Datenschutzerklärung."
+  },
+  "moderation": {
+    "more": "Weitere Optionen",
+    "reportProject": "Dieses Projekt melden",
+    "reportQuestion": "Diese Frage melden",
+    "reasonTitle": "Warum melden Sie das?",
+    "reasons": {
+      "SPAM": "Werbung oder wiederholter Inhalt",
+      "FRAUD": "Betrug oder Geldforderung",
+      "OFFENSIVE": "Beleidigender oder unangemessener Inhalt",
+      "MISLEADING": "Irreführende Angaben",
+      "OTHER": "Anderer Grund"
+    },
+    "reported": "Ihre Meldung ist eingegangen. Die Administratoren prüfen sie innerhalb von 24 Stunden.",
+    "blockOwner": "Inhaber dieses Projekts blockieren",
+    "blockAsker": "@{user} blockieren",
+    "blockConfirm": "Sie sehen die Projekte und Fragen dieses Nutzers nicht mehr, und er kann zu Ihren Projekten keine Fragen stellen und kein Interesse anmelden. Die Blockierung heben Sie auf der Kontoseite auf.",
+    "block": "Blockieren",
+    "blocked": "Blockiert.",
+    "blockedTitle": "Blockierte Nutzer",
+    "blockedEmpty": "Sie haben niemanden blockiert.",
+    "unblock": "Blockierung aufheben",
+    "unblocked": "Blockierung aufgehoben."
+  },
+  "legal": {
+    "updated": "Zuletzt aktualisiert: {date}",
+    "supportIntro": "Wir helfen bei allen Fragen zu Ihrem Konto oder zur Plattform.",
+    "contactTitle": "Schreiben Sie uns",
+    "contactText": "Schreiben Sie an die folgende E-Mail-Adresse; wir antworten innerhalb von zwei Werktagen.",
+    "deleteTitle": "Konto löschen",
+    "deleteText": "Löschen Sie Ihr Konto und Ihre Daten dauerhaft in der App oder auf der Website: Konto → Konto löschen. Sie können uns auch per E-Mail darum bitten.",
+    "reportTitle": "Inhalte melden",
+    "reportText": "Auf jeder Projektseite in der App können Sie über «Weitere Optionen» das Projekt oder eine Frage melden oder den Verfasser blockieren. Die Administratoren prüfen Meldungen innerhalb von 24 Stunden und entfernen regelwidrige Inhalte.",
+    "accept": "Mit der Kontoerstellung akzeptieren Sie:"
   }
 }

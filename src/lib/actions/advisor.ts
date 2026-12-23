@@ -27,8 +27,8 @@ export async function saveIntakeAction(projectId: string, answers: Record<string
   return run((u) => saveIntake(u, projectId, answers));
 }
 
-export async function requestReportAction(projectId: string, lang: string) {
-  return run((u) => requestReport(u, projectId, lang));
+export async function requestReportAction(projectId: string, lang: string, aiConsent = false) {
+  return run((u) => requestReport(u, projectId, lang, aiConsent));
 }
 
 export async function refreshAction() {

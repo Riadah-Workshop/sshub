@@ -1,10 +1,12 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
+import * as WebBrowser from "expo-web-browser";
+import { useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { ErrorState, Screen, Skeleton } from "@/components/states";
 import { useToast } from "@/components/toast";
-import { Button, Card, Notice, SectionTitle, Text, tap } from "@/components/ui";
+import { Button, Card, Check, LinkText, Notice, SectionTitle, Text, tap } from "@/components/ui";
 import { useAdvisorHub } from "@/lib/advisor";
-import { api } from "@/lib/api";
+import { api, SITE_URL } from "@/lib/api";
 import { fmt, usd } from "@/lib/constants";
 import { errorText } from "@/lib/errors";
 import { useI18n } from "@/lib/i18n";
@@ -18,7 +20,9 @@ export default function AdvisorHub() {
   const a = t.advisor;
   const toast = useToast();
   const q = useAdvisorHub(projectId);
-  const generate = useAction(() => api<{ id: string }>(`/projects/${projectId}/advisor/reports`, { method: "POST", body: { locale: lang } }));
+  // Asked once: the owner agrees before anything is sent to the AI provider (App Store guideline 5.1.2(i)).
+  const [agreed, setAgreed] = useState(false);
+  const generate = useAction(() => api<{ id: string }>(`/projects/${projectId}/advisor/reports`, { method: "POST", body: { locale: lang, aiConsent: agreed } }));
 
   if (q.isPending)
     return (
@@ -118,10 +122,20 @@ export default function AdvisorHub() {
         </Card>
       )}
 
+      {d.configured && !d.aiConsent && latest?.status !== "GENERATING" && (
+        <Card style={{ gap: 8, backgroundColor: colors.mist, borderColor: colors.mist }}>
+          <Text size={13} color={colors.slate2}>
+            {a.aiNotice}
+          </Text>
+          <LinkText label={t.footer.privacy} onPress={() => WebBrowser.openBrowserAsync(`${SITE_URL}/${lang}/privacy`)} />
+          <Check label={a.aiConsent} value={agreed} onChange={setAgreed} />
+        </Card>
+      )}
+
       {d.configured && latest?.status !== "GENERATING" && (
         <Button
           label={latest ? a.regenerate : a.generate}
-          disabled={!d.complete}
+          disabled={!d.complete || (!d.aiConsent && !agreed)}
           loading={generate.isPending}
           onPress={() =>
             generate.mutate(undefined, {

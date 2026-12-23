@@ -26,6 +26,7 @@ export type ErrorCode =
   | "advisorIncomplete"
   | "advisorBusy"
   | "advisorLimit"
+  | "aiConsent"
   | "generic";
 
 export const fail = (error: ErrorCode): { ok: false; error: ErrorCode } => ({ ok: false, error });

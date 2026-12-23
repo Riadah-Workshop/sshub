@@ -89,7 +89,7 @@ async function Advisor({ params }: { params: Promise<{ lang: string; id: string 
       )}
 
       {data.configured && latest?.status !== "GENERATING" && (
-        <GenerateButton projectId={id} lang={lang} label={latest ? a.regenerate : a.generate} disabled={!data.complete} errors={errors} />
+        <GenerateButton projectId={id} lang={lang} label={latest ? a.regenerate : a.generate} disabled={!data.complete} errors={errors} consent={data.aiConsent ? undefined : { label: a.aiConsent, notice: a.aiNotice, privacy: dict.footer.privacy }} />
       )}
       {!data.complete && <p className="m-0 text-sm text-slate">{errors.advisorIncomplete}</p>}
 

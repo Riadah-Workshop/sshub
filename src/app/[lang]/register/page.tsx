@@ -16,7 +16,7 @@ export default async function RegisterPage({ params, searchParams }: PageProps<"
         <h1 className="m-0 text-[clamp(26px,3vw,34px)] font-bold">{dict.auth.registerTitle}</h1>
         <Suspense fallback={<div className="h-[520px] animate-pulse rounded-3xl bg-white" aria-hidden />}>
           <WithRole searchParams={searchParams}>
-            {(role) => <RegisterForm lang={lang} t={dict.auth} labels={dict.labels} initialRole={role} />}
+            {(role) => <RegisterForm lang={lang} t={dict.auth} labels={dict.labels} legal={{ accept: dict.legal.accept, terms: dict.footer.terms, privacy: dict.footer.privacy }} initialRole={role} />}
           </WithRole>
         </Suspense>
         <p className="m-0 text-[15px] text-slate">

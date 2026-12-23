@@ -19,7 +19,8 @@
     "disclaimer": "Platform tarafları tanıştırır. Yatırımları garanti etmez ve hiçbir zaman para tutmaz.",
     "terms": "Kullanım koşulları",
     "privacy": "Gizlilik politikası",
-    "risk": "Risk bildirimi"
+    "risk": "Risk bildirimi",
+    "support": "Destek ve iletişim"
   },
   "flag": {
     "label": "Suriye Arap Cumhuriyeti bayrağı"
@@ -397,7 +398,8 @@
       "advisorOff": "Proje danışmanı henüz açılmadı.",
       "advisorIncomplete": "Önce projenin durumunu ve ortaktan ne istediğini yaz, sonra yanıtları kaydet.",
       "advisorBusy": "Bu proje için şu anda bir rapor yazılıyor. Bitmesini bekle.",
-      "advisorLimit": "Danışmanın günlük sınırına ulaştın. Yarın tekrar dene."
+      "advisorLimit": "Danışmanın günlük sınırına ulaştın. Yarın tekrar dene.",
+      "aiConsent": "Önce proje danışmanı sayfasında proje bilgilerinizin yapay zekâ ile işlenmesini onaylayın."
     },
     "forgotLink": "Şifreni mi unuttun?",
     "forgot": {
@@ -512,7 +514,16 @@
     "on": "Açık",
     "off": "Kapalı",
     "audit": "Denetim kaydı",
-    "auditEmpty": "Henüz işlem yok."
+    "auditEmpty": "Henüz işlem yok.",
+    "reports": "Şikâyetler",
+    "reportsEmpty": "Açık şikâyet yok.",
+    "reportDismiss": "Şikâyeti reddet",
+    "reportRemove": "İçeriği kaldır",
+    "reportBy": "Şikâyet eden: @{user}",
+    "reportProject": "Proje",
+    "reportQuestion": "Soru",
+    "reportGone": "İçerik şikâyetten sonra silindi.",
+    "reportDone": "Şikâyet sonuçlandırıldı."
   },
   "email": {
     "hello": "Merhaba {name},",
@@ -847,6 +858,42 @@
         "button": "Yanıtı gör"
       }
     },
-    "failedDetail": "Teknik ayrıntılar: {reason}"
+    "failedDetail": "Teknik ayrıntılar: {reason}",
+    "aiConsent": "Proje bilgilerimin ve yanıtlarımın, raporu yazmak ve sorularımı yanıtlamak için Claude’a (Anthropic’in yapay zekâ hizmeti) gönderilmesini kabul ediyorum.",
+    "aiNotice": "Danışman yapay zekâ tarafından yazılır. Yalnızca proje bilgileri ve yanıtlarınız gönderilir; adınız, e-postanız ve telefonunuz gönderilmez. Ayrıntılar gizlilik politikasındadır."
+  },
+  "moderation": {
+    "more": "Diğer seçenekler",
+    "reportProject": "Bu projeyi şikâyet et",
+    "reportQuestion": "Bu soruyu şikâyet et",
+    "reasonTitle": "Şikâyet nedeniniz nedir?",
+    "reasons": {
+      "SPAM": "Reklam veya tekrarlanan içerik",
+      "FRAUD": "Dolandırıcılık veya para talebi",
+      "OFFENSIVE": "Saldırgan veya uygunsuz içerik",
+      "MISLEADING": "Yanıltıcı bilgi",
+      "OTHER": "Başka bir neden"
+    },
+    "reported": "Şikâyetiniz bize ulaştı. Yöneticiler 24 saat içinde inceler.",
+    "blockOwner": "Bu projenin sahibini engelle",
+    "blockAsker": "@{user} kullanıcısını engelle",
+    "blockConfirm": "Bu kullanıcının projelerini ve sorularını görmezsiniz; o da projelerinize soru soramaz ve ilgi kaydedemez. Engeli Hesap sayfasından kaldırabilirsiniz.",
+    "block": "Engelle",
+    "blocked": "Engellendi.",
+    "blockedTitle": "Engellenen kullanıcılar",
+    "blockedEmpty": "Kimseyi engellemediniz.",
+    "unblock": "Engeli kaldır",
+    "unblocked": "Engel kaldırıldı."
+  },
+  "legal": {
+    "updated": "Son güncelleme: {date}",
+    "supportIntro": "Hesabınız veya platformla ilgili her soruda yardımcı oluruz.",
+    "contactTitle": "Bize yazın",
+    "contactText": "Aşağıdaki adrese e-posta gönderin; iki iş günü içinde yanıtlarız.",
+    "deleteTitle": "Hesabı silme",
+    "deleteText": "Hesabınızı ve verilerinizi uygulamadan veya web sitesinden kalıcı olarak silin: Hesap → Hesabı sil. E-postayla da isteyebilirsiniz.",
+    "reportTitle": "İçerik şikâyeti",
+    "reportText": "Uygulamadaki herhangi bir proje sayfasında «Diğer seçenekler»e basarak projeyi veya bir soruyu şikâyet edebilir ya da yazarını engelleyebilirsiniz. Yöneticiler şikâyetleri 24 saat içinde inceler ve kurallara aykırı içeriği kaldırır.",
+    "accept": "Hesap oluşturarak şunları kabul edersiniz:"
   }
 }

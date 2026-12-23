@@ -4,6 +4,7 @@ import { useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, Share, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { FlagRibbon } from "@/components/brand";
+import { ContentMenu } from "@/components/content-menu";
 import { Badges, InterestBar, MatchPill, StageTag } from "@/components/project";
 import { ErrorState, Screen, Skeleton } from "@/components/states";
 import { useToast } from "@/components/toast";
@@ -129,6 +130,7 @@ export default function ProjectScreen() {
                   </Text>
                 </Pressable>
               ) : null}
+              {d.canReport ? <ContentMenu target={{ projectId: p.id }} onNavy onBlocked={() => router.back()} /> : null}
             </View>
           ),
         }}
@@ -301,9 +303,12 @@ export default function ProjectScreen() {
         {p.questions.length ? (
           p.questions.map((qq) => (
             <Card key={qq.id} style={{ gap: 8 }}>
-              <Text size={12} color={colors.slate}>
-                @{qq.asker.username} · {qq.asker.country}
-              </Text>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                <Text size={12} color={colors.slate} style={{ flex: 1 }}>
+                  @{qq.asker.username} · {qq.asker.country}
+                </Text>
+                {user && user.username !== qq.asker.username ? <ContentMenu target={{ questionId: qq.id, username: qq.asker.username }} /> : null}
+              </View>
               <Text weight="medium">{qq.body}</Text>
               {qq.answer ? (
                 <View style={{ backgroundColor: colors.limeTint, borderRadius: radius.md, padding: 12, gap: 4 }}>

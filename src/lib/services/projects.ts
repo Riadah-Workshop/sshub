@@ -3,11 +3,15 @@ import { db } from "@/lib/db";
 import type { CurrentUser } from "@/lib/auth/dal";
 import { answerSchema, interestSchema, projectSchema, questionSchema } from "@/lib/validation";
 import { b, fail, optNumStr, s, type Result } from "./common";
+import { isBlockedBy } from "./moderation";
 
 const VISIBLE = ["PUBLISHED", "NEGOTIATING"] as const;
 
-async function visibleProject(projectId: string) {
-  return db.project.findFirst({ where: { id: projectId, status: { in: [...VISIBLE] } }, select: { id: true, ownerId: true } });
+// A published project the user may act on: an owner who blocked the user gets no interest, introductions or questions from them.
+async function visibleProject(projectId: string, userId: string) {
+  const p = await db.project.findFirst({ where: { id: projectId, status: { in: [...VISIBLE] } }, select: { id: true, ownerId: true } });
+  if (!p || (await isBlockedBy(p.ownerId, userId))) return null;
+  return p;
 }
 
 type RawMilestone = { title?: unknown; amount?: unknown; condition?: unknown };
@@ -74,7 +78,7 @@ export async function setInterest(user: CurrentUser, projectId: string, amount: 
   if (user.role !== "INVESTOR") return fail("forbidden");
   const parsed = interestSchema.safeParse({ amount: s(amount) });
   if (!parsed.success) return fail("invalid");
-  if (!(await visibleProject(projectId))) return fail("notFound");
+  if (!(await visibleProject(projectId, user.id))) return fail("notFound");
   await db.interest.upsert({
     where: { projectId_investorId: { projectId, investorId: user.id } },
     create: { projectId, investorId: user.id, amount: parsed.data.amount },
@@ -87,7 +91,7 @@ export async function requestIntro(user: CurrentUser, projectId: string): Promis
   if (user.role !== "INVESTOR") return fail("forbidden");
   // Contacting an owner needs identity verification (level 1).
   if (user.verificationLevel < 1) return fail("needsVerification");
-  if (!(await visibleProject(projectId))) return fail("notFound");
+  if (!(await visibleProject(projectId, user.id))) return fail("notFound");
   await db.introRequest.upsert({
     where: { projectId_fromId: { projectId, fromId: user.id } },
     create: { projectId, fromId: user.id },
@@ -100,7 +104,7 @@ export async function askQuestion(user: CurrentUser, projectId: string, body: un
   if (user.status !== "ACTIVE") return fail("forbidden");
   const parsed = questionSchema.safeParse({ body: s(body) });
   if (!parsed.success) return fail("invalid");
-  const project = await visibleProject(projectId);
+  const project = await visibleProject(projectId, user.id);
   if (!project) return fail("notFound");
   if (project.ownerId === user.id) return fail("forbidden");
   await db.question.create({ data: { projectId, askerId: user.id, body: parsed.data.body } });

@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { str } from "@/lib/forms";
 import { approveProfessional, reviewProject, toggleSetting, type SettingKey } from "@/lib/services/admin";
+import { resolveReport } from "@/lib/services/moderation";
 
 async function requireAdmin() {
   const user = await getCurrentUser();
@@ -26,5 +27,11 @@ export async function approveProfessionalAction(userId: string) {
 export async function toggleSettingAction(key: SettingKey) {
   const admin = await requireAdmin();
   await toggleSetting(admin, key);
+  refresh();
+}
+
+export async function resolveReportAction(reportId: string, fd: FormData) {
+  const admin = await requireAdmin();
+  await resolveReport(admin, reportId, str(fd, "decision"));
   refresh();
 }

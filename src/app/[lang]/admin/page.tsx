@@ -2,12 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { SubmitButton } from "@/components/submit-button";
-import { approveProfessionalAction, reviewProjectAction, toggleSettingAction } from "@/lib/actions/admin";
+import { approveProfessionalAction, resolveReportAction, reviewProjectAction, toggleSettingAction } from "@/lib/actions/admin";
 import { requireRole } from "@/lib/auth/dal";
 import { formatUsd } from "@/lib/constants";
 import { db } from "@/lib/db";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isLocale } from "@/lib/i18n/config";
+import { fmt } from "@/lib/i18n/format";
+import { openReports } from "@/lib/services/moderation";
 import { getSiteSettings } from "@/lib/settings";
 
 export default function AdminPage({ params }: PageProps<"/[lang]/admin">) {
@@ -28,7 +30,8 @@ async function Admin({ params }: { params: Promise<{ lang: string }> }) {
   const a = dict.admin;
   const L = dict.labels;
 
-  const [counts, queue, professionals, settings, audit] = await Promise.all([
+  const [reports, counts, queue, professionals, settings, audit] = await Promise.all([
+    openReports(),
     db.project.groupBy({ by: ["status"], _count: true }),
     db.project.findMany({
       where: { status: "PENDING_REVIEW" },
@@ -110,6 +113,41 @@ async function Admin({ params }: { params: Promise<{ lang: string }> }) {
                   {a.reject}
                 </SubmitButton>
               </div>
+            </form>
+          </article>
+        ))}
+      </section>
+
+      <section className={card} aria-labelledby="reports">
+        <h2 id="reports" className="m-0 text-xl">
+          {a.reports} ({reports.length})
+        </h2>
+        {reports.length === 0 && <p className="m-0 text-slate">{a.reportsEmpty}</p>}
+        {reports.map((r) => (
+          <article key={r.id} className="flex flex-col gap-2 border-t border-line-2 pt-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate">
+              <span className="font-semibold text-ink">{r.targetType === "PROJECT" ? a.reportProject : a.reportQuestion}</span>
+              <span className="rounded-full bg-warn-tint px-2.5 py-0.5 text-warn">{dict.moderation.reasons[r.reason]}</span>
+              <span>{fmt(a.reportBy, { user: r.reporter })}</span>
+              {r.author && <span>@{r.author}</span>}
+            </div>
+            {r.text === null ? (
+              <p className="m-0 text-slate">{a.reportGone}</p>
+            ) : r.projectId ? (
+              <Link href={`/${lang}/projects/${r.projectId}`} className="text-navy underline">
+                {r.text}
+              </Link>
+            ) : (
+              <p className="m-0">{r.text}</p>
+            )}
+            {r.details && <p className="m-0 text-sm text-slate-2">{r.details}</p>}
+            <form action={resolveReportAction.bind(null, r.id)} className="flex flex-wrap gap-2">
+              <SubmitButton name="decision" value="remove" className="border border-[#C5CCDC] bg-white text-danger">
+                {a.reportRemove}
+              </SubmitButton>
+              <SubmitButton name="decision" value="dismiss" className="border border-[#C5CCDC] bg-white text-ink">
+                {a.reportDismiss}
+              </SubmitButton>
             </form>
           </article>
         ))}

@@ -4,6 +4,7 @@ import { matchScore } from "@/lib/matching";
 import type { CurrentUser } from "@/lib/auth/dal";
 import type { PartnerType, ProjectStage } from "@/generated/prisma/enums";
 import { GOVERNORATES, PARTNER_TYPES, STAGES } from "@/lib/constants";
+import { blockedIds } from "@/lib/services/moderation";
 
 export type ProjectFilters = {
   stage?: ProjectStage;
@@ -31,9 +32,12 @@ export function parseFilters(sp: Record<string, string | string[] | undefined>):
 const VISIBLE = ["PUBLISHED", "NEGOTIATING"] as const;
 
 export async function listProjects(filters: ProjectFilters, user: CurrentUser | null) {
+  // Projects of people the user blocked stay out of their lists.
+  const blocked = await blockedIds(user?.id);
   const projects = await db.project.findMany({
     where: {
       status: { in: [...VISIBLE] },
+      ...(blocked.length && { ownerId: { notIn: blocked } }),
       ...(filters.stage && { stage: filters.stage }),
       ...(filters.governorate && { governorate: filters.governorate }),
       ...(filters.partner && { partnerType: filters.partner }),
@@ -88,6 +92,10 @@ export async function getProject(id: string, user: CurrentUser | null) {
   const isAdmin = user?.role === "ADMIN";
   const visible = (VISIBLE as readonly string[]).includes(project.status);
   if (!visible && !isOwner && !isAdmin) return null;
+  // Someone the user blocked: their project is hidden and so are their questions on other projects.
+  const blocked = isAdmin ? [] : await blockedIds(user?.id);
+  if (blocked.includes(project.ownerId)) return null;
+  if (blocked.length) project.questions = project.questions.filter((q) => !blocked.includes(q.askerId));
 
   const [agg, mine, intro, saved, profile] = await Promise.all([
     db.interest.aggregate({ where: { projectId: id }, _sum: { amount: true }, _count: true }),
@@ -100,6 +108,8 @@ export async function getProject(id: string, user: CurrentUser | null) {
     project: { ...project, badges: project.badges.map((b) => b.kind) },
     visible,
     isOwner,
+    // Signed-in people can report or block content that isn't theirs.
+    canReport: !!user && !isOwner,
     pledged: agg._sum.amount ?? 0,
     investors: agg._count,
     myInterest: mine?.amount ?? null,

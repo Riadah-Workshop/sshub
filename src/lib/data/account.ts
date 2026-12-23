@@ -1,10 +1,13 @@
 import "server-only";
 import { db } from "@/lib/db";
 import type { CurrentUser } from "@/lib/auth/dal";
+import { blockedIds, openReports } from "@/lib/services/moderation";
 import { getSiteSettings } from "@/lib/settings";
 
 // Everything a user's dashboard shows, shared by the website and the mobile API.
 export async function getDashboard(user: CurrentUser) {
+  // Questions and saved projects of people the user blocked are left out.
+  const blocked = await blockedIds(user.id);
   const [myProjects, pendingQuestions, interests, saved] = await Promise.all([
     user.role === "OWNER"
       ? db.project.findMany({
@@ -15,7 +18,7 @@ export async function getDashboard(user: CurrentUser) {
       : [],
     user.role === "OWNER"
       ? db.question.findMany({
-          where: { project: { ownerId: user.id }, answer: null },
+          where: { project: { ownerId: user.id }, answer: null, ...(blocked.length && { askerId: { notIn: blocked } }) },
           orderBy: { createdAt: "asc" },
           select: { id: true, body: true, createdAt: true, project: { select: { id: true, title: true } } },
         })
@@ -28,7 +31,7 @@ export async function getDashboard(user: CurrentUser) {
         })
       : [],
     db.savedProject.findMany({
-      where: { userId: user.id },
+      where: { userId: user.id, ...(blocked.length && { project: { ownerId: { notIn: blocked } } }) },
       orderBy: { createdAt: "desc" },
       select: { project: { select: { id: true, title: true, governorate: true, stage: true, capitalRequired: true } } },
     }),
@@ -37,7 +40,8 @@ export async function getDashboard(user: CurrentUser) {
 }
 
 export async function getAdminOverview() {
-  const [counts, queue, professionals, settings, audit] = await Promise.all([
+  const [reports, counts, queue, professionals, settings, audit] = await Promise.all([
+    openReports(),
     db.project.groupBy({ by: ["status"], _count: true }),
     db.project.findMany({
       where: { status: "PENDING_REVIEW" },
@@ -71,6 +75,7 @@ export async function getAdminOverview() {
       rejected: count("REJECTED"),
     },
     queue,
+    reports,
     professionals,
     settings: { flagBanner: settings.flagBanner, visitorTour: settings.visitorTour, accountGuide: settings.accountGuide },
     audit: audit.map((e) => ({

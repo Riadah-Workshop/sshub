@@ -67,7 +67,8 @@ export async function saveIntake(user: CurrentUser, projectId: string, raw: unkn
 export async function getAdvisor(user: CurrentUser, projectId: string) {
   const p = await ownedProject(user, projectId);
   if (!p) return fail("notFound");
-  const [intakeRow, reports, lawyers, candidates] = await Promise.all([
+  const [aiConsent, intakeRow, reports, lawyers, candidates] = await Promise.all([
+    hasAiConsent(user.id),
     db.advisorIntake.findUnique({ where: { projectId } }),
     db.advisorReport.findMany({ where: { projectId }, orderBy: { createdAt: "desc" }, take: 10, select: { id: true, status: true, createdAt: true } }),
     db.user.findMany({
@@ -92,6 +93,7 @@ export async function getAdvisor(user: CurrentUser, projectId: string) {
     complete: intake ? intakeComplete(intake) : false,
     preview: intake ? figuresFor(p.stage, p.capitalRequired, intake) : null,
     configured: advisorConfigured(),
+    aiConsent,
     reports,
     latest,
     lawyers: lawyers.map((l) => ({ id: l.id, username: l.username, country: l.country, specialty: l.professionalProfile?.specialty ?? "", barAssociation: l.professionalProfile?.barAssociation ?? null })),
@@ -101,10 +103,17 @@ export async function getAdvisor(user: CurrentUser, projectId: string) {
 
 // ---------- Report ----------
 
-export async function requestReport(user: CurrentUser, projectId: string, locale: unknown): Promise<Result<{ id: string }>> {
+// The owner agrees once that their answers are sent to the AI provider (App Store guideline 5.1.2(i)).
+async function hasAiConsent(userId: string) {
+  return !!(await db.consent.findFirst({ where: { userId, kind: "AI_PROCESSING" }, select: { id: true } }));
+}
+
+export async function requestReport(user: CurrentUser, projectId: string, locale: unknown, aiConsent?: unknown): Promise<Result<{ id: string }>> {
   const p = await ownedProject(user, projectId);
   if (!p) return fail("notFound");
   if (!advisorConfigured()) return fail("advisorOff");
+  const agreed = await hasAiConsent(user.id);
+  if (!agreed && aiConsent !== true) return fail("aiConsent");
   const row = await db.advisorIntake.findUnique({ where: { projectId } });
   const intake = row ? parseIntake(row.data) : null;
   if (!intake || !intakeComplete(intake)) return fail("advisorIncomplete");
@@ -118,6 +127,7 @@ export async function requestReport(user: CurrentUser, projectId: string, locale
   if (running) return fail("advisorBusy");
   if (recent >= REPORTS_PER_DAY && user.role !== "ADMIN") return fail("advisorLimit");
 
+  if (!agreed) await db.consent.create({ data: { userId: user.id, kind: "AI_PROCESSING" } });
   const lang = typeof locale === "string" && isLocale(locale) ? locale : "ar";
   const figures = figuresFor(p.stage, p.capitalRequired, intake);
   const report = await db.advisorReport.create({
@@ -310,6 +320,7 @@ export async function askAboutTask(user: CurrentUser, taskId: string, raw: Recor
   const t = await ownTask(user, taskId);
   if (!t) return fail("notFound");
   if (!advisorConfigured()) return fail("advisorOff");
+  if (!(await hasAiConsent(user.id))) return fail("aiConsent");
   const question = s(raw.question)?.trim().slice(0, 1000) ?? "";
   if (question.length < 3) return fail("required");
   const asked = await db.advisorMessage.count({ where: { task: { report: { createdById: user.id } }, createdAt: { gte: new Date(Date.now() - DAY) } } });

@@ -47,3 +47,6 @@ export function formatUsd(amount: number) {
   const sign = amount < 0 ? "\u2212" : "";
   return `\u2066${sign}$${Math.abs(amount).toLocaleString("en-US")}\u2069`;
 }
+
+// Shown on the support page, in the legal pages and in the app. The mailbox must exist.
+export const SUPPORT_EMAIL = "support@ss-hub.tech";

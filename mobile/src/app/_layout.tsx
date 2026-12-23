@@ -88,6 +88,7 @@ function Navigator() {
         <Stack.Screen name="settings/email" options={{ title: t.account.email.title }} />
         <Stack.Screen name="settings/password" options={{ title: t.account.password.title }} />
         <Stack.Screen name="settings/delete" options={{ title: t.account.delete.title }} />
+        <Stack.Screen name="settings/blocked" options={{ title: t.moderation.blockedTitle }} />
       </Stack.Protected>
     </Stack>
   );

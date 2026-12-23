@@ -17,6 +17,8 @@ All accounts get:
 - **Saved log-in.** Email and password fields support iOS Keychain and Google Password Manager. They can suggest a strong password at sign-up and fill it in next time.
 - **Face ID / fingerprint.** After logging in, the app offers to keep the session behind Face ID (iPhone) or fingerprint / face unlock (Android). It stores only a session token, never the password. The token is in the iOS Keychain or Android Keystore and is released only after the biometric check. If the phone's biometrics change, the OS wipes it and the app asks for the password again. You can switch it on or off in Account.
 - **Four languages.** Arabic (right-to-left), English, Turkish and German, with the same wording as the website. The app follows the phone's language on first launch.
+- **Report and block.** The "⋯" button on a project or a question reports it to the administrators or blocks its author. Blocked people are listed in Account, and reports show in the admin's Review tab.
+- **Privacy policy, terms and support** links in Account (for guests too) and at sign-up. They open the website's `/privacy`, `/terms` and `/support` pages.
 - **The flag ribbon** at the end of long screens. It follows the same admin switch as the website.
 
 ## Setup
@@ -68,6 +70,10 @@ Workflow: `.github/workflows/android-build.yml`. It builds in Expo's cloud and n
 
 - `android-test-apk` gives an .apk you can install on your phone.
 - `android-play-store` gives an .aab for Google Play.
+
+### App Store release
+
+The build that reaches TestFlight is the one you send to review, so there is no second workflow. The app is iPhone-only (`supportsTablet: false` in `app.json`); Apple doesn't let an app drop iPad support after its first release. What the review needs from the app is in place: account deletion, report and block, the privacy policy link, and agreement before project answers go to the AI advisor. The store listing, screenshots and review notes are prepared in App Store Connect.
 
 ## Checks
 

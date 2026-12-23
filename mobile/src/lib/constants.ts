@@ -16,6 +16,9 @@ export const SIGNUP_ROLES = ["INVESTOR", "OWNER", "EFFORT", "ADVISOR", "LAWYER"]
 export const CAPITAL_CAPS = [25000, 50000, 100000, 250000] as const;
 export const INTEREST_AMOUNTS = [1000, 5000, 10000, 25000, 50000] as const;
 
+// Same address as the website (src/lib/constants.ts there).
+export const SUPPORT_EMAIL = "support@ss-hub.tech";
+
 export type ConsentKind = "TERMS" | "RISK_DISCLOSURE" | "SANCTIONS_AND_FUNDS" | "NON_CIRCUMVENTION" | "PROFESSIONAL_CONFIDENTIALITY";
 
 // Must match requiredConsents() on the website.

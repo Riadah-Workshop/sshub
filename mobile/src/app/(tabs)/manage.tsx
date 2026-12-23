@@ -8,7 +8,7 @@ import { useToast } from "@/components/toast";
 import { Button, Card, Field, LinkText, Notice, SectionTitle, Text, tap } from "@/components/ui";
 import { api, type ProjectStatus } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { usd } from "@/lib/constants";
+import { fmt, usd } from "@/lib/constants";
 import { useI18n } from "@/lib/i18n";
 import { useAction, useAdmin, useDashboard } from "@/lib/queries";
 import { colors, radius } from "@/lib/theme";
@@ -135,6 +135,18 @@ function AdminView() {
   const q = useAdmin();
   const approve = useAction((id: string) => api(`/admin/users/${id}/approve`, { method: "POST" }));
   const toggle = useAction((key: string) => api(`/admin/settings/${key}`, { method: "POST" }));
+  const resolve = useAction((v: { id: string; decision: "dismiss" | "remove" }) => api(`/admin/reports/${v.id}`, { method: "POST", body: { decision: v.decision } }));
+  const settle = (id: string, decision: "dismiss" | "remove") =>
+    resolve.mutate(
+      { id, decision },
+      {
+        onSuccess: () => {
+          tap("success");
+          toast(t.admin.reportDone);
+        },
+        onError: () => toast(t.auth.errors.generic, "error"),
+      },
+    );
   if (q.isPending) return <Skeleton height={100} />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
   const d = q.data;
@@ -167,6 +179,40 @@ function AdminView() {
 
       <SectionTitle>{t.admin.queue}</SectionTitle>
       {d.queue.length ? d.queue.map((p) => <ReviewCard key={p.id} p={p} />) : <EmptyState text={t.admin.queueEmpty} />}
+
+      <SectionTitle>
+        {t.admin.reports} ({d.reports.length})
+      </SectionTitle>
+      {d.reports.length ? (
+        d.reports.map((r) => (
+          <Card key={r.id} style={{ gap: 8 }}>
+            <View style={{ flexDirection: "row", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+              <View style={{ backgroundColor: colors.warnTint, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 3 }}>
+                <Text weight="semibold" size={12} color={colors.warn}>
+                  {t.moderation.reasons[r.reason]}
+                </Text>
+              </View>
+              <Text size={12} color={colors.slate}>
+                {r.targetType === "PROJECT" ? t.admin.reportProject : t.admin.reportQuestion}
+                {r.author ? ` · @${r.author}` : ""}
+              </Text>
+            </View>
+            <Text weight="medium" color={r.text === null ? colors.slate : colors.ink}>
+              {r.text ?? t.admin.reportGone}
+            </Text>
+            <Text size={12} color={colors.slate}>
+              {fmt(t.admin.reportBy, { user: r.reporter })} · {new Date(r.createdAt).toLocaleString()}
+            </Text>
+            {r.projectId ? <LinkText label={t.projects.details} onPress={() => router.push(`/project/${r.projectId}`)} /> : null}
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <Button label={t.admin.reportDismiss} small variant="outline" style={{ flex: 1 }} loading={resolve.isPending && resolve.variables?.id === r.id && resolve.variables.decision === "dismiss"} onPress={() => settle(r.id, "dismiss")} />
+              <Button label={t.admin.reportRemove} small variant="danger" style={{ flex: 1 }} loading={resolve.isPending && resolve.variables?.id === r.id && resolve.variables.decision === "remove"} onPress={() => settle(r.id, "remove")} />
+            </View>
+          </Card>
+        ))
+      ) : (
+        <EmptyState text={t.admin.reportsEmpty} />
+      )}
 
       <SectionTitle>{t.admin.professionals}</SectionTitle>
       {d.professionals.length ? (

@@ -10,7 +10,7 @@
     "backgroundColor": "#F3F5F9",
     "ios": {
       "bundleIdentifier": "com.sshub.app",
-      "supportsTablet": true,
+      "supportsTablet": false,
       "config": { "usesNonExemptEncryption": false },
       "infoPlist": {
         "NSFaceIDUsageDescription": "SShub uses Face ID to unlock your saved log-in."

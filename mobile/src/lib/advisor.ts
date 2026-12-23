@@ -146,6 +146,8 @@ export type AdvisorHub = {
   complete: boolean;
   preview: Figures | null;
   configured: boolean;
+  // False until the owner agrees that their answers are sent to the AI provider.
+  aiConsent: boolean;
   reports: { id: string; status: Report["status"]; createdAt: string }[];
   latest: Omit<Report, "viewer"> | null;
   lawyers: Lawyer[];

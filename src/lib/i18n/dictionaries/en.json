@@ -436,7 +436,16 @@
     },
     "showPassword": "Show",
     "hidePassword": "Hide",
-    "remember": "Keep me logged in on this device"
+    "remember": "Keep me logged in on this device",
+    "fieldErrors": {
+      "email": "Enter a valid email address.",
+      "username": "3 to 30 letters or numbers, no spaces.",
+      "phone": "Enter the number with its country code, like ⁦+963 9XX XXX XXX⁩.",
+      "required": "This field is required.",
+      "choose": "Choose one.",
+      "chooseSome": "Choose at least one.",
+      "missing": "Complete or correct before continuing: {fields}."
+    }
   },
   "dashboard": {
     "welcome": "Welcome, {name}",

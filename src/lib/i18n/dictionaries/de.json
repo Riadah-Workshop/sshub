@@ -436,7 +436,16 @@
     },
     "showPassword": "Anzeigen",
     "hidePassword": "Verbergen",
-    "remember": "Auf diesem Gerät angemeldet bleiben"
+    "remember": "Auf diesem Gerät angemeldet bleiben",
+    "fieldErrors": {
+      "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "username": "3 bis 30 Buchstaben oder Ziffern, ohne Leerzeichen.",
+      "phone": "Geben Sie die Nummer mit Ländervorwahl ein, z. B. ⁦+963 9XX XXX XXX⁩.",
+      "required": "Dieses Feld ist erforderlich.",
+      "choose": "Wählen Sie eine Option.",
+      "chooseSome": "Wählen Sie mindestens eine Option.",
+      "missing": "Vor dem Fortfahren ausfüllen oder korrigieren: {fields}."
+    }
   },
   "dashboard": {
     "welcome": "Willkommen, {name}",

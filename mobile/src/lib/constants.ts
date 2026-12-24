@@ -38,3 +38,11 @@ export function usd(amount: number) {
 export function fmt(template: string, vars: Record<string, string | number>) {
   return template.replace(/\{(\w+)\}/g, (_, k: string) => (k in vars ? String(vars[k]) : `{${k}}`));
 }
+
+// Same rules as the website's sign-up (src/lib/validation.ts there).
+export const PHONE_PATTERN = /^\+?[0-9 ()-]{7,20}$/;
+
+// Arabic-Indic and Persian digits to 0-9: Arabic keyboards type ٠١٢٣.
+export function latinDigits(v: string): string {
+  return v.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) & 0xf));
+}

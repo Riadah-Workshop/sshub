@@ -10,6 +10,13 @@ const optionalText = (max: number) =>
     .optional()
     .transform((v) => (v ? v : undefined));
 
+export const PHONE_PATTERN = /^\+?[0-9 ()-]{7,20}$/;
+
+// Arabic-Indic and Persian digits to 0-9.
+export function latinDigits(v: string): string {
+  return v.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) & 0xf));
+}
+
 export const emailSchema = z.string().trim().toLowerCase().email().max(200);
 export const newPasswordSchema = z.string().min(10).max(200);
 
@@ -26,10 +33,8 @@ export const basicsSchema = z.object({
     .min(3)
     .max(30)
     .regex(/^[\p{L}\p{N}_.-]+$/u),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^\+?[0-9 ()-]{7,20}$/),
+  // Arabic keyboards type ٠١٢٣ or ۰۱۲۳: those are stored as 0123.
+  phone: z.preprocess((v) => (typeof v === "string" ? latinDigits(v) : v), z.string().trim().regex(PHONE_PATTERN)),
   password: newPasswordSchema,
   country: text(60),
   city: text(60),

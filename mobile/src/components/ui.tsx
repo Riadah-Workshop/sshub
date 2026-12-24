@@ -124,7 +124,8 @@ export function Button({ label, variant = "lime", loading, icon, small, disabled
 
 // ---------- Inputs ----------
 
-type FieldProps = TextInputProps & { label: string; hint?: string; error?: boolean; optional?: boolean };
+// `error`: true marks the field red; a string also shows that message under it (in place of the hint).
+type FieldProps = TextInputProps & { label: string; hint?: string; error?: boolean | string; optional?: boolean };
 
 export const Field = forwardRef<TextInputInstance, FieldProps>(function Field({ label, hint, error, optional, style, multiline, ...rest }, ref) {
   const { t, rtl } = useI18n();
@@ -134,7 +135,7 @@ export const Field = forwardRef<TextInputInstance, FieldProps>(function Field({ 
   const [reveal, setReveal] = useState(false);
   return (
     <View style={{ gap: 6 }}>
-      <Text weight="medium" size={14} color={colors.slate2}>
+      <Text weight="medium" size={14} color={error ? colors.danger : colors.slate2}>
         {label}
         {optional ? <Text size={13} color={colors.slate}>{`  (${t.app.common.optional})`}</Text> : null}
       </Text>
@@ -187,7 +188,11 @@ export const Field = forwardRef<TextInputInstance, FieldProps>(function Field({ 
           </Pressable>
         ) : null}
       </View>
-      {hint ? (
+      {typeof error === "string" ? (
+        <Text size={13} color={colors.danger} accessibilityLiveRegion="polite">
+          {error}
+        </Text>
+      ) : hint ? (
         <Text size={13} color={colors.slate}>
           {hint}
         </Text>
@@ -235,6 +240,7 @@ export function ChipGroup<T extends string>({
   label,
   multi,
   hint,
+  error,
 }: {
   options: readonly { value: T; label: string }[];
   value: T[] | T | null;
@@ -242,13 +248,19 @@ export function ChipGroup<T extends string>({
   label?: string;
   multi?: boolean;
   hint?: string;
+  error?: string;
 }) {
   const selected = (v: T) => (Array.isArray(value) ? value.includes(v) : value === v);
   return (
     <View style={{ gap: 8 }} accessibilityRole={multi ? undefined : "radiogroup"}>
       {label ? (
-        <Text weight="medium" size={14} color={colors.slate2}>
+        <Text weight="medium" size={14} color={error ? colors.danger : colors.slate2}>
           {label}
+        </Text>
+      ) : null}
+      {error ? (
+        <Text size={13} color={colors.danger} accessibilityLiveRegion="polite">
+          {error}
         </Text>
       ) : null}
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>

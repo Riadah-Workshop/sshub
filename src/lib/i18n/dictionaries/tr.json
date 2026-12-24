@@ -436,7 +436,16 @@
     },
     "showPassword": "Göster",
     "hidePassword": "Gizle",
-    "remember": "Bu cihazda oturumum açık kalsın"
+    "remember": "Bu cihazda oturumum açık kalsın",
+    "fieldErrors": {
+      "email": "Geçerli bir e-posta adresi yazın.",
+      "username": "3-30 harf veya rakam, boşluk olmadan.",
+      "phone": "Numarayı ülke koduyla yazın, örneğin ⁦+963 9XX XXX XXX⁩.",
+      "required": "Bu alan zorunludur.",
+      "choose": "Birini seçin.",
+      "chooseSome": "En az birini seçin.",
+      "missing": "Devam etmeden önce tamamlayın veya düzeltin: {fields}."
+    }
   },
   "dashboard": {
     "welcome": "Hoş geldin, {name}",

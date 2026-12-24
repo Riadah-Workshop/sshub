@@ -48,6 +48,29 @@ export async function authenticate(
   return { ok: true, user: { id: user.id, role: user.role } };
 }
 
+// The first sign-up step, checked on its own so the app can stop there instead of sending people back from the last step:
+// the same rules as registerUser, plus whether the email or username is already taken. Nothing is saved.
+export async function checkBasics(raw: Record<string, unknown>, clientKey: string): Promise<Result> {
+  const basics = basicsSchema.omit({ role: true }).safeParse({
+    email: s(raw.email),
+    username: s(raw.username),
+    phone: s(raw.phone),
+    password: s(raw.password),
+    country: s(raw.country),
+    city: s(raw.city),
+  });
+  if (!basics.success) return fail(basics.error.issues.some((i) => i.path[0] === "password") ? "passwordShort" : "required");
+  const weak = passwordProblem(basics.data.password, basics.data);
+  if (weak) return fail(weak);
+  if (!rateLimit(`register-check-ip:${clientKey}`, 30, LIMIT_WINDOW)) return fail("rateLimited");
+  const clash = await db.user.findFirst({
+    where: { OR: [{ email: basics.data.email }, { username: basics.data.username }] },
+    select: { email: true },
+  });
+  if (clash) return fail(clash.email === basics.data.email ? "emailTaken" : "usernameTaken");
+  return { ok: true };
+}
+
 // raw: flat fields (strings), lists (string arrays), booleans, and `consents` (array of kinds).
 export async function registerUser(
   raw: Record<string, unknown>,
